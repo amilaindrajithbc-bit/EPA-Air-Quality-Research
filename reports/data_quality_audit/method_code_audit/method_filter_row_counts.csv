@@ -1,0 +1,3 @@
+year,source_records,excluded_records,output_records,row_count_check,output_file
+2024,8139551,113846,8025705,PASS,D:\EPA_Air_Quality_Research\data\processed\method_filtered\pm25_2024_method_filtered.parquet
+2025,8367660,79247,8288413,PASS,D:\EPA_Air_Quality_Research\data\processed\method_filtered\pm25_2025_method_filtered.parquet

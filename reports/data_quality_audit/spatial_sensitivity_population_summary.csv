@@ -1,0 +1,4 @@
+spatial_split,rows_before_exclusion,excluded_rows,rows_after_exclusion
+train,6284118,9836,6274282
+test,1530264,2121,1528143
+overall,7814382,11957,7802425

@@ -1,0 +1,57 @@
+
+EPA PM2.5 DATA QUALITY AUDIT — 2024
+==================================================
+
+Total rows: 8,139,551
+
+Numeric measurements:
+8,139,551
+
+Missing/unparseable measurements:
+0
+
+Blank measurement strings:
+0
+
+Negative measurements:
+211,323
+
+Minimum measurement:
+-10.0
+
+Maximum measurement:
+1435.0
+
+Invalid GMT timestamps:
+0
+
+Missing/invalid coordinates:
+0
+
+Rows with qualifiers:
+651,903
+
+Rows with missing method codes:
+0
+
+Distinct measurement units:
+1
+
+Valid timestamp rows:
+8,139,551
+
+Invalid timestamp rows:
+0
+
+Additional rows in repeated series/time keys:
+0
+
+Exact one-hour numeric pairs:
+8,104,090
+
+Note:
+Extreme values are flagged for investigation,
+not automatically removed.
+
+Negative measurements are retained in this initial audit.
+Final inclusion rules will be decided after reviewing results.

@@ -1,0 +1,7 @@
+parameter_code,method_code,original_count,filtered_count,removed_count,count_check,method_group,year
+88101,236,54268,0,54268,OK,Original T640/T640X (236/238),2025
+88101,238,24979,0,24979,OK,Original T640/T640X (236/238),2025
+88101,636,2716410,2716410,0,OK,Updated/aligned T640/T640X (636/638/736/738),2025
+88101,638,1857030,1857030,0,OK,Updated/aligned T640/T640X (636/638/736/738),2025
+88101,736,54268,54268,0,OK,Updated/aligned T640/T640X (636/638/736/738),2025
+88101,738,15660,15660,0,OK,Updated/aligned T640/T640X (636/638/736/738),2025

@@ -1,0 +1,3 @@
+method_pair,site_timestamps_with_original,site_timestamps_with_corrected,overlapping_site_timestamps,original_only_site_timestamps,corrected_only_site_timestamps
+236_vs_736,54234,54234,54234,0,0
+238_vs_738,24961,15649,15269,9692,380

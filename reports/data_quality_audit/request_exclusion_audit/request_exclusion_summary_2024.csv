@@ -1,0 +1,12 @@
+qualifier_code,official_description,record_count,negative_count,zero_count,positive_count,negative_percentage
+RA,African Dust,431,0.0,0.0,431.0,0.0
+RF,Fire - Canadian,4223,0.0,0.0,4223.0,0.0
+RG,Fire - Mexico/Central America,3388,2.0,0.0,3386.0,0.059
+RH,Fireworks,281,0.0,0.0,281.0,0.0
+RI,High Pollen Count,2,0.0,0.0,2.0,0.0
+RJ,High Winds,455,0.0,0.0,455.0,0.0
+RL,Other,52,0.0,0.0,52.0,0.0
+RM,Prescribed Fire,502,7.0,1.0,494.0,1.394
+RP,Structural Fire,21,0.0,0.0,21.0,0.0
+RR,Unique Traffic Disruption,2,0.0,0.0,2.0,0.0
+RT,Wildfire - U.S.,2584,3.0,1.0,2580.0,0.116

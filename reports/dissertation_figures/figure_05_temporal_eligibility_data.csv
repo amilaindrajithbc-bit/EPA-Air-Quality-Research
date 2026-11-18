@@ -1,0 +1,3 @@
+source_records,unparseable_measurements,negative_measurements,invalid_local_dates,invalid_local_times,invalid_latitudes,invalid_longitudes,invalid_state_keys,invalid_county_keys,invalid_site_keys,wrong_local_calendar_year,eligible_records,year,combined_exclusions,reconciliation_pass
+8025705,0,211323,0,0,0,0,0,0,0,0,7814382,2024,211323,True
+8288413,0,196962,0,0,0,0,0,0,0,0,8091451,2025,196962,True

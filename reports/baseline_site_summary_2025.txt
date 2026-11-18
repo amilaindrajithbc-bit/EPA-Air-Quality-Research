@@ -1,0 +1,2 @@
+ sites_evaluated  pairs_in_sites  median_site_mae  q1_site_mae  q3_site_mae  median_site_rmse  minimum_site_mae  maximum_site_mae
+             944       8333291.0         1.300572     0.868225     2.414495          2.970742          0.342751          9.110445

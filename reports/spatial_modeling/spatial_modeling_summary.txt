@@ -1,0 +1,26 @@
+EPA PM2.5 SPATIAL GENERALISATION MODELLING
+=================================================================
+Primary train rows: 6,284,118
+Primary test rows: 1,530,264
+Sensitivity train rows: 6,274,282
+Sensitivity test rows: 1,528,143
+Predictors: hour, day_of_week, month, latitude, longitude
+
+Metrics:
+                     experiment                model       n      MAE     RMSE        R2
+  primary_model_on_primary_test TrainingMeanBaseline 1530264 4.084107 6.823960 -0.000454
+    primary_model_on_clean_test TrainingMeanBaseline 1528143 4.050561 6.672125 -0.000766
+sensitivity_model_on_clean_test TrainingMeanBaseline 1528143 4.036646 6.670955 -0.000415
+  primary_model_on_primary_test                Ridge 1530264 3.976923 6.746177  0.022224
+    primary_model_on_clean_test                Ridge 1528143 3.944916 6.593732  0.022612
+sensitivity_model_on_clean_test                Ridge 1528143 3.928631 6.590396  0.023601
+  primary_model_on_primary_test HistGradientBoosting 1530264 3.758484 6.480583  0.097697
+    primary_model_on_clean_test HistGradientBoosting 1528143 3.739696 6.354755  0.092175
+sensitivity_model_on_clean_test HistGradientBoosting 1528143 3.677333 6.302788  0.106963
+
+Interpretation guide:
+A vs B: same primary-trained model on different test populations.
+B vs C: different training populations on the same clean test set.
+Site identifiers were not used as predictors.
+The nonlinear model was trained on a reproducible sample.
+This experiment uses 2024 spatial holdout data, not the 2025 temporal test.

@@ -1,0 +1,64 @@
+{
+    "analysis": "Extreme temporal prediction error investigation",
+    "training_year": 2024,
+    "testing_year": 2025,
+    "features": [
+        "hour",
+        "day_of_week",
+        "month",
+        "latitude",
+        "longitude"
+    ],
+    "target": "target_pm25",
+    "ridge": {
+        "alpha": 10.0,
+        "solver": "lsqr",
+        "training": "Full 2024 dataset"
+    },
+    "hgb": {
+        "learning_rate": 0.08,
+        "max_iter": 100,
+        "max_leaf_nodes": 31,
+        "l2_regularization": 1.0,
+        "random_state": 42,
+        "early_stopping": true,
+        "sample_size": 300000,
+        "sampling": "DuckDB reservoir, REPEATABLE (42)"
+    },
+    "batch_size": 100000,
+    "high_concentration_cutoff": 35.0,
+    "top_n_per_dataset_model": 100,
+    "site_key": [
+        "state_key",
+        "county_key",
+        "site_key"
+    ],
+    "bias": "Predicted minus actual; negative means underprediction",
+    "groupings": {
+        "site": [
+            "state_key",
+            "county_key",
+            "site_key"
+        ],
+        "state": [
+            "state_key"
+        ],
+        "county": [
+            "state_key",
+            "county_key"
+        ],
+        "month": [
+            "month"
+        ],
+        "hour": [
+            "hour"
+        ],
+        "method": [
+            "method_code",
+            "method_name"
+        ],
+        "qualifier": [
+            "qualifier"
+        ]
+    }
+}

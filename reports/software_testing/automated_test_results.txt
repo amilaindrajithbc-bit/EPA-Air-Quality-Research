@@ -1,0 +1,44 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.17, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\amilai_ho\AppData\Local\anaconda3\envs\epa_research\python.exe
+cachedir: .pytest_cache
+rootdir: D:\EPA_Air_Quality_Research
+plugins: anyio-4.15.1, platformdirs-4.13.0
+collecting ... collected 35 items
+
+tests/test_data_explorer.py::test_date_coverage PASSED                   [  2%]
+tests/test_data_explorer.py::test_get_locations PASSED                   [  5%]
+tests/test_data_explorer.py::test_build_filters_without_selected_sites PASSED [  8%]
+tests/test_data_explorer.py::test_build_filters_with_selected_sites PASSED [ 11%]
+tests/test_data_explorer.py::test_measurement_range PASSED               [ 14%]
+tests/test_data_explorer.py::test_summary_statistics PASSED              [ 17%]
+tests/test_data_explorer.py::test_summary_for_selected_site PASSED       [ 20%]
+tests/test_data_explorer.py::test_daily_trend PASSED                     [ 22%]
+tests/test_data_explorer.py::test_hourly_trend PASSED                    [ 25%]
+tests/test_data_explorer.py::test_observation_pagination PASSED          [ 28%]
+tests/test_data_explorer.py::test_observation_column_names PASSED        [ 31%]
+tests/test_data_explorer.py::test_negative_page_number PASSED            [ 34%]
+tests/test_data_explorer.py::test_zero_page_size PASSED                  [ 37%]
+tests/test_data_explorer.py::test_empty_summary PASSED                   [ 40%]
+tests/test_data_explorer.py::test_empty_daily_trend PASSED               [ 42%]
+tests/test_data_explorer.py::test_empty_observations PASSED              [ 45%]
+tests/test_data_integrity.py::test_temporal_files_exist PASSED           [ 48%]
+tests/test_data_integrity.py::test_temporal_training_row_count PASSED    [ 51%]
+tests/test_data_integrity.py::test_shared_site_row_count PASSED          [ 54%]
+tests/test_data_integrity.py::test_new_site_row_count PASSED             [ 57%]
+tests/test_data_integrity.py::test_temporal_targets_are_non_negative PASSED [ 60%]
+tests/test_data_loader.py::test_validate_input_files_all_exist PASSED    [ 62%]
+tests/test_data_loader.py::test_validate_input_files_missing PASSED      [ 65%]
+tests/test_data_loader.py::test_load_csv PASSED                          [ 68%]
+tests/test_data_loader.py::test_get_dataset_statistics PASSED            [ 71%]
+tests/test_data_loader.py::test_get_dataset_statistics_no_files PASSED   [ 74%]
+tests/test_data_loader.py::test_get_temporal_site_statistics PASSED      [ 77%]
+tests/test_data_loader.py::test_get_temporal_site_statistics_missing_files PASSED [ 80%]
+tests/test_model_metrics.py::test_model_metrics_file_exists PASSED       [ 82%]
+tests/test_model_metrics.py::test_model_metrics_columns PASSED           [ 85%]
+tests/test_model_metrics.py::test_model_labels PASSED                    [ 88%]
+tests/test_model_metrics.py::test_metrics_have_no_missing_values PASSED  [ 91%]
+tests/test_model_metrics.py::test_metrics_values_are_valid PASSED        [ 94%]
+tests/test_model_metrics.py::test_hgb_shared_site_metrics PASSED         [ 97%]
+tests/test_model_metrics.py::test_hgb_new_site_metrics PASSED            [100%]
+
+============================= 35 passed in 1.68s ==============================

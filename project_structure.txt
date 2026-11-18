@@ -1,0 +1,519 @@
+Folder PATH listing for volume DATA
+Volume serial number is F8F7-07DF
+D:.
+|   500
+|   app.py
+|   project_structure.txt
+|   README.md
+|   requirements.txt
+|   
++---.pytest_cache
+|   |   .gitignore
+|   |   CACHEDIR.TAG
+|   |   README.md
+|   |   
+|   \---v
+|       \---cache
+|               lastfailed
+|               nodeids
+|               
++---.vscode
+|       settings.json
+|       
++---artifacts
++---data
+|   +---processed
+|   |   +---method_filtered
+|   |   |       pm25_2024_method_filtered.parquet
+|   |   |       pm25_2025_method_filtered.parquet
+|   |   |       
+|   |   +---parquet_2024
+|   |   |       part-00000.parquet
+|   |   |       part-00001.parquet
+|   |   |       part-00002.parquet
+|   |   |       part-00003.parquet
+|   |   |       part-00004.parquet
+|   |   |       part-00005.parquet
+|   |   |       part-00006.parquet
+|   |   |       part-00007.parquet
+|   |   |       part-00008.parquet
+|   |   |       part-00009.parquet
+|   |   |       part-00010.parquet
+|   |   |       part-00011.parquet
+|   |   |       part-00012.parquet
+|   |   |       part-00013.parquet
+|   |   |       part-00014.parquet
+|   |   |       part-00015.parquet
+|   |   |       part-00016.parquet
+|   |   |       part-00017.parquet
+|   |   |       part-00018.parquet
+|   |   |       part-00019.parquet
+|   |   |       part-00020.parquet
+|   |   |       part-00021.parquet
+|   |   |       part-00022.parquet
+|   |   |       part-00023.parquet
+|   |   |       part-00024.parquet
+|   |   |       part-00025.parquet
+|   |   |       part-00026.parquet
+|   |   |       part-00027.parquet
+|   |   |       part-00028.parquet
+|   |   |       part-00029.parquet
+|   |   |       part-00030.parquet
+|   |   |       part-00031.parquet
+|   |   |       part-00032.parquet
+|   |   |       
+|   |   +---parquet_2025
+|   |   |       part-00000.parquet
+|   |   |       part-00001.parquet
+|   |   |       part-00002.parquet
+|   |   |       part-00003.parquet
+|   |   |       part-00004.parquet
+|   |   |       part-00005.parquet
+|   |   |       part-00006.parquet
+|   |   |       part-00007.parquet
+|   |   |       part-00008.parquet
+|   |   |       part-00009.parquet
+|   |   |       part-00010.parquet
+|   |   |       part-00011.parquet
+|   |   |       part-00012.parquet
+|   |   |       part-00013.parquet
+|   |   |       part-00014.parquet
+|   |   |       part-00015.parquet
+|   |   |       part-00016.parquet
+|   |   |       part-00017.parquet
+|   |   |       part-00018.parquet
+|   |   |       part-00019.parquet
+|   |   |       part-00020.parquet
+|   |   |       part-00021.parquet
+|   |   |       part-00022.parquet
+|   |   |       part-00023.parquet
+|   |   |       part-00024.parquet
+|   |   |       part-00025.parquet
+|   |   |       part-00026.parquet
+|   |   |       part-00027.parquet
+|   |   |       part-00028.parquet
+|   |   |       part-00029.parquet
+|   |   |       part-00030.parquet
+|   |   |       part-00031.parquet
+|   |   |       part-00032.parquet
+|   |   |       part-00033.parquet
+|   |   |       
+|   |   +---spatial_dataset
+|   |   |       spatial_test_2024.parquet
+|   |   |       spatial_train_2024.parquet
+|   |   |       
+|   |   +---spatial_sensitivity
+|   |   |       spatial_test_2024_sensitivity.parquet
+|   |   |       spatial_train_2024_sensitivity.parquet
+|   |   |       
+|   |   +---spatial_split
+|   |   |       site_split_2024.csv
+|   |   |       
+|   |   \---temporal_dataset
+|   |           temporal_test_2025_new_sites.parquet
+|   |           temporal_test_2025_shared_sites.parquet
+|   |           temporal_train_2024.parquet
+|   |           
+|   \---raw
+|           hourly_88101_2024.csv
+|           hourly_88101_2025.csv
+|           
++---docs
+|       data_quality_policy.md
+|       
++---notebooks
++---pages
+|   |   2_Data_Explorer.py
+|   |   3_Model_Analysis.py
+|   |   
+|   \---__pycache__
+|           3_Model_Analysis.cpython-311.pyc
+|           
++---reports
+|   |   baseline_site_comparison_2025.txt
+|   |   baseline_site_metrics_2025.csv
+|   |   baseline_site_summary_2025.txt
+|   |   gmt_continuity_check.txt
+|   |   persistence_baseline_2025.txt
+|   |   pilot_series_checks.txt
+|   |   pilot_validation_started.txt
+|   |   
+|   +---data_quality_audit
+|   |   |   audit_summary_2024.txt
+|   |   |   audit_summary_2025.txt
+|   |   |   exact_hour_pairs_2024.csv
+|   |   |   exact_hour_pairs_2025.csv
+|   |   |   extreme_values_ge_100_2024.csv
+|   |   |   extreme_values_ge_100_2025.csv
+|   |   |   method_summary_2024.csv
+|   |   |   method_summary_2025.csv
+|   |   |   monitoring_series_comparison_2024_2025.csv
+|   |   |   physical_site_comparison_2024_2025.csv
+|   |   |   qualifier_counts_2024.csv
+|   |   |   qualifier_counts_2025.csv
+|   |   |   sensitivity_source_verification.txt
+|   |   |   site_coordinate_changes_2024_2025.csv
+|   |   |   spatial_request_exclusion_by_code.csv
+|   |   |   spatial_request_exclusion_summary.csv
+|   |   |   spatial_sensitivity_population_summary.csv
+|   |   |   summary_2024.csv
+|   |   |   summary_2025.csv
+|   |   |   timestamp_key_check_2024.csv
+|   |   |   timestamp_key_check_2025.csv
+|   |   |   year_specific_site_coverage.csv
+|   |   |   
+|   |   +---consolidated
+|   |   |       consolidated_annual_audit.csv
+|   |   |       consolidated_audit_summary.txt
+|   |   |       consolidated_negative_pair_audit.csv
+|   |   |       
+|   |   +---disallowed_qualifier_audit
+|   |   |       all_qualifier_code_counts_2024.csv
+|   |   |       all_qualifier_code_counts_2025.csv
+|   |   |       disallowed_qualifier_combinations_2024.csv
+|   |   |       disallowed_qualifier_combinations_2025.csv
+|   |   |       disallowed_qualifier_counts_both_years.csv
+|   |   |       disallowed_qualifier_summary.csv
+|   |   |       
+|   |   +---filtered_measurement_quality
+|   |   |       negative_and_extreme_records_2024.csv
+|   |   |       negative_and_extreme_records_2025.csv
+|   |   |       qualifier_counts_2024.csv
+|   |   |       qualifier_counts_2025.csv
+|   |   |       quality_by_method_2024.csv
+|   |   |       quality_by_method_2025.csv
+|   |   |       quality_summary_2024.csv
+|   |   |       quality_summary_2025.csv
+|   |   |       quality_summary_both_years.csv
+|   |   |       
+|   |   +---final_key_checks
+|   |   |       observation_key_verification.csv
+|   |   |       
+|   |   +---gap_duration
+|   |   |       gap_duration_by_series_2024.csv
+|   |   |       gap_duration_by_series_2025.csv
+|   |   |       gap_duration_summary_2024.csv
+|   |   |       gap_duration_summary_2025.csv
+|   |   |       
+|   |   +---gmt_year_reconciliation
+|   |   |       gmt_year_population_reconciliation.csv
+|   |   |       
+|   |   +---hourly_completeness
+|   |   |       hourly_completeness_by_series_2024.csv
+|   |   |       hourly_completeness_by_series_2025.csv
+|   |   |       hourly_completeness_summary_2024.csv
+|   |   |       hourly_completeness_summary_2025.csv
+|   |   |       
+|   |   +---method_code_audit
+|   |   |   |   method_code_summary_2024.csv
+|   |   |   |   method_code_summary_2025.csv
+|   |   |   |   method_filter_row_counts.csv
+|   |   |   |   method_filter_verification.csv
+|   |   |   |   method_overlap_summary_2024.csv
+|   |   |   |   method_overlap_summary_2025.csv
+|   |   |   |   method_pairing_by_site_2024.csv
+|   |   |   |   method_pairing_by_site_2025.csv
+|   |   |   |   method_pairing_summary_2024.csv
+|   |   |   |   method_pairing_summary_2025.csv
+|   |   |   |   selected_method_codes_2024.csv
+|   |   |   |   selected_method_codes_2025.csv
+|   |   |   |   
+|   |   |   \---filtered_temporal_checks
+|   |   |           filtered_methods_2024.csv
+|   |   |           filtered_methods_2025.csv
+|   |   |           filtered_pairs_by_series_2024.csv
+|   |   |           filtered_pairs_by_series_2025.csv
+|   |   |           filtered_temporal_summary.csv
+|   |   |           
+|   |   +---method_filter_verification
+|   |   |       method_236_238_636_638_736_738_2024.csv
+|   |   |       method_236_238_636_638_736_738_2025.csv
+|   |   |       method_counts_88101_2024.csv
+|   |   |       method_counts_88101_2025.csv
+|   |   |       method_counts_all_parameters_2024.csv
+|   |   |       method_counts_all_parameters_2025.csv
+|   |   |       method_filter_annual_reconciliation.csv
+|   |   |       
+|   |   +---negative_measurement_investigation
+|   |   |       all_methods_negative_limit_audit.csv
+|   |   |       most_negative_records_2024.csv
+|   |   |       most_negative_records_2025.csv
+|   |   |       negative_by_method_2024.csv
+|   |   |       negative_by_method_2025.csv
+|   |   |       negative_by_method_and_qualifier_2024.csv
+|   |   |       negative_by_method_and_qualifier_2025.csv
+|   |   |       negative_by_site_and_method_2024.csv
+|   |   |       negative_by_site_and_method_2025.csv
+|   |   |       negative_method_limit_check.csv
+|   |   |       negative_temporal_eligibility.csv
+|   |   |       negative_value_distribution_2024.csv
+|   |   |       negative_value_distribution_2025.csv
+|   |   |       
+|   |   +---qualifier_analysis
+|   |   |       extremes_by_qualifier_2024.csv
+|   |   |       extremes_by_qualifier_2025.csv
+|   |   |       negative_by_qualifier_2024.csv
+|   |   |       negative_by_qualifier_2025.csv
+|   |   |       qualifier_measurement_summary_2024.csv
+|   |   |       qualifier_measurement_summary_2025.csv
+|   |   |       
+|   |   +---qualifier_category_summary
+|   |   |       qualifier_category_summary.csv
+|   |   |       
+|   |   +---qualifier_decisions
+|   |   |       qualifier_audit_summary.txt
+|   |   |       qualifier_counts_by_year.csv
+|   |   |       qualifier_decision_table.csv
+|   |   |       unmapped_qualifiers.csv
+|   |   |       verified_disallowed_qualifier_counts.csv
+|   |   |       
+|   |   +---qualifier_method_negative_audit
+|   |   |       qualifier_method_negatives_2024.csv
+|   |   |       qualifier_method_negatives_2025.csv
+|   |   |       
+|   |   +---qualifier_review
+|   |   |       all_qualifier_codes_2024.csv
+|   |   |       all_qualifier_codes_2025.csv
+|   |   |       classified_qualifiers_2024.csv
+|   |   |       classified_qualifiers_2025.csv
+|   |   |       classified_qualifiers_both_years.csv
+|   |   |       qualifier_field_structure_code_counts.csv
+|   |   |       qualifier_field_structure_summary.csv
+|   |   |       qualifier_type_summary_both_years.csv
+|   |   |       
+|   |   +---request_exclusion_audit
+|   |   |       request_exclusion_detail_2024.csv
+|   |   |       request_exclusion_detail_2025.csv
+|   |   |       request_exclusion_detail_all_years.csv
+|   |   |       request_exclusion_summary_2024.csv
+|   |   |       request_exclusion_summary_2025.csv
+|   |   |       
+|   |   +---request_exclusion_temporal_audit
+|   |   |   |   request_exclusion_pair_combinations_2024.csv
+|   |   |   |   request_exclusion_pair_combinations_2025.csv
+|   |   |   |   request_exclusion_pair_combinations_all_years.csv
+|   |   |   |   request_exclusion_temporal_2024.csv
+|   |   |   |   request_exclusion_temporal_2025.csv
+|   |   |   |   request_exclusion_temporal_all_years.csv
+|   |   |   |   
+|   |   |   \---scenario_comparison
+|   |   |           request_exclusion_scenario_comparison.csv
+|   |   |           
+|   |   +---temporal_eligibility
+|   |   |       temporal_eligibility_audit.csv
+|   |   |       
+|   |   +---temporal_site_eligibility
+|   |   |       temporal_site_eligibility_audit.csv
+|   |   |       
+|   |   \---verified_qualifier_summary
+|   |           verified_qualifier_summary.csv
+|   |           
+|   +---dissertation_figures
+|   |       figure_01_temporal_model_performance.png
+|   |       figure_02_concentration_band_errors.png
+|   |       figure_02_concentration_band_errors_final.png
+|   |       figure_02_concentration_band_errors_revised.png
+|   |       figure_03_multisite_episode_2025-03-06.png
+|   |       figure_03_multisite_episode_data.csv
+|   |       figure_04_site_level_mae_distribution.png
+|   |       figure_04_site_level_mae_summary.csv
+|   |       figure_05_temporal_data_eligibility.png
+|   |       figure_05_temporal_eligibility_data.csv
+|   |       temporal_site_eligibility_audit_copy.csv
+|   |       
+|   +---software_testing
+|   |       automated_test_results.txt
+|   |       performance_benchmark_results.csv
+|   |       
+|   +---spatial_modeling
+|   |       concentration_range_counts.csv
+|   |       concentration_range_metrics.csv
+|   |       corrected_concentration_metrics.csv
+|   |       corrected_high_concentration_metrics.csv
+|   |       corrected_overall_metrics.csv
+|   |       corrected_per_site_metrics.csv
+|   |       corrected_site_distribution.csv
+|   |       corrected_spatial_error_summary.txt
+|   |       corrected_worst_25_sites.csv
+|   |       extreme_site_predictions.csv
+|   |       largest_high_concentration_underpredictions.csv
+|   |       per_site_error_quantiles.csv
+|   |       per_site_performance_summary.csv
+|   |       per_site_worst_25.csv
+|   |       spatial_error_analysis_summary.txt
+|   |       spatial_modeling_config.json
+|   |       spatial_modeling_summary.txt
+|   |       spatial_model_metrics.csv
+|   |       spatial_per_site_metrics.csv
+|   |       spatial_predictions.csv
+|   |       tail_sampling_comparison.csv
+|   |       
+|   \---temporal_analysis
+|           changed_method_series.csv
+|           changed_method_timeline.csv
+|           extreme_error_by_county.csv
+|           extreme_error_by_hour.csv
+|           extreme_error_by_method.csv
+|           extreme_error_by_month.csv
+|           extreme_error_by_qualifier.csv
+|           extreme_error_by_site.csv
+|           extreme_error_by_state.csv
+|           extreme_error_investigation_config.json
+|           extreme_error_investigation_summary.txt
+|           extreme_observations_top100.csv
+|           temporal_concentration_band_metrics.csv
+|           temporal_concentration_band_metrics_backup.csv
+|           temporal_dataset_summary.txt
+|           temporal_modeling_config.json
+|           temporal_modeling_summary.txt
+|           temporal_model_metrics.csv
+|           temporal_per_site_metrics.csv
+|           temporal_per_site_metrics_export.csv
+|           temporal_prediction_error_config.json
+|           temporal_prediction_error_metrics.csv
+|           temporal_prediction_error_summary.txt
+|           temporal_prediction_reproduction_check.csv
+|           
++---scripts
+|       analyse_changed_method_timeline.py
+|       analyse_spatial_errors.py
+|       analyse_temporal_extreme_errors.py
+|       analyse_temporal_prediction_errors.py
+|       audit_all_negative_method_limits.py
+|       audit_all_qualifier_codes.py
+|       audit_data.py
+|       audit_disallowed_qualifiers.py
+|       audit_epa_method_codes.py
+|       audit_extreme_source_records.py
+|       audit_filtered_measurement_quality.py
+|       audit_hgb_sample.py
+|       audit_method_pairing.py
+|       audit_negative_method_limits.py
+|       audit_negative_temporal_eligibility.py
+|       audit_qualifier_field_structure.py
+|       audit_qualifier_method_negatives.py
+|       audit_request_exclusion.py
+|       audit_request_exclusion_temporal_pairs.py
+|       audit_spatial_dataset.py
+|       audit_spatial_request_exclusion.py
+|       audit_temporal_dataset_eligibility.py
+|       audit_temporal_site_eligibility.py
+|       audit_training_extremes.py
+|       baseline_by_site.py
+|       build_qualifier_decision_table.py
+|       build_spatial_dataset.py
+|       build_spatial_sensitivity_dataset.py
+|       build_temporal_dataset.py
+|       build_verified_qualifier_summary.py
+|       check_duplicate_site_coordinates.py
+|       check_qualifier_format.py
+|       check_site_coordinates.py
+|       check_site_identity_across_years.py
+|       check_site_overlap.py
+|       check_year_specific_site_coverage.py
+|       classify_qualifier_codes.py
+|       compare_hgb_tail_sampling.py
+|       compare_physical_sites.py
+|       compare_request_exclusion_scenarios.py
+|       convert_csv_to_parquet.py
+|       coverage_analysis.py
+|       create_consolidated_audit_summary.py
+|       create_dissertation_figures.py
+|       create_method_filtered_data.py
+|       create_spatial_split.py
+|       data_quality_audit.py
+|       debug_temporal_pairs.py
+|       diagnose_site_key_mismatch.py
+|       explore_data.py
+|       extreme_value_analysis.py
+|       gap_duration_analysis.py
+|       hourly_completeness_analysis.py
+|       inspect_app_inputs.py
+|       inspect_changed_method_series.py
+|       inspect_data.py
+|       inspect_extreme_records.py
+|       inspect_matching_pocs.py
+|       inspect_outside_us_bounds.py
+|       inspect_raw_timestamp_columns.py
+|       inspect_site_baseline.py
+|       inspect_spatial_split.py
+|       inspect_temporal_metrics.py
+|       inspect_timestamp_precision.py
+|       inspect_year_specific_sites.py
+|       investigate_negative_measurements.py
+|       investigate_records.py
+|       performance_benchmark.py
+|       persistence_baseline.py
+|       pilot_series_checks.py
+|       pilot_validation.py
+|       qualifier_measurement_analysis.py
+|       quality_analysis.py
+|       recheck_filtered_hourly_pairs.py
+|       reconcile_gmt_year_population.py
+|       revise_figure_02.py
+|       spatial_extreme_site_audit.py
+|       spatial_site_audit.py
+|       summarize_qualifier_categories.py
+|       temporal_coverage_audit.py
+|       temporal_method_consistency.py
+|       temporal_pair_audit.py
+|       temporal_quality_audit.py
+|       temporal_series_overlap_audit.py
+|       train_spatial_models.py
+|       train_temporal_models.py
+|       validate_site_coordinates.py
+|       verify_disallowed_qualifiers.py
+|       verify_final_observation_keys.py
+|       verify_gap_analysis.py
+|       verify_method_filtered_data.py
+|       verify_method_filter_counts.py
+|       verify_parquet.py
+|       verify_physical_site_counts.py
+|       verify_sensitivity_against_source.py
+|       verify_spatial_sensitivity.py
+|       
++---src
+|   |   __init__.py
+|   |   
+|   +---analysis
+|   |       __init__.py
+|   |       
+|   +---data
+|   |   |   data_explorer.py
+|   |   |   data_loader.py
+|   |   |   __init__.py
+|   |   |   
+|   |   \---__pycache__
+|   |           data_explorer.cpython-311.pyc
+|   |           data_loader.cpython-311.pyc
+|   |           __init__.cpython-311.pyc
+|   |           
+|   +---utils
+|   |   |   config.py
+|   |   |   __init__.py
+|   |   |   
+|   |   \---__pycache__
+|   |           config.cpython-311.pyc
+|   |           __init__.cpython-311.pyc
+|   |           
+|   +---visualization
+|   |       __init__.py
+|   |       
+|   \---__pycache__
+|           __init__.cpython-311.pyc
+|           
+\---tests
+    |   test_data_explorer.py
+    |   test_data_integrity.py
+    |   test_data_loader.py
+    |   test_error_handling.py
+    |   test_model_metrics.py
+    |   ty
+    |   
+    \---__pycache__
+            test_data_explorer.cpython-311-pytest-9.2.0.pyc
+            test_data_integrity.cpython-311-pytest-9.2.0.pyc
+            test_data_loader.cpython-311-pytest-9.2.0.pyc
+            test_error_handling.cpython-311-pytest-9.2.0.pyc
+            test_model_metrics.cpython-311-pytest-9.2.0.pyc
+            

@@ -1,0 +1,3 @@
+year,source_rows,filtered_rows,remaining_original_methods,source_other_method_rows,filtered_other_method_rows,expected_row_count,excluded_methods_removed,other_rows_preserved,row_difference_reconciles
+2024,8139551,8025705,0,8025705,8025705,True,True,True,True
+2025,8367660,8288413,0,8288413,8288413,True,True,True,True

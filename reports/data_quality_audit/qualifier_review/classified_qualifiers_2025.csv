@@ -1,0 +1,41 @@
+qualifier,records,negative_measurements,measurements_ge_100,measurements_ge_500,measurements_ge_1000,qualifier_type,official_description,year
+6,182911,116,12,0,0,QA,QAPP Issue,2025
+2,129770,2073,10,0,0,QA,Operational Deviation,2025
+IF,115980,196,1605,0,0,INFORM,Fire - Canadian,2025
+SX,50189,788,0,0,0,QA,Does Not Meet Siting Criteria,2025
+IT,48557,194,198,2,0,INFORM,Wildfire - U.S.,2025
+1,46932,937,6,0,0,QA,Deviation from a CFR/Critical Criteria Requirement,2025
+IM,31390,154,57,1,0,INFORM,Prescribed Fire,2025
+QX,20370,623,8,0,0,QA,Does not meet QC criteria,2025
+J,9731,465,11,0,0,INFORM,Construction,2025
+3,9015,107,0,0,0,QA,Field Issue,2025
+IJ,8682,68,636,59,0,INFORM,High Winds,2025
+IA,6186,9,0,0,0,INFORM,African Dust,2025
+1V,5917,9,8,0,0,QA,Data reviewed and validated,2025
+IL,5880,699,2,0,0,INFORM,Other,2025
+IH,5080,42,218,1,0,INFORM,Fireworks,2025
+IE,3004,69,0,0,0,INFORM,Demolition,2025
+V,2504,22,88,13,10,QA,Validated Value,2025
+MD,1968,1773,0,0,0,QA,Value less than MDL,2025
+RT,1802,0,135,16,3,REQEXC,Wildfire - U.S.,2025
+QT,640,48,0,0,0,QA,Temperature Sensor Questionable,2025
+ID,336,1,0,0,0,INFORM,Cleanup After a Major Disaster,2025
+NS,332,3,12,0,0,QA,Influenced by nearby source,2025
+RH,321,0,96,17,0,REQEXC,Fireworks,2025
+5,286,0,10,0,0,QA,Outlier,2025
+IG,249,0,0,0,0,INFORM,Fire - Mexico/Central America,2025
+IP,202,0,7,0,0,INFORM,Structural Fire,2025
+RJ,189,2,12,2,0,REQEXC,High Winds,2025
+W,75,1,0,0,0,QA,Flow Rate Average out of Spec,2025
+RF,48,0,0,0,0,REQEXC,Fire - Canadian,2025
+VB,31,0,0,0,0,QA,Value below normal; no reason to invalidate,2025
+TT,30,0,0,0,0,QA,Transport Temperature is Out of Specs,2025
+IS,23,0,0,0,0,INFORM,Volcanic Eruptions,2025
+RM,21,0,0,0,0,REQEXC,Prescribed Fire,2025
+IK,18,0,0,0,0,INFORM,Infrequent Large Gatherings,2025
+4,4,0,0,0,0,QA,Lab Issue,2025
+II,4,0,0,0,0,INFORM,High Pollen Count,2025
+RP,2,0,2,1,0,REQEXC,Structural Fire,2025
+Y,2,0,0,0,0,QA,Elapsed Sample Time out of Spec,2025
+IR,1,0,0,0,0,INFORM,Unique Traffic Disruption,2025
+RL,1,0,0,0,0,REQEXC,Other,2025

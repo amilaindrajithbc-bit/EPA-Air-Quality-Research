@@ -1,0 +1,18 @@
+
+============================================================
+YEAR 2024 — GMT CHECK
+============================================================
+ records  invalid_gmt_timestamps  series_count
+ 8139551                       0          1025
+
+ consecutive_pairs  one_hour_intervals  intervals_over_one_hour  intervals_under_one_hour  maximum_gap_hours
+           8138526             8104090                    34436                         0             4608.0
+
+============================================================
+YEAR 2025 — GMT CHECK
+============================================================
+ records  invalid_gmt_timestamps  series_count
+ 8367660                       0          1035
+
+ consecutive_pairs  one_hour_intervals  intervals_over_one_hour  intervals_under_one_hour  maximum_gap_hours
+           8366625             8333329                    33296                         0             4348.0

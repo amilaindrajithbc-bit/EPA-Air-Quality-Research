@@ -1,0 +1,3 @@
+year,total_records,records_with_any_qualifier,records_without_qualifier,records_with_multiple_codes,records_with_multiple_categories,unique_records_with_QA,unique_records_with_INFORM,unique_records_with_REQEXC,unique_records_with_UNMAPPED
+2024,8019863,642265,7377598,0,0,429259,201065,11941,0
+2025,8282535,688683,7593852,0,0,450976,235323,2384,0

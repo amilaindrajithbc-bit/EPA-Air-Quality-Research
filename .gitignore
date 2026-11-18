@@ -1,0 +1,115 @@
+
+# ==================================================
+# PYTHON CACHE AND COMPILED FILES
+# ==================================================
+
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.pytype/
+.mypy_cache/
+.ruff_cache/
+
+# ==================================================
+# PYTHON VIRTUAL ENVIRONMENTS
+# ==================================================
+
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# ==================================================
+# CONDA ENVIRONMENTS
+# ==================================================
+
+# Ignore Conda environments only if created inside this project
+.conda/
+
+# ==================================================
+# JUPYTER NOTEBOOK TEMPORARY FILES
+# ==================================================
+
+.ipynb_checkpoints/
+
+# ==================================================
+# LARGE RAW EPA DATASETS
+# ==================================================
+
+# Raw EPA CSV files are large; retain them locally
+/data/raw/*.csv
+
+# ==================================================
+# LARGE PROCESSED PARQUET DATASETS
+# ==================================================
+
+# Generated Parquet datasets are reproducible from raw data
+/data/processed/**/*.parquet
+
+# ==================================================
+# LARGE MODEL PREDICTION OUTPUTS
+# ==================================================
+
+# Large prediction output
+/reports/spatial_modeling/spatial_predictions.csv
+
+# ==================================================
+# TEMPORARY AND DIAGNOSTIC FILES
+# ==================================================
+
+/500
+/tests/ty
+
+*.tmp
+*.temp
+*.log
+
+# ==================================================
+# ENVIRONMENT VARIABLES AND SECRETS
+# ==================================================
+
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.secret
+
+# ==================================================
+# OPERATING SYSTEM FILES
+# ==================================================
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==================================================
+# EDITOR TEMPORARY FILES
+# ==================================================
+
+*.swp
+*.swo
+*~
+
+# ==================================================
+# BUILD AND DISTRIBUTION OUTPUTS
+# ==================================================
+
+build/
+dist/
+*.egg-info/
+
+
+# Large detailed research outputs - retain locally
+/reports/spatial_modeling/tail_sampling_comparison.csv
+/reports/data_quality_audit/filtered_measurement_quality/negative_and_extreme_records_2024.csv
+/reports/data_quality_audit/filtered_measurement_quality/negative_and_extreme_records_2025.csv
+

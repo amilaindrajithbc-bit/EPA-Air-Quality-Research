@@ -1,0 +1,41 @@
+qualifier,records,negative_measurements,measurements_ge_100,measurements_ge_500,measurements_ge_1000,qualifier_type,official_description,year
+2,146025,3351,51,2,0,QA,Operational Deviation,2024
+6,82533,86,10,0,0,QA,QAPP Issue,2024
+IT,80675,616,636,22,3,INFORM,Wildfire - U.S.,2024
+QX,71694,1840,0,0,0,QA,Does not meet QC criteria,2024
+IF,54303,239,109,0,0,INFORM,Fire - Canadian,2024
+1,51158,465,2,0,0,QA,Deviation from a CFR/Critical Criteria Requirement,2024
+SX,43888,353,2,0,0,QA,Does Not Meet Siting Criteria,2024
+IM,22177,27,73,0,0,INFORM,Prescribed Fire,2024
+1V,17859,0,7,0,0,QA,Data reviewed and validated,2024
+J,16736,304,7,0,0,INFORM,Construction,2024
+IE,8445,379,13,0,0,INFORM,Demolition,2024
+3,6484,12,2,0,0,QA,Field Issue,2024
+IJ,5273,56,154,0,0,INFORM,High Winds,2024
+IH,5077,15,273,4,1,INFORM,Fireworks,2024
+MD,4580,1549,0,0,0,QA,Value less than MDL,2024
+RF,4223,0,132,0,0,REQEXC,Fire - Canadian,2024
+IA,3997,0,0,0,0,INFORM,African Dust,2024
+RG,3388,2,1,0,0,REQEXC,Fire - Mexico/Central America,2024
+V,3237,9,81,0,0,QA,Validated Value,2024
+IG,2716,3,0,0,0,INFORM,Fire - Mexico/Central America,2024
+RT,2584,3,273,8,0,REQEXC,Wildfire - U.S.,2024
+IL,1193,1,1,0,0,INFORM,Other,2024
+W,1013,0,0,0,0,QA,Flow Rate Average out of Spec,2024
+RM,502,7,30,4,0,REQEXC,Prescribed Fire,2024
+RJ,455,0,35,0,0,REQEXC,High Winds,2024
+5,445,1,14,0,0,QA,Outlier,2024
+RA,431,0,0,0,0,REQEXC,African Dust,2024
+QT,306,0,0,0,0,QA,Temperature Sensor Questionable,2024
+IK,302,0,0,0,0,INFORM,Infrequent Large Gatherings,2024
+RH,281,0,39,6,0,REQEXC,Fireworks,2024
+IP,92,2,9,0,0,INFORM,Structural Fire,2024
+IC,72,0,0,0,0,INFORM,Chemical Spills & Industrial Accidents,2024
+RL,52,0,5,0,0,REQEXC,Other,2024
+NS,36,0,1,0,0,QA,Influenced by nearby source,2024
+RP,21,0,2,0,0,REQEXC,Structural Fire,2024
+ID,5,0,0,0,0,INFORM,Cleanup After a Major Disaster,2024
+RR,2,0,0,0,0,REQEXC,Unique Traffic Disruption,2024
+RI,2,0,0,0,0,REQEXC,High Pollen Count,2024
+IR,2,0,0,0,0,INFORM,Unique Traffic Disruption,2024
+TT,1,0,0,0,0,QA,Transport Temperature is Out of Specs,2024

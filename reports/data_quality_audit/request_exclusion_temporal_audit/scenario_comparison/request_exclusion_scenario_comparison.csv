@@ -1,0 +1,9 @@
+year,scenario,baseline_pairs,retained_pairs,removed_pairs,retained_percentage,removed_percentage
+2024,Baseline: retain all pairs,7984657,7984657,0,100.0,0.0
+2024,Exclude flagged targets,7984657,7972793,11864,99.8514,0.1486
+2024,Exclude flagged lags,7984657,7972790,11867,99.8514,0.1486
+2024,Exclude either flagged observation,7984657,7972558,12099,99.8485,0.1515
+2025,Baseline: retain all pairs,8248438,8248438,0,100.0,0.0
+2025,Exclude flagged targets,8248438,8246069,2369,99.9713,0.0287
+2025,Exclude flagged lags,8248438,8246058,2380,99.9711,0.0289
+2025,Exclude either flagged observation,8248438,8245839,2599,99.9685,0.0315

@@ -1,0 +1,2 @@
+year,number_of_series,series_with_gaps,total_gaps,total_missing_hours,maximum_gap_hours,gaps_at_least_6_hours,gaps_at_least_24_hours,gaps_at_least_72_hours,gaps_at_least_168_hours
+2025,1035,1031,33289,304199,4347,2810,1591,886,286

@@ -1,0 +1,53 @@
+{
+    "experiment": "Temporal generalisation: train 2024, test 2025",
+    "training_dataset": "D:\\EPA_Air_Quality_Research\\data\\processed\\temporal_dataset\\temporal_train_2024.parquet",
+    "shared_test_dataset": "D:\\EPA_Air_Quality_Research\\data\\processed\\temporal_dataset\\temporal_test_2025_shared_sites.parquet",
+    "new_site_test_dataset": "D:\\EPA_Air_Quality_Research\\data\\processed\\temporal_dataset\\temporal_test_2025_new_sites.parquet",
+    "target": "target_pm25",
+    "features": [
+        "hour",
+        "day_of_week",
+        "month",
+        "latitude",
+        "longitude"
+    ],
+    "site_identifiers": [
+        "state_key",
+        "county_key",
+        "site_key"
+    ],
+    "training_mean": 7.299557137083906,
+    "ridge": {
+        "alpha": 10.0,
+        "solver": "lsqr",
+        "training_data": "Full 2024 dataset"
+    },
+    "hist_gradient_boosting": {
+        "learning_rate": 0.08,
+        "max_iter": 100,
+        "max_leaf_nodes": 31,
+        "l2_regularization": 1.0,
+        "random_state": 42,
+        "early_stopping": true,
+        "sample_size": 300000
+    },
+    "evaluation": {
+        "batch_size": 100000,
+        "metrics": [
+            "MAE",
+            "RMSE",
+            "R2"
+        ],
+        "concentration_bands": [
+            "<5",
+            "5-15",
+            "15-35",
+            ">=35"
+        ]
+    },
+    "training_seconds": {
+        "ridge": 5.265876770019531,
+        "hist_gradient_boosting": 0.9353811740875244
+    },
+    "prediction_features_note": "No lagged PM2.5 or meteorological features are included. This experiment evaluates future-period generalisation rather than operational next-hour forecasting."
+}

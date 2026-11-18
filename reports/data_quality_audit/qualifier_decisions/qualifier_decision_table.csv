@@ -1,0 +1,47 @@
+qualifier_code,epa_description,epa_category,disallowed_for_88101,proposed_treatment,records_2024,records_2025
+(blank),No qualifier recorded,NONE,False,Retain provisionally,7377598,7593852
+1,Deviation from a CFR/Critical Criteria Requirement,QA,False,Retain provisionally; review code-specific meaning,51158,46932
+1V,Data reviewed and validated,QA,False,Retain provisionally; review code-specific meaning,17859,5917
+2,Operational Deviation,QA,False,Retain provisionally; review code-specific meaning,146025,129770
+3,Field Issue,QA,False,Retain provisionally; review code-specific meaning,6484,9015
+4,Lab Issue,QA,False,Retain provisionally; review code-specific meaning,0,4
+5,Outlier,QA,False,Flag for review; consider a documented sensitivity analysis,445,286
+6,QAPP Issue,QA,False,Retain provisionally; review code-specific meaning,82533,182911
+IA,African Dust,INFORM,False,Retain in primary; consider event-related sensitivity analysis,3997,6186
+IC,Chemical Spills & Industrial Accidents,INFORM,False,Retain in primary; consider event-related sensitivity analysis,72,0
+ID,Cleanup After a Major Disaster,INFORM,False,Retain in primary; consider event-related sensitivity analysis,5,336
+IE,Demolition,INFORM,False,Retain in primary; consider event-related sensitivity analysis,8445,3004
+IF,Fire - Canadian,INFORM,False,Retain in primary; consider event-related sensitivity analysis,54303,115980
+IG,Fire - Mexico/Central America,INFORM,False,Retain in primary; consider event-related sensitivity analysis,2716,249
+IH,Fireworks,INFORM,False,Retain in primary; consider event-related sensitivity analysis,5077,5080
+II,High Pollen Count,INFORM,False,Retain in primary; consider event-related sensitivity analysis,0,4
+IJ,High Winds,INFORM,False,Retain in primary; consider event-related sensitivity analysis,5273,8682
+IK,Infrequent Large Gatherings,INFORM,False,Retain in primary; consider event-related sensitivity analysis,302,18
+IL,Other event,INFORM,False,Retain in primary; consider event-related sensitivity analysis,1193,5880
+IM,Prescribed Fire,INFORM,False,Retain in primary; consider event-related sensitivity analysis,22177,31390
+IP,Structural Fire,INFORM,False,Retain in primary; consider event-related sensitivity analysis,92,202
+IR,Unique Traffic Disruption,INFORM,False,Retain in primary; consider event-related sensitivity analysis,2,1
+IS,Volcanic Eruptions,INFORM,False,Retain in primary; consider event-related sensitivity analysis,0,23
+IT,Wildfire - U.S.,INFORM,False,Retain in primary; consider event-related sensitivity analysis,80675,48557
+J,Construction,INFORM,False,Retain in primary; consider event-related sensitivity analysis,16736,9731
+MD,Value less than MDL,QA,False,Retain provisionally; review code-specific meaning,4580,1968
+NS,Influenced by nearby source,QA,False,Retain provisionally; review code-specific meaning,36,332
+QT,Temperature Sensor Questionable,QA,False,Retain provisionally; review code-specific meaning,306,640
+QX,Does not meet QC criteria,QA,False,Flag for review; consider a documented sensitivity analysis,71694,20370
+RA,African Dust,REQEXC,False,Retain in primary; consider event-exclusion sensitivity analysis,431,0
+RF,Fire - Canadian,REQEXC,False,Retain in primary; consider event-exclusion sensitivity analysis,4223,48
+RG,Fire - Mexico/Central America,REQEXC,False,Retain in primary; consider event-exclusion sensitivity analysis,3388,0
+RH,Fireworks,REQEXC,False,Retain in primary; consider event-exclusion sensitivity analysis,281,321
+RI,High Pollen Count,REQEXC,False,Retain in primary; consider event-exclusion sensitivity analysis,2,0
+RJ,High Winds,REQEXC,False,Retain in primary; consider event-exclusion sensitivity analysis,455,189
+RL,Other,REQEXC,False,Retain in primary; consider event-exclusion sensitivity analysis,52,1
+RM,Prescribed Fire,REQEXC,False,Retain in primary; consider event-exclusion sensitivity analysis,502,21
+RP,Structural Fire,REQEXC,False,Retain in primary; consider event-exclusion sensitivity analysis,21,2
+RR,Unique Traffic Disruption,REQEXC,False,Retain in primary; consider event-exclusion sensitivity analysis,2,0
+RT,Wildfire - U.S.,REQEXC,False,Retain in primary; consider event-exclusion sensitivity analysis,2584,1802
+SX,Does Not Meet Siting Criteria,QA,False,Retain provisionally; review code-specific meaning,43888,50189
+TT,Transport Temperature is Out of Specs,QA,False,Retain provisionally; review code-specific meaning,1,30
+V,Validated Value,QA,False,Retain provisionally; review code-specific meaning,3237,2504
+VB,Value below normal; no reason to invalidate,QA,False,Retain provisionally; review code-specific meaning,0,31
+W,Flow Rate Average out of Spec,QA,False,Retain provisionally; review code-specific meaning,1013,75
+Y,Elapsed Sample Time out of Spec,QA,False,Retain provisionally; review code-specific meaning,0,2

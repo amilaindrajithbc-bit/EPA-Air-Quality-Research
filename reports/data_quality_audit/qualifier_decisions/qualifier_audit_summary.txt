@@ -1,0 +1,20 @@
+EPA PM2.5 QUALIFIER AUDIT
+========================
+
+Source: method-filtered Parquet files
+Parameter code: 88101
+
+2024
+Records counted: 8,019,863
+Records with a qualifier: 642,265
+Records without a qualifier: 7,377,598
+Records carrying an EPA-disallowed code: 0
+
+2025
+Records counted: 8,282,535
+Records with a qualifier: 688,683
+Records without a qualifier: 7,593,852
+Records carrying an EPA-disallowed code: 0
+
+Unmapped qualifier rows in report: 0
+Proposed treatments are provisional research decisions, not automatic EPA deletion rules.

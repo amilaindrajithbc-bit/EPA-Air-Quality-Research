@@ -1,0 +1,2 @@
+year,number_of_series,total_observed_records,total_distinct_series_hours,total_expected_hours_between_series_bounds,total_missing_hours_between_series_bounds,median_observed_hour_percentage,minimum_observed_hour_percentage
+2025,1035,8361730,8361730,8665929,304199,98.14,11.15

@@ -1,0 +1,19 @@
+experiment,concentration_band,n,share
+primary_model_on_clean_test,<=5,2011890,0.4388529083992794
+primary_model_on_clean_test,>5 to 12,1966986,0.42905801354977907
+primary_model_on_clean_test,>12 to 35,580722,0.12667270013342993
+primary_model_on_clean_test,>35 to 55,18387,0.004010750302818519
+primary_model_on_clean_test,>55 to 150,5958,0.0012996165934732549
+primary_model_on_clean_test,>150,486,0.00010601102121987275
+primary_model_on_primary_test,<=5,2011950,0.43825771239472405
+primary_model_on_primary_test,>5 to 12,1967571,0.42859075296811533
+primary_model_on_primary_test,>12 to 35,584016,0.12721465054395842
+primary_model_on_primary_test,>35 to 55,20022,0.004361338958506506
+primary_model_on_primary_test,>55 to 150,6720,0.0014637997103767715
+primary_model_on_primary_test,>150,513,0.00011174542431894105
+sensitivity_model_on_clean_test,<=5,2011890,0.4388529083992794
+sensitivity_model_on_clean_test,>5 to 12,1966986,0.42905801354977907
+sensitivity_model_on_clean_test,>12 to 35,580722,0.12667270013342993
+sensitivity_model_on_clean_test,>35 to 55,18387,0.004010750302818519
+sensitivity_model_on_clean_test,>55 to 150,5958,0.0012996165934732549
+sensitivity_model_on_clean_test,>150,486,0.00010601102121987275

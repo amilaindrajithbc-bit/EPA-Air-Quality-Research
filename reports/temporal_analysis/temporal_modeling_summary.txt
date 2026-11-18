@@ -1,0 +1,46 @@
+TEMPORAL GENERALISATION MODELLING SUMMARY
+=================================================================
+
+Training period: 2024
+Testing period: 2025
+
+Training mean PM2.5: 7.299557
+
+MODEL PERFORMANCE
+ observations      MAE     RMSE        R2           dataset                model  processing_seconds
+      7775667 4.260188 8.454684 -0.000740 2025_shared_sites TrainingMeanBaseline                3.94
+      7775667 4.219107 8.423069  0.006730 2025_shared_sites                Ridge                5.45
+      7775667 4.063888 8.310521  0.033097 2025_shared_sites HistGradientBoosting                8.42
+       315784 4.147892 6.795237 -0.001310    2025_new_sites TrainingMeanBaseline                0.19
+       315784 4.121045 6.770695  0.005909    2025_new_sites                Ridge                0.26
+       315784 3.847280 6.619542  0.049799    2025_new_sites HistGradientBoosting                0.40
+
+CONCENTRATION-BAND PERFORMANCE
+ observations       MAE      RMSE         R2           dataset                model concentration_band
+      3112101  4.300862  4.478301 -11.874361 2025_shared_sites TrainingMeanBaseline                 <5
+      3991479  2.145796  2.782691  -0.148684 2025_shared_sites TrainingMeanBaseline               5-15
+       605193 12.738533 13.574202  -7.379696 2025_shared_sites TrainingMeanBaseline              15-35
+        66894 51.826940 72.435303  -1.048886 2025_shared_sites TrainingMeanBaseline               >=35
+      3112101  4.094559  4.395432 -11.402299 2025_shared_sites                Ridge                 <5
+      3991479  2.266978  2.913384  -0.259117 2025_shared_sites                Ridge               5-15
+       605193 12.516618 13.399725  -7.165662 2025_shared_sites                Ridge              15-35
+        66894 51.426559 72.230323  -1.037307 2025_shared_sites                Ridge               >=35
+      3112101  3.727094  4.290379 -10.816544 2025_shared_sites HistGradientBoosting                 <5
+      3991479  2.389039  3.138251  -0.460986 2025_shared_sites HistGradientBoosting               5-15
+       605193 11.735887 12.764113  -6.409363 2025_shared_sites HistGradientBoosting              15-35
+        66894 50.259640 71.484318  -0.995441 2025_shared_sites HistGradientBoosting               >=35
+       144152  4.204641  4.365749 -12.803802    2025_new_sites TrainingMeanBaseline                 <5
+       147514  2.122307  2.763482  -0.129053    2025_new_sites TrainingMeanBaseline               5-15
+        21628 12.722844 13.541787  -7.525644    2025_new_sites TrainingMeanBaseline              15-35
+         2490 46.381848 52.031882  -3.868917    2025_new_sites TrainingMeanBaseline               >=35
+       144152  3.989885  4.263483 -12.164678    2025_new_sites                Ridge                 <5
+       147514  2.296923  2.963124  -0.298078    2025_new_sites                Ridge               5-15
+        21628 12.628028 13.479654  -7.447588    2025_new_sites                Ridge              15-35
+         2490 45.888694 51.604605  -3.789280    2025_new_sites                Ridge               >=35
+       144152  3.399971  3.823218  -9.586179    2025_new_sites HistGradientBoosting                 <5
+       147514  2.318660  3.011815  -0.341090    2025_new_sites HistGradientBoosting               5-15
+        21628 12.450376 13.329261  -7.260140    2025_new_sites HistGradientBoosting              15-35
+         2490 45.576419 51.285974  -3.730320    2025_new_sites HistGradientBoosting               >=35
+
+IMPORTANT METHODOLOGICAL NOTE
+This experiment evaluates generalisation from the 2024 training period to 2025. The shared-site test uses locations observed in both years. The new-site test uses 2025 locations absent from the 2024 training data. The models do not use lagged PM2.5 or meteorological predictors.

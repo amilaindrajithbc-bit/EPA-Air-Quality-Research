@@ -1,0 +1,4 @@
+source_rows,joined_rows_before_eligibility,rows_without_recognized_split,spatial_split,eligible_rows,rows_with_request_exclusion,percent_with_request_exclusion,rows_without_qualifier
+8025705,8025705,0,overall,7814382,11957,0.153,7180983
+8025705,8025705,0,train,6284118,9836,0.1565,5810659
+8025705,8025705,0,test,1530264,2121,0.1386,1370324

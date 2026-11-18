@@ -1,0 +1,9 @@
+2025 PERSISTENCE BASELINE
+Prediction: previous observation exactly one hour earlier
+Series: State + County + Site + Parameter + POC
+Negative measurements: retained for this initial diagnostic
+
+Evaluated pairs: 8,333,329
+MAE: 1.684088
+RMSE: 4.307207
+R2: 0.736726

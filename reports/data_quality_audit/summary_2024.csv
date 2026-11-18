@@ -1,0 +1,2 @@
+total_rows,numeric_measurements,missing_or_unparseable_measurements,blank_measurements,negative_measurements,minimum_measurement,maximum_measurement,invalid_gmt_timestamps,missing_or_invalid_coordinates,qualified_rows,missing_method_codes,distinct_measurement_units
+8139551,8139551,0,0,211323,-10.0,1435.0,0,0,651903,0,1

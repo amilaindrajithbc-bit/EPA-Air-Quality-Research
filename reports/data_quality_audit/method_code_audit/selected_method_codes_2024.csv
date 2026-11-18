@@ -1,0 +1,7 @@
+method_code,method_name,records,physical_sites,monitoring_series,distinct_timestamps
+636,Teledyne T640 at 5.0 LPM w/Network Data Alignment enabled - Broadband spectroscopy,2487377,298,319,9798
+638,Teledyne T640X at 16.67 LPM w/Network Data Alignment enabled - Broadband spectroscopy,1636396,199,206,8779
+236,Teledyne T640 at 5.0 LPM - Broadband spectroscopy,69270,14,14,16518
+736,Teledyne T640 at 5.0 LPM (Corrected) - Broadband spectroscopy,67886,14,14,16527
+238,Teledyne T640X at 16.67 LPM - Broadband spectroscopy,44534,16,16,8779
+738,Teledyne T640X at 16.67 LPM (Corrected) - Broadband spectroscopy,34375,12,12,8747

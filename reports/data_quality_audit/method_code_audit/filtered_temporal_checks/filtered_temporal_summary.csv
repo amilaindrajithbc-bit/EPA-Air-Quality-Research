@@ -1,0 +1,3 @@
+year,total_records,monitoring_series,invalid_timestamps_in_source_file,duplicate_series_timestamp_rows,exact_one_hour_pairs,series_with_exact_pairs
+2024,8019863,1016,0,0,7984657,1016
+2025,8282535,1024,0,0,8248438,1023

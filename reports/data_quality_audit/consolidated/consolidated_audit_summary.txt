@@ -1,0 +1,63 @@
+EPA PM2.5 CONSOLIDATED DATA-QUALITY AUDIT
+================================================
+
+Project: EPA hourly PM2.5, parameter 88101
+Original source data and method-filtered data are distinguished.
+No source files were modified by this summary script.
+
+YEAR 2024
+------------------------------
+original_annual_records: 8,139,551
+method_filtered_records: 8,019,863
+invalid_timestamps: 0
+records_missing_series_key: 0
+duplicate_key_groups: 0
+excess_duplicate_rows: 0
+exact_one_hour_pairs: 7,984,657
+negative_measurements: 211,151
+zero_measurements: 86,405
+records_ge_100: 2,823
+records_ge_500: 54
+records_ge_1000: 4
+qualified_records: 642,265
+blank_qualifier_records: 7,377,598
+disallowed_qualifier_matches: 0
+
+YEAR 2025
+------------------------------
+original_annual_records: 8,367,660
+method_filtered_records: 8,282,535
+invalid_timestamps: 0
+records_missing_series_key: 0
+duplicate_key_groups: 0
+excess_duplicate_rows: 0
+exact_one_hour_pairs: 8,248,438
+negative_measurements: 196,839
+zero_measurements: 71,532
+records_ge_100: 4,945
+records_ge_500: 165
+records_ge_1000: 14
+qualified_records: 688,683
+blank_qualifier_records: 7,593,852
+disallowed_qualifier_matches: 0
+
+NEGATIVE-MEASUREMENT TEMPORAL PAIR AUDIT
+------------------------------------------
+
+YEAR 2024
+exact_hour_pairs: 7,984,657
+negative_target_pairs: 207,693
+negative_lag_pairs: 208,084
+pairs_with_either_negative: 339,190
+pairs_both_nonnegative: 7,645,467
+pairs_both_negative: 76,587
+
+YEAR 2025
+exact_hour_pairs: 8,248,438
+negative_target_pairs: 193,301
+negative_lag_pairs: 193,948
+pairs_with_either_negative: 315,160
+pairs_both_nonnegative: 7,933,278
+pairs_both_negative: 72,089
+
+Caution: This summary consolidates previously reported results. It does not independently rerun or validate the source-data queries. Qualifier definitions and final modelling inclusion rules remain subject to verification and documented approval.

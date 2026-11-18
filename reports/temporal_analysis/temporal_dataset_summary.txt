@@ -1,0 +1,24 @@
+TEMPORAL DATASET SUMMARY
+===========================================================================
+2024 source records: 8,025,705
+2025 source records: 8,288,413
+2024 reference sites: 924
+
+2024 training: (7814382, 924, 0, 0, datetime.date(2024, 1, 1), datetime.date(2024, 12, 31))
+2025 shared-site test: (7775667, 890, 0, 0, datetime.date(2025, 1, 1), datetime.date(2025, 12, 31))
+2025 new-site test: (315784, 55, 0, 0, datetime.date(2025, 1, 1), datetime.date(2025, 12, 31))
+
+Shared/new site overlap: 0
+Incorrect shared sites: 0
+Incorrect new sites: 0
+
+FINAL VERIFICATION
+Training contains only 2024: PASS
+Shared-site test contains only 2025: PASS
+New-site test contains only 2025: PASS
+No invalid targets: PASS
+No incomplete predictors: PASS
+No shared/new site overlap: PASS
+Shared sites correctly classified: PASS
+New sites correctly classified: PASS
+All datasets contain observations: PASS

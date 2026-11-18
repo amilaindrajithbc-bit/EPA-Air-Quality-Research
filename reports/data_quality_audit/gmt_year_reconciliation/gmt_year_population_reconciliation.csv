@@ -1,0 +1,3 @@
+year,total_parquet_records,included_in_audit,excluded_from_audit,reconciliation_pass,valid_timestamp_wrong_gmt_year
+2024,8025705,8019863,5842,True,5842
+2025,8288413,8282535,5878,True,5878

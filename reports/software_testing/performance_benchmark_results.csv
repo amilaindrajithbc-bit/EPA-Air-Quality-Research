@@ -1,0 +1,17 @@
+Test,Status,First Execution (seconds),Repeated Execution (seconds),First Execution RSS Change (MB),Repeated Execution RSS Change (MB),Result Rows
+Dataset Statistics,PASS,0.1507,0.0006,2.66,0.05,5
+Physical Site Statistics,PASS,0.3006,0.0002,8.43,0.0,3
+2024 - Date Coverage,PASS,0.0812,0.0004,-0.18,0.0,1
+2024 - Location Retrieval,PASS,0.0952,0.0004,3.56,0.0,924
+2024 - Measurement Range,PASS,0.0665,0.0003,-0.38,0.0,1
+2024 - Summary Statistics,PASS,0.26,0.0004,-1.05,-0.02,1
+2024 - Daily Trend,PASS,0.1081,0.0004,4.85,0.0,366
+2024 - Hourly Trend,PASS,0.0985,0.0006,-0.97,0.0,24
+2024 - Observation Pagination,PASS,0.1319,0.0013,-0.43,0.0,100
+2025 - Date Coverage,PASS,0.095,0.0003,2.27,0.0,1
+2025 - Location Retrieval,PASS,0.0951,0.0005,-0.71,0.0,945
+2025 - Measurement Range,PASS,0.071,0.0006,12.93,-4.49,1
+2025 - Summary Statistics,PASS,0.2968,0.0004,3.66,0.0,1
+2025 - Daily Trend,PASS,0.0943,0.0004,21.42,0.0,365
+2025 - Hourly Trend,PASS,0.084,0.0004,16.43,0.0,24
+2025 - Observation Pagination,PASS,0.1191,0.0006,-40.1,0.0,100

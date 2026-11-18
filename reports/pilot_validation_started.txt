@@ -1,0 +1,2 @@
+Pilot validation ran successfully through the initial data checks.
+Review console output before defining the final target series and modelling splits.

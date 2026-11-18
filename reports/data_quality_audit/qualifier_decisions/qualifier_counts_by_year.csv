@@ -1,0 +1,83 @@
+year,qualifier_code,epa_description,epa_category,record_count,disallowed_for_88101,proposed_treatment
+2024,(blank),No qualifier recorded,NONE,7377598,False,Retain provisionally
+2025,(blank),No qualifier recorded,NONE,7593852,False,Retain provisionally
+2024,1,Deviation from a CFR/Critical Criteria Requirement,QA,51158,False,Retain provisionally; review code-specific meaning
+2025,1,Deviation from a CFR/Critical Criteria Requirement,QA,46932,False,Retain provisionally; review code-specific meaning
+2024,1V,Data reviewed and validated,QA,17859,False,Retain provisionally; review code-specific meaning
+2025,1V,Data reviewed and validated,QA,5917,False,Retain provisionally; review code-specific meaning
+2024,2,Operational Deviation,QA,146025,False,Retain provisionally; review code-specific meaning
+2025,2,Operational Deviation,QA,129770,False,Retain provisionally; review code-specific meaning
+2024,3,Field Issue,QA,6484,False,Retain provisionally; review code-specific meaning
+2025,3,Field Issue,QA,9015,False,Retain provisionally; review code-specific meaning
+2025,4,Lab Issue,QA,4,False,Retain provisionally; review code-specific meaning
+2024,5,Outlier,QA,445,False,Flag for review; consider a documented sensitivity analysis
+2025,5,Outlier,QA,286,False,Flag for review; consider a documented sensitivity analysis
+2024,6,QAPP Issue,QA,82533,False,Retain provisionally; review code-specific meaning
+2025,6,QAPP Issue,QA,182911,False,Retain provisionally; review code-specific meaning
+2024,IA,African Dust,INFORM,3997,False,Retain in primary; consider event-related sensitivity analysis
+2025,IA,African Dust,INFORM,6186,False,Retain in primary; consider event-related sensitivity analysis
+2024,IC,Chemical Spills & Industrial Accidents,INFORM,72,False,Retain in primary; consider event-related sensitivity analysis
+2024,ID,Cleanup After a Major Disaster,INFORM,5,False,Retain in primary; consider event-related sensitivity analysis
+2025,ID,Cleanup After a Major Disaster,INFORM,336,False,Retain in primary; consider event-related sensitivity analysis
+2024,IE,Demolition,INFORM,8445,False,Retain in primary; consider event-related sensitivity analysis
+2025,IE,Demolition,INFORM,3004,False,Retain in primary; consider event-related sensitivity analysis
+2024,IF,Fire - Canadian,INFORM,54303,False,Retain in primary; consider event-related sensitivity analysis
+2025,IF,Fire - Canadian,INFORM,115980,False,Retain in primary; consider event-related sensitivity analysis
+2024,IG,Fire - Mexico/Central America,INFORM,2716,False,Retain in primary; consider event-related sensitivity analysis
+2025,IG,Fire - Mexico/Central America,INFORM,249,False,Retain in primary; consider event-related sensitivity analysis
+2024,IH,Fireworks,INFORM,5077,False,Retain in primary; consider event-related sensitivity analysis
+2025,IH,Fireworks,INFORM,5080,False,Retain in primary; consider event-related sensitivity analysis
+2025,II,High Pollen Count,INFORM,4,False,Retain in primary; consider event-related sensitivity analysis
+2024,IJ,High Winds,INFORM,5273,False,Retain in primary; consider event-related sensitivity analysis
+2025,IJ,High Winds,INFORM,8682,False,Retain in primary; consider event-related sensitivity analysis
+2024,IK,Infrequent Large Gatherings,INFORM,302,False,Retain in primary; consider event-related sensitivity analysis
+2025,IK,Infrequent Large Gatherings,INFORM,18,False,Retain in primary; consider event-related sensitivity analysis
+2024,IL,Other event,INFORM,1193,False,Retain in primary; consider event-related sensitivity analysis
+2025,IL,Other event,INFORM,5880,False,Retain in primary; consider event-related sensitivity analysis
+2024,IM,Prescribed Fire,INFORM,22177,False,Retain in primary; consider event-related sensitivity analysis
+2025,IM,Prescribed Fire,INFORM,31390,False,Retain in primary; consider event-related sensitivity analysis
+2024,IP,Structural Fire,INFORM,92,False,Retain in primary; consider event-related sensitivity analysis
+2025,IP,Structural Fire,INFORM,202,False,Retain in primary; consider event-related sensitivity analysis
+2024,IR,Unique Traffic Disruption,INFORM,2,False,Retain in primary; consider event-related sensitivity analysis
+2025,IR,Unique Traffic Disruption,INFORM,1,False,Retain in primary; consider event-related sensitivity analysis
+2025,IS,Volcanic Eruptions,INFORM,23,False,Retain in primary; consider event-related sensitivity analysis
+2024,IT,Wildfire - U.S.,INFORM,80675,False,Retain in primary; consider event-related sensitivity analysis
+2025,IT,Wildfire - U.S.,INFORM,48557,False,Retain in primary; consider event-related sensitivity analysis
+2024,J,Construction,INFORM,16736,False,Retain in primary; consider event-related sensitivity analysis
+2025,J,Construction,INFORM,9731,False,Retain in primary; consider event-related sensitivity analysis
+2024,MD,Value less than MDL,QA,4580,False,Retain provisionally; review code-specific meaning
+2025,MD,Value less than MDL,QA,1968,False,Retain provisionally; review code-specific meaning
+2024,NS,Influenced by nearby source,QA,36,False,Retain provisionally; review code-specific meaning
+2025,NS,Influenced by nearby source,QA,332,False,Retain provisionally; review code-specific meaning
+2024,QT,Temperature Sensor Questionable,QA,306,False,Retain provisionally; review code-specific meaning
+2025,QT,Temperature Sensor Questionable,QA,640,False,Retain provisionally; review code-specific meaning
+2024,QX,Does not meet QC criteria,QA,71694,False,Flag for review; consider a documented sensitivity analysis
+2025,QX,Does not meet QC criteria,QA,20370,False,Flag for review; consider a documented sensitivity analysis
+2024,RA,African Dust,REQEXC,431,False,Retain in primary; consider event-exclusion sensitivity analysis
+2024,RF,Fire - Canadian,REQEXC,4223,False,Retain in primary; consider event-exclusion sensitivity analysis
+2025,RF,Fire - Canadian,REQEXC,48,False,Retain in primary; consider event-exclusion sensitivity analysis
+2024,RG,Fire - Mexico/Central America,REQEXC,3388,False,Retain in primary; consider event-exclusion sensitivity analysis
+2024,RH,Fireworks,REQEXC,281,False,Retain in primary; consider event-exclusion sensitivity analysis
+2025,RH,Fireworks,REQEXC,321,False,Retain in primary; consider event-exclusion sensitivity analysis
+2024,RI,High Pollen Count,REQEXC,2,False,Retain in primary; consider event-exclusion sensitivity analysis
+2024,RJ,High Winds,REQEXC,455,False,Retain in primary; consider event-exclusion sensitivity analysis
+2025,RJ,High Winds,REQEXC,189,False,Retain in primary; consider event-exclusion sensitivity analysis
+2024,RL,Other,REQEXC,52,False,Retain in primary; consider event-exclusion sensitivity analysis
+2025,RL,Other,REQEXC,1,False,Retain in primary; consider event-exclusion sensitivity analysis
+2024,RM,Prescribed Fire,REQEXC,502,False,Retain in primary; consider event-exclusion sensitivity analysis
+2025,RM,Prescribed Fire,REQEXC,21,False,Retain in primary; consider event-exclusion sensitivity analysis
+2024,RP,Structural Fire,REQEXC,21,False,Retain in primary; consider event-exclusion sensitivity analysis
+2025,RP,Structural Fire,REQEXC,2,False,Retain in primary; consider event-exclusion sensitivity analysis
+2024,RR,Unique Traffic Disruption,REQEXC,2,False,Retain in primary; consider event-exclusion sensitivity analysis
+2024,RT,Wildfire - U.S.,REQEXC,2584,False,Retain in primary; consider event-exclusion sensitivity analysis
+2025,RT,Wildfire - U.S.,REQEXC,1802,False,Retain in primary; consider event-exclusion sensitivity analysis
+2024,SX,Does Not Meet Siting Criteria,QA,43888,False,Retain provisionally; review code-specific meaning
+2025,SX,Does Not Meet Siting Criteria,QA,50189,False,Retain provisionally; review code-specific meaning
+2024,TT,Transport Temperature is Out of Specs,QA,1,False,Retain provisionally; review code-specific meaning
+2025,TT,Transport Temperature is Out of Specs,QA,30,False,Retain provisionally; review code-specific meaning
+2024,V,Validated Value,QA,3237,False,Retain provisionally; review code-specific meaning
+2025,V,Validated Value,QA,2504,False,Retain provisionally; review code-specific meaning
+2025,VB,Value below normal; no reason to invalidate,QA,31,False,Retain provisionally; review code-specific meaning
+2024,W,Flow Rate Average out of Spec,QA,1013,False,Retain provisionally; review code-specific meaning
+2025,W,Flow Rate Average out of Spec,QA,75,False,Retain provisionally; review code-specific meaning
+2025,Y,Elapsed Sample Time out of Spec,QA,2,False,Retain provisionally; review code-specific meaning

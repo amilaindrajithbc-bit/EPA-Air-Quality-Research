@@ -1,0 +1,30 @@
+
+YEAR 2024 
+--- SERIES SUMMARY ---
+ records  series_count  invalid_timestamps
+ 8139551          1025                   0
+
+YEAR 2024 
+--- REPEATED SERIES/TIME KEYS ---
+ repeated_keys  additional_rows  keys_with_different_measurements  keys_with_different_methods
+             0              0.0                                 0                            0
+
+YEAR 2024 
+--- TIME CONTINUITY ---
+ consecutive_pairs  one_hour_gaps  gaps_over_one_hour  gaps_under_one_hour  largest_gap_hours
+           8138526        8104090               34436                    0             4608.0
+
+YEAR 2025 
+--- SERIES SUMMARY ---
+ records  series_count  invalid_timestamps
+ 8367660          1035                   0
+
+YEAR 2025 
+--- REPEATED SERIES/TIME KEYS ---
+ repeated_keys  additional_rows  keys_with_different_measurements  keys_with_different_methods
+             0              0.0                                 0                            0
+
+YEAR 2025 
+--- TIME CONTINUITY ---
+ consecutive_pairs  one_hour_gaps  gaps_over_one_hour  gaps_under_one_hour  largest_gap_hours
+           8366625        8333329               33296                    0             4348.0

@@ -1,0 +1,3 @@
+year,total_records,missing_or_unparseable_measurements,negative_measurements,zero_measurements,measurements_ge_100,measurements_ge_500,measurements_ge_1000,records_with_qualifiers,minimum_measurement,maximum_measurement,mean_measurement,median_measurement
+2024.0,8019863.0,0.0,211151.0,86405.0,2823.0,54.0,4.0,642265.0,-10.0,1435.0,7.056959514146357,5.7
+2025.0,8282535.0,0.0,196839.0,71532.0,4945.0,165.0,14.0,688683.0,-10.0,1353.9,7.286888700138477,5.7

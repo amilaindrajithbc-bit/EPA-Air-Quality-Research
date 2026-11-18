@@ -1,0 +1,42 @@
+INDEPENDENT SPATIAL SENSITIVITY VERIFICATION
+============================================================
+Source: D:\EPA_Air_Quality_Research\data\processed\method_filtered\pm25_2024_method_filtered.parquet
+Manifest: D:\EPA_Air_Quality_Research\data\processed\spatial_split\site_split_2024.csv
+
+Primary training rows: 6,284,118
+Primary testing rows: 1,530,264
+Sensitivity training rows: 6,274,282
+Sensitivity testing rows: 1,528,143
+Eligible source rows: 7,814,382
+Expected retained rows: 7,802,425
+Actual retained rows: 7,802,425
+Flagged eligible source rows: 11,957
+Flagged training rows: 9,836
+Flagged testing rows: 2,121
+Flagged expected rows: 0
+Unassigned source rows: 0
+Manifest duplicate keys: 0
+Manifest conflicts: 0
+Expected feature/site groups: 7,447,743
+Actual feature/site groups: 7,447,743
+Mismatched groups: 0
+Training sites: 739
+Testing sites: 185
+Shared sites: 0
+Training rows removed: 9,836
+Testing rows removed: 2,121
+
+CHECK RESULTS
+------------------------------------------------------------
+Expected and actual row counts match: PASS
+Source exclusion accounting is consistent: PASS
+Source and saved feature/site groups match: PASS
+Manifest site assignments are unique and complete: PASS
+Target quality: PASS
+Required feature schemas: PASS
+Train/test site separation and labels: PASS
+Primary-to-sensitivity row reductions: PASS
+
+FINAL RESULT: PASS
+
+Methodology note: qualifier-list classification requires separate confirmation against the official EPA documentation.

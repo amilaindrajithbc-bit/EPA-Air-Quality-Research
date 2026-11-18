@@ -1,0 +1,3 @@
+year,total_records,invalid_timestamps,exact_hour_pairs,pairs_with_negative_target,pairs_with_negative_lag,pairs_with_either_negative,pairs_with_nonnegative_target_and_lag,pairs_with_both_negative
+2024,8019863,0,7984657,207693,208084,339190,7645467,76587
+2025,8282535,0,8248438,193301,193948,315160,7933278,72089

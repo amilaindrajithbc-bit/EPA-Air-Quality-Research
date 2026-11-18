@@ -1,0 +1,15 @@
+method_code,method_name,records,physical_sites,monitoring_series,distinct_timestamps
+636,Teledyne T640 at 5.0 LPM w/Network Data Alignment enabled - Broadband spectroscopy,2714684,311,331,17498
+638,Teledyne T640X at 16.67 LPM w/Network Data Alignment enabled - Broadband spectroscopy,1855754,221,229,8755
+170,Met One BAM-1020 Mass Monitor w/VSCC - Beta Attenuation,1598001,194,200,8755
+209,Met One BAM-1022 Mass Monitor w/ VSCC or TE-PM2.5C - Beta Attenuation,1487006,174,186,8755
+184,Thermo Scientific Model 5030 SHARP w/VSCC - Beta Attenuation,234634,23,27,8753
+581,Thermo Scientific 1405-F FDMS w/VSCC - FDMS Gravimetric,116541,13,15,8754
+182,Thermo Scientific TEOM 1405-DF Dichotomous FDMS - FDMS Gravimetric,69389,13,13,8754
+183,Thermo Scientific 5014i or FH62C14-DHS w/VSCC - Beta Attenuation,64421,9,9,8755
+195,GRIMM EDM Model 180 with naphion dryer - Laser Light Scattering,63689,8,8,8731
+736,Teledyne T640 at 5.0 LPM (Corrected) - Broadband spectroscopy,54234,9,9,8755
+236,Teledyne T640 at 5.0 LPM - Broadband spectroscopy,54234,9,9,8755
+238,Teledyne T640X at 16.67 LPM - Broadband spectroscopy,24961,6,6,8754
+738,Teledyne T640X at 16.67 LPM (Corrected) - Broadband spectroscopy,15649,4,4,8605
+181,Thermo Scientific TEOM 1400 FDMS or 1405 8500C FDMS w/VSCC - FDMS Gravimetric,8533,1,1,8533

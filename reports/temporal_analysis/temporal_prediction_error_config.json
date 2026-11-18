@@ -1,0 +1,63 @@
+{
+    "experiment": "Additional temporal prediction error analysis",
+    "training_period": 2024,
+    "testing_period": 2025,
+    "features": [
+        "hour",
+        "day_of_week",
+        "month",
+        "latitude",
+        "longitude"
+    ],
+    "target": "target_pm25",
+    "batch_size": 100000,
+    "ridge": {
+        "alpha": 10.0,
+        "solver": "lsqr",
+        "training_data": "Full 2024 dataset"
+    },
+    "hist_gradient_boosting": {
+        "learning_rate": 0.08,
+        "max_iter": 100,
+        "max_leaf_nodes": 31,
+        "l2_regularization": 1.0,
+        "random_state": 42,
+        "early_stopping": true,
+        "sample_size": 300000,
+        "sampling": "DuckDB reservoir sampling with REPEATABLE (42)"
+    },
+    "concentration_bands": [
+        {
+            "label": "<5",
+            "lower": null,
+            "upper": 5
+        },
+        {
+            "label": "5-15",
+            "lower": 5,
+            "upper": 15
+        },
+        {
+            "label": "15-35",
+            "lower": 15,
+            "upper": 35
+        },
+        {
+            "label": "35-100",
+            "lower": 35,
+            "upper": 100
+        },
+        {
+            "label": "100-500",
+            "lower": 100,
+            "upper": 500
+        },
+        {
+            "label": ">=500",
+            "lower": 500,
+            "upper": null
+        }
+    ],
+    "bias_definition": "Predicted PM2.5 minus actual PM2.5. Negative values indicate underprediction.",
+    "predictions_saved": false
+}

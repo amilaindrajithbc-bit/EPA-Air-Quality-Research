@@ -1,0 +1,5 @@
+year,target_flagged,lag_flagged,pair_count,negative_target_count,negative_lag_count
+2025,0,0,8245839,193297.0,193946.0
+2025,0,1,230,2.0,0.0
+2025,1,0,219,0.0,1.0
+2025,1,1,2150,2.0,1.0

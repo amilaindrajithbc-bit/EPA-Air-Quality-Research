@@ -1,0 +1,83 @@
+year,qualifier_code,official_description,official_category,verification_status,record_count,percentage_of_year_records,negative_count,negative_percentage,zero_count,positive_count,unparseable_count
+2024,(blank),No qualifier recorded,No qualifier recorded,Blank qualifier,7377598,91.992,201831.0,2.736,82220.0,7093547.0,0.0
+2024,2,Operational Deviation,Quality Assurance Qualifier,Mapped against EPA qualifier table; confirm current entry before final reporting,146025,1.821,3351.0,2.295,1066.0,141608.0,0.0
+2024,QX,Does not meet QC criteria,Quality Assurance Qualifier,Mapped against EPA qualifier table; confirm current entry before final reporting,71694,0.894,1840.0,2.566,1505.0,68349.0,0.0
+2024,MD,Value less than MDL,Quality Assurance Qualifier,Mapped against EPA qualifier table; confirm current entry before final reporting,4580,0.057,1549.0,33.821,316.0,2715.0,0.0
+2024,IT,Wildfire-U. S.,Informational Only,Mapped against EPA qualifier table; confirm current entry before final reporting,80675,1.006,616.0,0.764,171.0,79888.0,0.0
+2024,1,Deviation from a CFR/Critical Criteria Requirement,Quality Assurance Qualifier,Mapped against EPA qualifier table; confirm current entry before final reporting,51158,0.638,465.0,0.909,408.0,50285.0,0.0
+2024,IE,Demolition,Informational Only,Mapped against EPA qualifier table; confirm current entry before final reporting,8445,0.105,379.0,4.488,461.0,7605.0,0.0
+2024,SX,Does Not Meet Siting Criteria,Quality Assurance Qualifier,Mapped against EPA qualifier table; confirm current entry before final reporting,43888,0.547,353.0,0.804,46.0,43489.0,0.0
+2024,J,Construction,Informational Only,Mapped against EPA qualifier table; confirm current entry before final reporting,16736,0.209,304.0,1.816,14.0,16418.0,0.0
+2024,IF,Fire - Canadian,Informational Only,Mapped against EPA qualifier table; confirm current entry before final reporting,54303,0.677,239.0,0.44,93.0,53971.0,0.0
+2024,6,QAPP Issue,Quality Assurance Qualifier,Mapped against EPA qualifier table; confirm current entry before final reporting,82533,1.029,86.0,0.104,16.0,82431.0,0.0
+2024,IJ,High Winds,Informational Only,Mapped against EPA qualifier table; confirm current entry before final reporting,5273,0.066,56.0,1.062,48.0,5169.0,0.0
+2024,IM,Prescribed Fire,Informational Only,Mapped against EPA qualifier table; confirm current entry before final reporting,22177,0.277,27.0,0.122,14.0,22136.0,0.0
+2024,IH,Fireworks,Informational Only,Mapped against EPA qualifier table; confirm current entry before final reporting,5077,0.063,15.0,0.295,5.0,5057.0,0.0
+2024,3,Field Issue,Quality Assurance Qualifier,Mapped against EPA qualifier table; confirm current entry before final reporting,6484,0.081,12.0,0.185,8.0,6464.0,0.0
+2024,V,Validated Value,Quality Assurance Qualifier,Mapped against EPA qualifier table; confirm current entry before final reporting,3237,0.04,9.0,0.278,4.0,3224.0,0.0
+2024,RM,Prescribed Fire,Request Exclusion,Mapped against EPA qualifier table; confirm current entry before final reporting,502,0.006,7.0,1.394,1.0,494.0,0.0
+2024,IG,Fire - Mexico/Central America,Informational Only,Mapped against EPA qualifier table; confirm current entry before final reporting,2716,0.034,3.0,0.11,1.0,2712.0,0.0
+2024,RT,Wildfire-U. S.,Request Exclusion,Mapped against EPA qualifier table; confirm current entry before final reporting,2584,0.032,3.0,0.116,1.0,2580.0,0.0
+2024,RG,Fire - Mexico/Central America,Request Exclusion,Mapped against EPA qualifier table; confirm current entry before final reporting,3388,0.042,2.0,0.059,0.0,3386.0,0.0
+2024,IP,Structural Fire,Informational Only,Mapped against EPA qualifier table; confirm current entry before final reporting,92,0.001,2.0,2.174,0.0,90.0,0.0
+2024,IL,Other,Informational Only,Mapped against EPA qualifier table; confirm current entry before final reporting,1193,0.015,1.0,0.084,0.0,1192.0,0.0
+2024,5,Outlier,Quality Assurance Qualifier,Mapped against EPA qualifier table; confirm current entry before final reporting,445,0.006,1.0,0.225,0.0,444.0,0.0
+2024,1V,Data reviewed and validated,Quality Assurance Qualifier,Mapped against EPA qualifier table; confirm current entry before final reporting,17859,0.223,0.0,0.0,3.0,17856.0,0.0
+2024,RF,Fire - Canadian,Request Exclusion,Mapped against EPA qualifier table; confirm current entry before final reporting,4223,0.053,0.0,0.0,0.0,4223.0,0.0
+2024,IA,African Dust,Informational Only,Mapped against EPA qualifier table; confirm current entry before final reporting,3997,0.05,0.0,0.0,2.0,3995.0,0.0
+2024,W,Flow Rate Average out of Spec,Quality Assurance Qualifier,Mapped against EPA qualifier table; confirm current entry before final reporting,1013,0.013,0.0,0.0,2.0,1011.0,0.0
+2024,RJ,High Winds,Request Exclusion,Mapped against EPA qualifier table; confirm current entry before final reporting,455,0.006,0.0,0.0,0.0,455.0,0.0
+2024,RA,African Dust,Request Exclusion,Mapped against EPA qualifier table; confirm current entry before final reporting,431,0.005,0.0,0.0,0.0,431.0,0.0
+2024,QT,Temperature Sensor Questionable,Quality Assurance Qualifier,Mapped against EPA qualifier table; confirm current entry before final reporting,306,0.004,0.0,0.0,0.0,306.0,0.0
+2024,IK,Infrequent Large Gatherings,Informational Only,Mapped against EPA qualifier table; confirm current entry before final reporting,302,0.004,0.0,0.0,0.0,302.0,0.0
+2024,RH,Fireworks,Request Exclusion,Mapped against EPA qualifier table; confirm current entry before final reporting,281,0.004,0.0,0.0,0.0,281.0,0.0
+2024,IC,Chemical Spills & Industrial Accidents,Informational Only,Mapped against EPA qualifier table; confirm current entry before final reporting,72,0.001,0.0,0.0,0.0,72.0,0.0
+2024,RL,Other,Request Exclusion,Mapped against EPA qualifier table; confirm current entry before final reporting,52,0.001,0.0,0.0,0.0,52.0,0.0
+2024,NS,Influenced by nearby source,Quality Assurance Qualifier,Mapped against EPA qualifier table; confirm current entry before final reporting,36,0.0,0.0,0.0,0.0,36.0,0.0
+2024,RP,Structural Fire,Request Exclusion,Mapped against EPA qualifier table; confirm current entry before final reporting,21,0.0,0.0,0.0,0.0,21.0,0.0
+2024,ID,Cleanup After a Major Disaster,Informational Only,Mapped against EPA qualifier table; confirm current entry before final reporting,5,0.0,0.0,0.0,0.0,5.0,0.0
+2024,IR,Unique Traffic Disruption,Informational Only,Mapped against EPA qualifier table; confirm current entry before final reporting,2,0.0,0.0,0.0,0.0,2.0,0.0
+2024,RR,Unique Traffic Disruption,Request Exclusion,Mapped against EPA qualifier table; confirm current entry before final reporting,2,0.0,0.0,0.0,0.0,2.0,0.0
+2024,RI,High Pollen Count,Request Exclusion,Mapped against EPA qualifier table; confirm current entry before final reporting,2,0.0,0.0,0.0,0.0,2.0,0.0
+2024,TT,Transport Temperature is Out of Specs,Quality Assurance Qualifier,Mapped against EPA qualifier table; confirm current entry before final reporting,1,0.0,0.0,0.0,0.0,1.0,0.0
+2025,(blank),No qualifier recorded,No qualifier recorded,Blank qualifier,7593852,91.685,188440.0,2.481,69431.0,7335981.0,0.0
+2025,2,Operational Deviation,Quality Assurance Qualifier,Mapped against EPA qualifier table; confirm current entry before final reporting,129770,1.567,2073.0,1.597,586.0,127111.0,0.0
+2025,MD,Value less than MDL,Quality Assurance Qualifier,Mapped against EPA qualifier table; confirm current entry before final reporting,1968,0.024,1773.0,90.091,24.0,171.0,0.0
+2025,1,Deviation from a CFR/Critical Criteria Requirement,Quality Assurance Qualifier,Mapped against EPA qualifier table; confirm current entry before final reporting,46932,0.567,937.0,1.997,530.0,45465.0,0.0
+2025,SX,Does Not Meet Siting Criteria,Quality Assurance Qualifier,Mapped against EPA qualifier table; confirm current entry before final reporting,50189,0.606,788.0,1.57,127.0,49274.0,0.0
+2025,IL,Other,Informational Only,Mapped against EPA qualifier table; confirm current entry before final reporting,5880,0.071,699.0,11.888,313.0,4868.0,0.0
+2025,QX,Does not meet QC criteria,Quality Assurance Qualifier,Mapped against EPA qualifier table; confirm current entry before final reporting,20370,0.246,623.0,3.058,60.0,19687.0,0.0
+2025,J,Construction,Informational Only,Mapped against EPA qualifier table; confirm current entry before final reporting,9731,0.117,465.0,4.779,31.0,9235.0,0.0
+2025,IF,Fire - Canadian,Informational Only,Mapped against EPA qualifier table; confirm current entry before final reporting,115980,1.4,196.0,0.169,55.0,115729.0,0.0
+2025,IT,Wildfire-U. S.,Informational Only,Mapped against EPA qualifier table; confirm current entry before final reporting,48557,0.586,194.0,0.4,44.0,48319.0,0.0
+2025,IM,Prescribed Fire,Informational Only,Mapped against EPA qualifier table; confirm current entry before final reporting,31390,0.379,154.0,0.491,77.0,31159.0,0.0
+2025,6,QAPP Issue,Quality Assurance Qualifier,Mapped against EPA qualifier table; confirm current entry before final reporting,182911,2.208,116.0,0.063,112.0,182683.0,0.0
+2025,3,Field Issue,Quality Assurance Qualifier,Mapped against EPA qualifier table; confirm current entry before final reporting,9015,0.109,107.0,1.187,53.0,8855.0,0.0
+2025,IE,Demolition,Informational Only,Mapped against EPA qualifier table; confirm current entry before final reporting,3004,0.036,69.0,2.297,14.0,2921.0,0.0
+2025,IJ,High Winds,Informational Only,Mapped against EPA qualifier table; confirm current entry before final reporting,8682,0.105,68.0,0.783,29.0,8585.0,0.0
+2025,QT,Temperature Sensor Questionable,Quality Assurance Qualifier,Mapped against EPA qualifier table; confirm current entry before final reporting,640,0.008,48.0,7.5,3.0,589.0,0.0
+2025,IH,Fireworks,Informational Only,Mapped against EPA qualifier table; confirm current entry before final reporting,5080,0.061,42.0,0.827,9.0,5029.0,0.0
+2025,V,Validated Value,Quality Assurance Qualifier,Mapped against EPA qualifier table; confirm current entry before final reporting,2504,0.03,22.0,0.879,17.0,2465.0,0.0
+2025,IA,African Dust,Informational Only,Mapped against EPA qualifier table; confirm current entry before final reporting,6186,0.075,9.0,0.145,7.0,6170.0,0.0
+2025,1V,Data reviewed and validated,Quality Assurance Qualifier,Mapped against EPA qualifier table; confirm current entry before final reporting,5917,0.071,9.0,0.152,0.0,5908.0,0.0
+2025,NS,Influenced by nearby source,Quality Assurance Qualifier,Mapped against EPA qualifier table; confirm current entry before final reporting,332,0.004,3.0,0.904,2.0,327.0,0.0
+2025,RJ,High Winds,Request Exclusion,Mapped against EPA qualifier table; confirm current entry before final reporting,189,0.002,2.0,1.058,0.0,187.0,0.0
+2025,ID,Cleanup After a Major Disaster,Informational Only,Mapped against EPA qualifier table; confirm current entry before final reporting,336,0.004,1.0,0.298,3.0,332.0,0.0
+2025,W,Flow Rate Average out of Spec,Quality Assurance Qualifier,Mapped against EPA qualifier table; confirm current entry before final reporting,75,0.001,1.0,1.333,4.0,70.0,0.0
+2025,RT,Wildfire-U. S.,Request Exclusion,Mapped against EPA qualifier table; confirm current entry before final reporting,1802,0.022,0.0,0.0,0.0,1802.0,0.0
+2025,RH,Fireworks,Request Exclusion,Mapped against EPA qualifier table; confirm current entry before final reporting,321,0.004,0.0,0.0,0.0,321.0,0.0
+2025,5,Outlier,Quality Assurance Qualifier,Mapped against EPA qualifier table; confirm current entry before final reporting,286,0.003,0.0,0.0,0.0,286.0,0.0
+2025,IG,Fire - Mexico/Central America,Informational Only,Mapped against EPA qualifier table; confirm current entry before final reporting,249,0.003,0.0,0.0,0.0,249.0,0.0
+2025,IP,Structural Fire,Informational Only,Mapped against EPA qualifier table; confirm current entry before final reporting,202,0.002,0.0,0.0,0.0,202.0,0.0
+2025,RF,Fire - Canadian,Request Exclusion,Mapped against EPA qualifier table; confirm current entry before final reporting,48,0.001,0.0,0.0,0.0,48.0,0.0
+2025,VB,Value below normal; no reason to invalidate,Quality Assurance Qualifier,Mapped against EPA qualifier table; confirm current entry before final reporting,31,0.0,0.0,0.0,0.0,31.0,0.0
+2025,TT,Transport Temperature is Out of Specs,Quality Assurance Qualifier,Mapped against EPA qualifier table; confirm current entry before final reporting,30,0.0,0.0,0.0,0.0,30.0,0.0
+2025,IS,Volcanic Eruptions,Informational Only,Mapped against EPA qualifier table; confirm current entry before final reporting,23,0.0,0.0,0.0,0.0,23.0,0.0
+2025,RM,Prescribed Fire,Request Exclusion,Mapped against EPA qualifier table; confirm current entry before final reporting,21,0.0,0.0,0.0,0.0,21.0,0.0
+2025,IK,Infrequent Large Gatherings,Informational Only,Mapped against EPA qualifier table; confirm current entry before final reporting,18,0.0,0.0,0.0,0.0,18.0,0.0
+2025,II,High Pollen Count,Informational Only,Mapped against EPA qualifier table; confirm current entry before final reporting,4,0.0,0.0,0.0,0.0,4.0,0.0
+2025,4,Lab Issue,Quality Assurance Qualifier,Mapped against EPA qualifier table; confirm current entry before final reporting,4,0.0,0.0,0.0,0.0,4.0,0.0
+2025,Y,Elapsed Sample Time out of Spec,Quality Assurance Qualifier,Mapped against EPA qualifier table; confirm current entry before final reporting,2,0.0,0.0,0.0,1.0,1.0,0.0
+2025,RP,Structural Fire,Request Exclusion,Mapped against EPA qualifier table; confirm current entry before final reporting,2,0.0,0.0,0.0,0.0,2.0,0.0
+2025,IR,Unique Traffic Disruption,Informational Only,Mapped against EPA qualifier table; confirm current entry before final reporting,1,0.0,0.0,0.0,0.0,1.0,0.0
+2025,RL,Other,Request Exclusion,Mapped against EPA qualifier table; confirm current entry before final reporting,1,0.0,0.0,0.0,0.0,1.0,0.0

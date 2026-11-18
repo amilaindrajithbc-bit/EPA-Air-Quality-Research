@@ -1,0 +1,19 @@
+year,parameter_code,qualifier_code,epa_description,record_count
+2024,88101,LK,Analyte identified; reported value may be biased high,0
+2024,88101,LL,Analyte identified; reported value may be biased low,0
+2024,88101,CC,Clean canister residue,0
+2024,88101,LJ,Analyte identification acceptable; reported value is an estimate,0
+2024,88101,9,Negative value detected - zero reported,0
+2024,88101,ND,"No value detected, zero reported",0
+2024,88101,CL,Surrogate recoveries outside control limits,0
+2024,88101,SS,Value substituted from secondary monitor,0
+2024,88101,CB,Values have been blank corrected,0
+2025,88101,LK,Analyte identified; reported value may be biased high,0
+2025,88101,LL,Analyte identified; reported value may be biased low,0
+2025,88101,CC,Clean canister residue,0
+2025,88101,LJ,Analyte identification acceptable; reported value is an estimate,0
+2025,88101,9,Negative value detected - zero reported,0
+2025,88101,ND,"No value detected, zero reported",0
+2025,88101,CL,Surrogate recoveries outside control limits,0
+2025,88101,SS,Value substituted from secondary monitor,0
+2025,88101,CB,Values have been blank corrected,0

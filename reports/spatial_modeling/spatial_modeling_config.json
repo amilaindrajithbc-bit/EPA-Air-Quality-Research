@@ -1,0 +1,24 @@
+{
+  "target": "target_pm25",
+  "features": [
+    "hour",
+    "day_of_week",
+    "month",
+    "latitude",
+    "longitude"
+  ],
+  "excluded_model_features": [
+    "state_key",
+    "county_key",
+    "site_key",
+    "spatial_split"
+  ],
+  "random_state": 42,
+  "hist_gradient_boosting_training_sample": 300000,
+  "ridge_alpha": 10.0,
+  "evaluation_design": [
+    "primary_model_on_primary_test",
+    "primary_model_on_clean_test",
+    "sensitivity_model_on_clean_test"
+  ]
+}

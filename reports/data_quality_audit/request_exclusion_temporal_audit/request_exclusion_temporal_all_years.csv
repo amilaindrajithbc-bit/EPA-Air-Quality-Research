@@ -1,0 +1,3 @@
+year,exact_one_hour_pairs,target_flagged_pairs,lag_flagged_pairs,either_observation_flagged_pairs,both_observations_flagged_pairs,flagged_negative_targets,flagged_negative_lags,flagged_targets_with_measurements,flagged_lags_with_measurements
+2024,7984657,11864.0,11867.0,12099.0,11632.0,12.0,12.0,11864.0,11867.0
+2025,8248438,2369.0,2380.0,2599.0,2150.0,2.0,1.0,2369.0,2380.0
