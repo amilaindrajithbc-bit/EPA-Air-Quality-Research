@@ -1,8 +1,7 @@
+
 # EPA PM2.5 Air Quality Research and Prediction Application
 
 ## Evaluating the Robustness of PM2.5 Prediction Across Time and Monitoring Locations Using U.S. EPA Regulatory Data
-
----
 
 ## 1. Project Overview
 
@@ -10,9 +9,17 @@ This project investigates the robustness of machine learning-based PM2.5 predict
 
 The research uses hourly PM2.5 observations from 2024 and 2025 to evaluate how machine learning models perform under different temporal and spatial evaluation conditions.
 
-The project includes large-scale data processing, data quality auditing, exploratory data analysis, spatial and temporal dataset construction, machine learning experiments, prediction error analysis and an interactive Streamlit application.
+The project includes:
 
-The developed application provides an interface for exploring the processed EPA datasets, examining model performance and investigating prediction errors.
+- Large-scale data processing
+- Data quality auditing
+- Exploratory data analysis
+- Spatial and temporal dataset construction
+- Machine learning experiments
+- Prediction error analysis
+- An interactive Streamlit application
+
+The developed application provides an interface for exploring processed EPA datasets, examining model performance and investigating prediction errors.
 
 ### Research Title
 
@@ -36,19 +43,16 @@ The main objectives of this research are:
 
 ### 3.1 Data Source
 
-The research uses hourly PM2.5 measurements obtained from the United States Environmental Protection Agency (US EPA) Air Quality System.
+The research uses hourly PM2.5 measurements obtained from the United States Environmental Protection Agency Air Quality System.
 
-**Data source:** US EPA Air Quality System (AQS)
+| Item | Description |
+|---|---|
+| Data source | US EPA Air Quality System (AQS) |
+| Parameter code | 88101 |
+| Measurement | PM2.5 – Fine Particulate Matter |
+| Study period | 2024 and 2025 |
 
-**Parameter code:** 88101
-
-**Measurement:** PM2.5 – Fine Particulate Matter
-
-**Study period:** 2024 and 2025
-
-Official data source:
-
-https://www.epa.gov/aqs
+Official data source: https://www.epa.gov/aqs
 
 ### 3.2 Dataset Files
 
@@ -65,15 +69,15 @@ The original EPA datasets are large CSV files. Chunk-based processing and Parque
 
 The project contains several processed dataset groups:
 
-- Method-filtered datasets.
-- Converted Parquet datasets for 2024 and 2025.
-- Spatial training and testing datasets.
-- Spatial sensitivity datasets.
-- Temporal training datasets.
-- Shared monitoring-site evaluation datasets.
-- New monitoring-site evaluation datasets.
+- Method-filtered datasets
+- Converted Parquet datasets for 2024 and 2025
+- Spatial training and testing datasets
+- Spatial sensitivity datasets
+- Temporal training datasets
+- Shared monitoring-site evaluation datasets
+- New monitoring-site evaluation datasets
 
-The raw and processed datasets are not necessarily included in a public repository because of their large storage requirements. Users must obtain the source data and reproduce the required preprocessing steps when necessary.
+The raw and processed datasets are not necessarily included in the public repository because of their large storage requirements. Users must obtain the source data and reproduce the required preprocessing steps when necessary.
 
 ## 4. Research Methodology
 
@@ -81,18 +85,18 @@ The raw and processed datasets are not necessarily included in a public reposito
 
 The data processing workflow includes:
 
-- Chunk-based CSV reading.
-- Conversion of CSV files into Parquet format.
-- Data structure and schema verification.
-- Timestamp and measurement validation.
-- Monitoring-site identification.
-- Method-code auditing and filtering.
-- Qualifier analysis.
-- Negative and extreme measurement investigations.
-- Data coverage and completeness analysis.
-- Temporal and spatial dataset eligibility verification.
+- Chunk-based CSV reading
+- Conversion of CSV files into Parquet format
+- Data structure and schema verification
+- Timestamp and measurement validation
+- Monitoring-site identification
+- Method-code auditing and filtering
+- Qualifier analysis
+- Negative and extreme measurement investigations
+- Data coverage and completeness analysis
+- Temporal and spatial dataset eligibility verification
 
-The physical monitoring site identity is established using the combined state, county and site identifiers rather than relying on the site number alone.
+The physical monitoring-site identity is established using the combined state, county and site identifiers rather than relying on the site number alone.
 
 ### 4.2 Spatial Prediction Experiments
 
@@ -112,11 +116,11 @@ Temporal experiments use 2024 observations for model training and 2025 observati
 
 The 2025 evaluation population is divided into two groups:
 
-**Shared monitoring sites**
+**Shared Monitoring Sites**
 
 Physical monitoring sites represented in both 2024 and 2025.
 
-**New monitoring sites**
+**New Monitoring Sites**
 
 Physical monitoring sites represented in 2025 but absent from the 2024 training population.
 
@@ -126,17 +130,17 @@ Physical site identification uses the combined state, county and site identifier
 
 The research evaluates the following models:
 
-- Ridge Regression.
-- HistGradientBoostingRegressor.
-- Training mean baseline.
+- Ridge Regression
+- HistGradientBoostingRegressor
+- Training Mean Baseline
 
 The models use the following input features:
 
-- Hour.
-- Day of week.
-- Month.
-- Latitude.
-- Longitude.
+- Hour
+- Day of week
+- Month
+- Latitude
+- Longitude
 
 The temporal HistGradientBoosting model uses a 300,000-observation training sample.
 
@@ -144,13 +148,13 @@ The temporal HistGradientBoosting model uses a 300,000-observation training samp
 
 Model performance is evaluated using:
 
-- Mean Absolute Error (MAE).
-- Root Mean Squared Error (RMSE).
-- Coefficient of Determination (R²).
-- Prediction bias.
-- Underprediction analysis.
-- Concentration-band error analysis.
-- Monitoring-site-level performance analysis.
+- Mean Absolute Error (MAE)
+- Root Mean Squared Error (RMSE)
+- Coefficient of Determination (R²)
+- Prediction bias
+- Underprediction analysis
+- Concentration-band error analysis
+- Monitoring-site-level performance analysis
 
 The research also investigates elevated concentration observations and extreme prediction errors to understand the limitations of the evaluated models.
 
@@ -158,7 +162,11 @@ The research also investigates elevated concentration observations and extreme p
 
 The project provides an interactive web application developed using Streamlit.
 
-The application contains three main pages.
+The application contains three main pages:
+
+1. Main Dashboard
+2. Data Explorer
+3. Model Analysis
 
 ### 5.1 Main Dashboard
 
@@ -166,42 +174,70 @@ The main dashboard presents an overview of the research.
 
 It provides:
 
-- Research dataset statistics.
-- Monitoring-site information.
-- Temporal model performance.
-- Model comparison results.
-- Important research findings.
-- Summary information about the prediction experiments.
+- Research dataset statistics
+- Monitoring-site information
+- Temporal model performance
+- Model comparison results
+- Important research findings
+- Summary information about the prediction experiments
+
+![EPA PM2.5 Research Dashboard](docs/images/dashboard.png)
+
+*Figure 1. Main dashboard displaying research information and dataset statistics.*
 
 ### 5.2 Data Explorer
 
 The Data Explorer allows users to explore the processed EPA PM2.5 datasets.
 
+![EPA PM2.5 Data Explorer](docs/images/data_explorer.png)
+
+*Figure 2. Data Explorer with year selection, dataset information and observation filters.*
+
+![Daily PM2.5 concentration trend](docs/images/daily_pm25_trend.png)
+
+*Figure 3. Daily average PM2.5 concentration trend for the selected dataset and filters.*
+
 Its features include:
 
-- Selection of the dataset year.
-- Date-range filtering.
-- Physical monitoring-site selection.
-- PM2.5 measurement-range filtering.
-- Dataset summary statistics.
-- Daily PM2.5 concentration trends.
-- Hourly PM2.5 concentration trends.
-- Paginated observation records.
-- Download of displayed observation records.
+- Selection of the dataset year
+- Date-range filtering
+- Physical monitoring-site selection
+- PM2.5 measurement-range filtering
+- Dataset summary statistics
+- Daily PM2.5 concentration trends
+- Hourly PM2.5 concentration trends
+- Paginated observation records
+- Download of displayed observation records
 
 ### 5.3 Model Analysis
 
 The Model Analysis page provides detailed evaluation of temporal model performance.
 
-It contains five main sections:
+![Temporal model performance](docs/images/temporal_model_performance.png)
 
-1. Overall temporal model performance.
-2. Concentration-band error analysis.
-3. Prediction error and underprediction analysis.
-4. Physical monitoring-site performance.
-5. Download analysis results.
+*Figure 4. MAE and RMSE comparison for shared and new monitoring-site populations.*
 
-The page uses the generated model evaluation and error analysis CSV files.
+![Temporal model R-squared performance](docs/images/temporal_r2_performance.png)
+
+*Figure 5. Coefficient of determination (R²) comparison across the evaluated models.*
+
+![Prediction underprediction analysis](docs/images/underprediction_analysis.png)
+
+*Figure 6. Underprediction rates across observed PM2.5 concentration bands.*
+
+![Physical monitoring site performance](docs/images/site_performance.png)
+
+*Figure 7. Distribution and summary of site-level model performance.*
+
+The page contains five main sections:
+
+1. Overall temporal model performance
+2. Concentration-band error analysis
+3. Prediction error and underprediction analysis
+4. Physical monitoring-site performance
+5. Download analysis results
+
+The page uses generated model evaluation and error analysis CSV files.
 
 ## 6. Technology Stack
 
@@ -221,7 +257,7 @@ The page uses the generated model evaluation and error analysis CSV files.
 
 ## 7. Project Structure
 
-The following structure represents the actual project organisation at the time of documentation.
+The following structure represents the project organisation at the time of documentation.
 
 ```text
 EPA_Air_Quality_Research/
@@ -229,6 +265,7 @@ EPA_Air_Quality_Research/
 ├── app.py
 ├── README.md
 ├── requirements.txt
+├── project_structure.txt
 │
 ├── .vscode/
 │   └── settings.json
@@ -250,6 +287,15 @@ EPA_Air_Quality_Research/
 │       └── temporal_dataset/
 │
 ├── docs/
+│   ├── images/
+│   │   ├── dashboard.png
+│   │   ├── data_explorer.png
+│   │   ├── daily_pm25_trend.png
+│   │   ├── site_performance.png
+│   │   ├── temporal_model_performance.png
+│   │   ├── temporal_r2_performance.png
+│   │   └── underprediction_analysis.png
+│   │
 │   └── data_quality_policy.md
 │
 ├── notebooks/
@@ -308,7 +354,7 @@ Contains Python scripts for data processing, data quality auditing, dataset cons
 
 **src/**
 
-Contains the reusable application modules, including data loading, data exploration and project configuration.
+Contains reusable application modules, including data loading, data exploration and project configuration.
 
 **pages/**
 
@@ -324,7 +370,7 @@ Contains automated test modules used to verify data processing, data integrity, 
 
 **docs/**
 
-Contains supporting research and data quality documentation.
+Contains supporting research documentation, data quality policies and application screenshots.
 
 ## 8. Installation and Environment Setup
 
@@ -332,10 +378,10 @@ Contains supporting research and data quality documentation.
 
 The following software is required:
 
-- Python 3.11.
-- Anaconda or Miniconda.
-- Visual Studio Code (recommended).
-- Git (optional).
+- Python 3.11
+- Anaconda or Miniconda
+- Visual Studio Code (recommended)
+- Git (optional)
 
 ### 8.2 Clone the Repository
 
@@ -389,6 +435,7 @@ The expected dataset groups include:
 data/processed/method_filtered/
 data/processed/temporal_dataset/
 data/processed/spatial_dataset/
+
 reports/temporal_analysis/
 reports/spatial_modeling/
 reports/software_testing/
@@ -432,9 +479,9 @@ http://localhost:8501
 
 The application provides access to:
 
-- Main Dashboard.
-- Data Explorer.
-- Model Analysis.
+- Main Dashboard
+- Data Explorer
+- Model Analysis
 
 ## 11. Running Automated Tests
 
@@ -467,12 +514,12 @@ No test failures were reported in that execution.
 
 The error-handling test suite checks:
 
-- Missing Parquet files.
-- Empty datasets.
-- Invalid date ranges.
-- Invalid pagination values.
-- Invalid measurement values.
-- Physical monitoring-site filtering.
+- Missing Parquet files
+- Empty datasets
+- Invalid date ranges
+- Invalid pagination values
+- Invalid measurement values
+- Physical monitoring-site filtering
 
 All 14 error-handling tests passed.
 
@@ -520,15 +567,15 @@ reports/data_quality_audit/
 
 These include:
 
-- Annual data quality summaries.
-- Method-code verification.
-- Qualifier analysis.
-- Negative measurement investigations.
-- Extreme measurement analysis.
-- Temporal eligibility verification.
-- Physical monitoring-site eligibility.
-- Hourly completeness and gap-duration analysis.
-- Dataset reconciliation reports.
+- Annual data quality summaries
+- Method-code verification
+- Qualifier analysis
+- Negative measurement investigations
+- Extreme measurement analysis
+- Temporal eligibility verification
+- Physical monitoring-site eligibility
+- Hourly completeness and gap-duration analysis
+- Dataset reconciliation reports
 
 ### 12.2 Spatial Modelling Outputs
 
@@ -540,13 +587,13 @@ reports/spatial_modeling/
 
 These include:
 
-- Spatial model metrics.
-- Spatial prediction results.
-- Site-level performance metrics.
-- Concentration-range metrics.
-- High-concentration error analysis.
-- Spatial model configuration.
-- Spatial modelling summaries.
+- Spatial model metrics
+- Spatial prediction results
+- Site-level performance metrics
+- Concentration-range metrics
+- High-concentration error analysis
+- Spatial model configuration
+- Spatial modelling summaries
 
 ### 12.3 Temporal Analysis Outputs
 
@@ -558,14 +605,14 @@ reports/temporal_analysis/
 
 These include:
 
-- Temporal model metrics.
-- Shared-site and new-site evaluation results.
-- Concentration-band error metrics.
-- Site-level performance results.
-- Prediction error analysis.
-- Extreme error investigations.
-- Prediction reproduction checks.
-- Temporal modelling configuration and summaries.
+- Temporal model metrics
+- Shared-site and new-site evaluation results
+- Concentration-band error metrics
+- Site-level performance results
+- Prediction error analysis
+- Extreme error investigations
+- Prediction reproduction checks
+- Temporal modelling configuration and summaries
 
 ### 12.4 Dissertation Figures
 
@@ -577,11 +624,11 @@ reports/dissertation_figures/
 
 The figures support the presentation of:
 
-- Temporal model performance.
-- Concentration-band errors.
-- Multi-site PM2.5 episodes.
-- Site-level MAE distributions.
-- Temporal dataset eligibility.
+- Temporal model performance
+- Concentration-band errors
+- Multi-site PM2.5 episodes
+- Site-level MAE distributions
+- Temporal dataset eligibility
 
 ### 12.5 Software Testing Reports
 
@@ -658,9 +705,7 @@ The developed application provides an interactive interface for examining the re
 
 **Parameter:** 88101 – PM2.5
 
-**Official EPA website:**
-
-https://www.epa.gov/aqs
+**Official EPA website:** https://www.epa.gov/aqs
 
 **Research institution:** Wrexham University
 
