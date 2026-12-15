@@ -128,21 +128,26 @@ Physical site identification uses the combined state, county and site identifier
 
 ### 4.4 Machine Learning Models
 
-The research evaluates the following models:
+The project contains two distinct modelling experiments, and their baselines and predictors must not be conflated.
 
-- Ridge Regression
-- HistGradientBoostingRegressor
-- Training Mean Baseline
+**Temporal one-hour-ahead experiment**
 
-The models use the following input features:
+- Models: Ridge Regression and HistGradientBoostingRegressor (HGB).
+- Persistence benchmark: predicts the target-hour PM2.5 value using the observed PM2.5 measurement from exactly one hour earlier in the same monitoring series.
+- Predictors used by the machine-learning models: `lag_pm25`, `hour`, `day_of_week`, `month`, `latitude`, and `longitude`.
+- The strict-UTC 2024 Ridge model was fitted using the full 7,650,461-row training population.
+- HGB was fitted using a reproducible 300,000-row sample with random seed 42.
 
-- Hour
-- Day of week
-- Month
-- Latitude
-- Longitude
+Ridge and HGB therefore did not use identical training sample sizes. Their comparison evaluates the implemented model pipelines and should not be described as a controlled comparison in which algorithm choice alone explains the difference.
 
-The temporal HistGradientBoosting model uses a 300,000-observation training sample.
+**Spatial held-out-site experiment**
+
+- Models: Ridge Regression and HGB.
+- Baseline: the training-set mean.
+- Predictors: `hour`, `day_of_week`, `month`, `latitude`, and `longitude`.
+- Site identifiers and POC are not model predictors; site-specific lag PM2.5 is not used.
+
+The spatial experiment is contemporaneous prediction at held-out physical monitoring sites, not one-hour-ahead forecasting.
 
 ### 4.5 Model Evaluation
 
@@ -162,11 +167,13 @@ The research also investigates elevated concentration observations and extreme p
 
 The project provides an interactive web application developed using Streamlit.
 
-The application contains three main pages:
+The Streamlit application is organised into three main pages:
 
-1. Main Dashboard
-2. Data Explorer
-3. Model Analysis
+1. **Project Overview** — the main application page, presenting dataset summaries and the currently loaded temporal model evaluation outputs.
+2. **Data Explorer** — interactive exploration of the method-filtered 2024 and 2025 EPA datasets.
+3. **Model Analysis** — detailed analysis of the temporal 2025 evaluation outputs.
+
+The Model Analysis page is a temporal-analysis interface. It should not be interpreted as a presentation of the separate spatial held-out-site experiment. Spatial results are documented in the research reports and dissertation; the current page reads temporal CSV outputs from `reports/temporal_analysis/`.
 
 ### 5.1 Main Dashboard
 
@@ -211,7 +218,7 @@ Its features include:
 
 ### 5.3 Model Analysis
 
-The Model Analysis page provides detailed evaluation of temporal model performance.
+The Model Analysis page presents the temporal experiment only. It analyses the 2025 shared-site and new-site evaluation populations using the temporal result files. It does not currently provide a spatial held-out-site model analysis page.
 
 ![Temporal model performance](docs/images/temporal_model_performance.png)
 
@@ -237,7 +244,7 @@ The page contains five main sections:
 4. Physical monitoring-site performance
 5. Download analysis results
 
-The page uses generated model evaluation and error analysis CSV files.
+The page uses generated temporal model evaluation and error-analysis CSV files. Its site-level summaries are derived from the temporal evaluation populations; they are not the 185-site spatial holdout results.
 
 ## 6. Technology Stack
 
@@ -479,7 +486,7 @@ http://localhost:8501
 
 The application provides access to:
 
-- Main Dashboard
+- Project Overview
 - Data Explorer
 - Model Analysis
 
@@ -649,7 +656,7 @@ The research has several methodological and modelling limitations.
 
 1. The models use temporal and geographical input features rather than meteorological, emissions or other environmental predictors.
 
-2. The spatial experiment uses a random physical-site-level split. It does not establish generalisation to geographically blocked regions.
+2. The spatial experiment uses one random physical-site-level split (seed 42): 739 training sites and 185 held-out sites. It assesses performance at held-out monitoring sites but is not geographically blocked and does not establish independence from nearby training sites.
 
 3. The new-site temporal evaluation combines temporal and spatial novelty because those sites were not represented in the 2024 training population.
 
@@ -660,6 +667,10 @@ The research has several methodological and modelling limitations.
 6. The temporal evaluation represents prediction performance on subsequent-year observations using the selected features. It should not be interpreted as operational next-hour forecasting.
 
 7. Model performance depends on the available data, input features, sampling strategy and experimental design.
+
+The current verified spatial results show a modest HGB improvement over the training-set mean baseline (MAE 3.7585 versus 4.0841 µg/m³; approximately 7.97%), while HGB R² is 0.0977. This indicates limited explained variation and should not be presented as strong spatial predictive capability.
+
+The strict-UTC temporal evaluation must be interpreted separately for shared and new physical sites. On shared sites, persistence achieved the lowest MAE (1.6282 µg/m³), while Ridge achieved the best RMSE (4.1852 µg/m³) and R² (0.7546). On new sites, persistence achieved the strongest aggregate MAE, RMSE and R². The new-site persistence result does not demonstrate transferable site-specific dynamics because the baseline uses the current site's observed previous-hour measurement.
 
 These limitations should be considered when interpreting the research findings.
 
@@ -685,7 +696,7 @@ The generated research outputs are stored in:
 reports/
 ```
 
-The automated tests can be executed using Pytest to verify important data and application functionality.
+The automated tests can be executed using Pytest to verify the covered data-processing and application behaviours. A successful test run does not establish external usability, operational forecasting readiness, or validation of every research script and output.
 
 For reproducibility, the Python environment, dataset versions, configuration settings and experiment outputs should be retained and documented.
 
