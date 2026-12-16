@@ -1,0 +1,68 @@
+fold_id,check,status
+EPA_REGION_01,Correct held-out region,PASS
+EPA_REGION_01,Training sites belong to other regions,PASS
+EPA_REGION_01,No physical-site overlap,PASS
+EPA_REGION_01,Expected test-site count,PASS
+EPA_REGION_01,Expected training-site count,PASS
+EPA_REGION_01,Test fold identifier correct,PASS
+EPA_REGION_02,Correct held-out region,PASS
+EPA_REGION_02,Training sites belong to other regions,PASS
+EPA_REGION_02,No physical-site overlap,PASS
+EPA_REGION_02,Expected test-site count,PASS
+EPA_REGION_02,Expected training-site count,PASS
+EPA_REGION_02,Test fold identifier correct,PASS
+EPA_REGION_03,Correct held-out region,PASS
+EPA_REGION_03,Training sites belong to other regions,PASS
+EPA_REGION_03,No physical-site overlap,PASS
+EPA_REGION_03,Expected test-site count,PASS
+EPA_REGION_03,Expected training-site count,PASS
+EPA_REGION_03,Test fold identifier correct,PASS
+EPA_REGION_04,Correct held-out region,PASS
+EPA_REGION_04,Training sites belong to other regions,PASS
+EPA_REGION_04,No physical-site overlap,PASS
+EPA_REGION_04,Expected test-site count,PASS
+EPA_REGION_04,Expected training-site count,PASS
+EPA_REGION_04,Test fold identifier correct,PASS
+EPA_REGION_05,Correct held-out region,PASS
+EPA_REGION_05,Training sites belong to other regions,PASS
+EPA_REGION_05,No physical-site overlap,PASS
+EPA_REGION_05,Expected test-site count,PASS
+EPA_REGION_05,Expected training-site count,PASS
+EPA_REGION_05,Test fold identifier correct,PASS
+EPA_REGION_06,Correct held-out region,PASS
+EPA_REGION_06,Training sites belong to other regions,PASS
+EPA_REGION_06,No physical-site overlap,PASS
+EPA_REGION_06,Expected test-site count,PASS
+EPA_REGION_06,Expected training-site count,PASS
+EPA_REGION_06,Test fold identifier correct,PASS
+EPA_REGION_07,Correct held-out region,PASS
+EPA_REGION_07,Training sites belong to other regions,PASS
+EPA_REGION_07,No physical-site overlap,PASS
+EPA_REGION_07,Expected test-site count,PASS
+EPA_REGION_07,Expected training-site count,PASS
+EPA_REGION_07,Test fold identifier correct,PASS
+EPA_REGION_08,Correct held-out region,PASS
+EPA_REGION_08,Training sites belong to other regions,PASS
+EPA_REGION_08,No physical-site overlap,PASS
+EPA_REGION_08,Expected test-site count,PASS
+EPA_REGION_08,Expected training-site count,PASS
+EPA_REGION_08,Test fold identifier correct,PASS
+EPA_REGION_09,Correct held-out region,PASS
+EPA_REGION_09,Training sites belong to other regions,PASS
+EPA_REGION_09,No physical-site overlap,PASS
+EPA_REGION_09,Expected test-site count,PASS
+EPA_REGION_09,Expected training-site count,PASS
+EPA_REGION_09,Test fold identifier correct,PASS
+EPA_REGION_10,Correct held-out region,PASS
+EPA_REGION_10,Training sites belong to other regions,PASS
+EPA_REGION_10,No physical-site overlap,PASS
+EPA_REGION_10,Expected test-site count,PASS
+EPA_REGION_10,Expected training-site count,PASS
+EPA_REGION_10,Test fold identifier correct,PASS
+GLOBAL,All US sites assigned,PASS
+GLOBAL,No duplicate physical-site assignments,PASS
+GLOBAL,All ten EPA regions represented,PASS
+GLOBAL,All sites have a fold assignment,PASS
+GLOBAL,Held-out region matches EPA region,PASS
+GLOBAL,Mexico site accounted for,PASS
+GLOBAL,Total site reconciliation,PASS

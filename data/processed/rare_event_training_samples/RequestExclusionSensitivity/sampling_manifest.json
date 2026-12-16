@@ -1,0 +1,36 @@
+{
+    "dataset": "RequestExclusionSensitivity",
+    "source_file": "D:\\EPA_Air_Quality_Research\\data\\processed\\temporal_validation_split\\sensitivity_train_jan_sep.parquet",
+    "target_column": "target_pm25",
+    "extreme_threshold": 100.0,
+    "sample_size": 300000,
+    "population_rows": 5683180,
+    "extreme_population_rows": 1827,
+    "ordinary_population_rows": 5681353,
+    "ordinary_sample_rows": 298173,
+    "low_inclusion_probability": 0.052482744867287774,
+    "normalised_extreme_weight": 0.05278734792844851,
+    "normalised_ordinary_weight": 1.005803870623211,
+    "baseline_seed": 0.42,
+    "enriched_seed": 0.43,
+    "duckdb_version": "1.5.6",
+    "generated_utc": "2026-11-29T16:21:22.690903+00:00",
+    "samples": {
+        "HGB_A": "D:\\EPA_Air_Quality_Research\\data\\processed\\rare_event_training_samples\\RequestExclusionSensitivity\\HGB_A_random_300k.parquet",
+        "HGB_B": "D:\\EPA_Air_Quality_Research\\data\\processed\\rare_event_training_samples\\RequestExclusionSensitivity\\HGB_BC_enriched_300k.parquet",
+        "HGB_C": "D:\\EPA_Air_Quality_Research\\data\\processed\\rare_event_training_samples\\RequestExclusionSensitivity\\HGB_BC_enriched_300k.parquet"
+    },
+    "HGB_B_uses_sample_weight": false,
+    "HGB_C_uses_sample_weight": true,
+    "HGB_B_and_HGB_C_same_rows": true,
+    "validation_data_used": false,
+    "original_data_modified": false,
+    "checks": {
+        "Baseline sample has exactly 300,000 rows": true,
+        "Enriched sample has exactly 300,000 rows": true,
+        "All source observations >=100 are included": true,
+        "No invalid enriched sample weights": true,
+        "Mean enriched sample weight is approximately 1": true,
+        "Low inclusion probability is valid": true
+    }
+}

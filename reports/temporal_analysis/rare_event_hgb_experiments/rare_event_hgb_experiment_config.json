@@ -1,0 +1,41 @@
+{
+    "training_period": "2024-01-01 to 2024-09-30",
+    "validation_period": "2024-10-01 to 2024-12-31",
+    "target": "target_pm25",
+    "features": [
+        "lag_pm25",
+        "hour",
+        "day_of_week",
+        "month",
+        "latitude",
+        "longitude"
+    ],
+    "sample_size": 300000,
+    "experiments": {
+        "HGB-A": {
+            "filename": "HGB_A_random_300k.parquet",
+            "use_weights": false
+        },
+        "HGB-B": {
+            "filename": "HGB_BC_enriched_300k.parquet",
+            "use_weights": false
+        },
+        "HGB-C": {
+            "filename": "HGB_BC_enriched_300k.parquet",
+            "use_weights": true
+        }
+    },
+    "hgb_parameters": {
+        "learning_rate": 0.08,
+        "max_iter": 100,
+        "max_leaf_nodes": 31,
+        "l2_regularization": 1.0,
+        "early_stopping": true,
+        "random_state": 42
+    },
+    "batch_size": 100000,
+    "scikit_learn_version": "1.9.1",
+    "duckdb_version": "1.5.6",
+    "validation_data_modified": false,
+    "original_training_data_modified": false
+}

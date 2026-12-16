@@ -1,0 +1,3 @@
+boundary_name,year,site,series_id,poc,method_code,record_count,valid_measurement_count,first_timestamp_utc,last_timestamp_utc,mean_pm25,median_pm25,minimum_pm25,maximum_pm25
+site13_poc3_poc4_end_2025,2025,13-069-0002,13-069-0002|POC:3|METHOD:636,3,636,120,120,2025-07-27 00:00:00+00:00,2025-07-31 23:00:00+00:00,7.5616666666666665,7.35,4.0,12.2
+site13_poc3_poc4_end_2025,2025,13-069-0002,13-069-0002|POC:4|METHOD:636,4,636,60,60,2025-07-27 00:00:00+00:00,2025-07-29 11:00:00+00:00,6.128333333333333,6.1,4.0,10.2

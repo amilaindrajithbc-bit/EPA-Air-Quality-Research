@@ -1,0 +1,118 @@
+STRICT UTC 2025 TEMPORAL TRANSFER EVALUATION
+=================================================================
+
+UTC cutoff: 2025-01-01 06:00:00
+
+Training dataset: D:\EPA_Air_Quality_Research\data\processed\temporal_transfer_2025_utc_strict\train_2024_before_2025_utc_cutoff.parquet
+
+Predictors:
+lag_pm25, hour, day_of_week, month, latitude, longitude
+
+TRAINING SAMPLE SUMMARY
+-----------------------------------------------------------------
+{
+    "sample_rows": 300000,
+    "random_state": 42,
+    "target_mean": 7.355594000000001,
+    "target_median": 6.0,
+    "target_max": 890.8,
+    "target_ge_35": 1910,
+    "target_ge_100": 103,
+    "target_ge_500": 1,
+    "target_ge_1000": 0
+}
+
+DATASET AUDITS
+-----------------------------------------------------------------
+{
+    "Strict_UTC_Training": {
+        "rows": 7650461,
+        "missing_target": 0,
+        "missing_lag": 0,
+        "negative_values": 0,
+        "method_code_errors": 0,
+        "missing_timestamps": 0,
+        "invalid_time_pairs": 0,
+        "first_timestamp_gmt": "2024-01-01 05:00:00",
+        "last_timestamp_gmt": "2025-01-01 05:26:00",
+        "rows_at_or_after_cutoff": 0
+    },
+    "2025_Shared_Sites": {
+        "rows": 7627383,
+        "missing_target": 0,
+        "missing_lag": 0,
+        "negative_values": 0,
+        "method_code_errors": 0,
+        "missing_timestamps": 0,
+        "invalid_time_pairs": 0,
+        "first_timestamp_gmt": "2025-01-01 06:00:00",
+        "last_timestamp_gmt": "2026-01-01 09:00:00",
+        "rows_at_or_after_cutoff": 7627383
+    },
+    "2025_New_Sites": {
+        "rows": 311563,
+        "missing_target": 0,
+        "missing_lag": 0,
+        "negative_values": 0,
+        "method_code_errors": 0,
+        "missing_timestamps": 0,
+        "invalid_time_pairs": 0,
+        "first_timestamp_gmt": "2025-01-01 06:00:00",
+        "last_timestamp_gmt": "2026-01-01 08:00:00",
+        "rows_at_or_after_cutoff": 311563
+    }
+}
+
+MODEL METRICS
+-----------------------------------------------------------------
+      n      MAE     RMSE       R2  Bias_pred_minus_actual  Underprediction_percent           dataset                model
+7627383 1.628227 4.326187 0.737834               -0.000032                46.379118 2025_Shared_Sites          Persistence
+7627383 1.705808 4.185174 0.754647               -0.039663                41.001219 2025_Shared_Sites                Ridge
+7627383 1.717610 5.565631 0.566096               -0.038896                42.348103 2025_Shared_Sites HistGradientBoosting
+ 311563 1.136578 2.649345 0.848285               -0.000451                47.173766    2025_New_Sites          Persistence
+ 311563 1.301116 2.658127 0.847277                0.033902                37.570572    2025_New_Sites                Ridge
+ 311563 1.265198 3.130274 0.788205                0.058796                40.065412    2025_New_Sites HistGradientBoosting
+
+CONCENTRATION-BAND METRICS
+-----------------------------------------------------------------
+          dataset                model concentration_band       n        MAE       RMSE
+2025_Shared_Sites          Persistence                 <5 3001607   0.970317   1.894589
+2025_Shared_Sites          Persistence               5-15 3957303   1.610821   2.869838
+2025_Shared_Sites          Persistence              15-35  601960   3.641948   6.117655
+2025_Shared_Sites          Persistence             35-100   61717  10.439553  19.299227
+2025_Shared_Sites          Persistence            100-500    4638  54.752307  87.745768
+2025_Shared_Sites          Persistence              >=500     158 262.971519 339.037457
+2025_Shared_Sites                Ridge                 <5 3001607   1.226965   1.921180
+2025_Shared_Sites                Ridge               5-15 3957303   1.458811   2.484434
+2025_Shared_Sites                Ridge              15-35  601960   4.076039   5.927001
+2025_Shared_Sites                Ridge             35-100   61717  12.664691  18.937570
+2025_Shared_Sites                Ridge            100-500    4638  59.071981  85.706873
+2025_Shared_Sites                Ridge              >=500     158 289.918727 362.346857
+2025_Shared_Sites HistGradientBoosting                 <5 3001607   1.102863   1.805291
+2025_Shared_Sites HistGradientBoosting               5-15 3957303   1.475422   2.374527
+2025_Shared_Sites HistGradientBoosting              15-35  601960   3.890755   5.841740
+2025_Shared_Sites HistGradientBoosting             35-100   61717  16.335204  21.399065
+2025_Shared_Sites HistGradientBoosting            100-500    4638 107.282982 133.093241
+2025_Shared_Sites HistGradientBoosting              >=500     158 658.245136 680.710406
+   2025_New_Sites          Persistence                 <5  140728   0.667034   1.237395
+   2025_New_Sites          Persistence               5-15  146791   1.218631   2.104564
+   2025_New_Sites          Persistence              15-35   21565   2.745189   4.777896
+   2025_New_Sites          Persistence             35-100    2379   7.756242  14.389901
+   2025_New_Sites          Persistence            100-500     100  37.091000  57.993133
+   2025_New_Sites          Persistence              >=500       0        NaN        NaN
+   2025_New_Sites                Ridge                 <5  140728   0.970173   1.371580
+   2025_New_Sites                Ridge               5-15  146791   1.133148   1.851015
+   2025_New_Sites                Ridge              15-35   21565   3.377240   4.844779
+   2025_New_Sites                Ridge             35-100    2379  10.623294  15.146548
+   2025_New_Sites                Ridge            100-500     100  44.103362  61.785945
+   2025_New_Sites                Ridge              >=500       0        NaN        NaN
+   2025_New_Sites HistGradientBoosting                 <5  140728   0.825582   1.282681
+   2025_New_Sites HistGradientBoosting               5-15  146791   1.136362   1.897114
+   2025_New_Sites HistGradientBoosting              15-35   21565   3.110221   4.879026
+   2025_New_Sites HistGradientBoosting             35-100    2379  15.411732  20.191751
+   2025_New_Sites HistGradientBoosting            100-500     100  74.620671  89.986464
+   2025_New_Sites HistGradientBoosting              >=500       0        NaN        NaN
+
+IMPORTANT INTERPRETATION
+-----------------------------------------------------------------
+This is a strict UTC out-of-time evaluation. Training target timestamps precede the earliest 2025 test target timestamp. The 2025 datasets were previously explored and are not an untouched test set.

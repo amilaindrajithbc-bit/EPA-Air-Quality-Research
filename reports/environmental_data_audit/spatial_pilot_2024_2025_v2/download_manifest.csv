@@ -1,0 +1,11 @@
+epa_site_id,http_status,epa_latitude,epa_longitude,power_latitude,power_longitude,epa_to_power_coordinate_distance_km,hourly_records,missing_cells,fill_value_cells,json_file,status
+15-001-2021,200,19.977467,-155.798067,19.977,-155.798,0.05239802345870634,168,0,0,D:\EPA_Air_Quality_Research\data\raw\nasa_power\spatial_pilot_2024_2025_v2\15-001-2021.json,SUCCESS
+13-069-0002,200,31.513097,-82.749971,31.513,-82.75,0.011130751017839315,168,0,0,D:\EPA_Air_Quality_Research\data\raw\nasa_power\spatial_pilot_2024_2025_v2\13-069-0002.json,SUCCESS
+48-349-1051,200,32.031946,-96.399147,32.032,-96.399,0.0151020931603655,168,0,0,D:\EPA_Air_Quality_Research\data\raw\nasa_power\spatial_pilot_2024_2025_v2\48-349-1051.json,SUCCESS
+06-029-0018,200,35.642943,-117.715066,35.643,-117.715,0.008702960699514678,168,0,0,D:\EPA_Air_Quality_Research\data\raw\nasa_power\spatial_pilot_2024_2025_v2\06-029-0018.json,SUCCESS
+18-035-0006,200,40.203338,-85.387819,40.203,-85.388,0.04060592045006464,168,0,0,D:\EPA_Air_Quality_Research\data\raw\nasa_power\spatial_pilot_2024_2025_v2\18-035-0006.json,SUCCESS
+34-041-0007,200,40.92458,-75.067815,40.925,-75.068,0.049220446696579885,168,0,0,D:\EPA_Air_Quality_Research\data\raw\nasa_power\spatial_pilot_2024_2025_v2\34-041-0007.json,SUCCESS
+56-037-0007,200,41.592536,-109.220852,41.593,-109.221,0.05304221017274015,168,0,0,D:\EPA_Air_Quality_Research\data\raw\nasa_power\spatial_pilot_2024_2025_v2\56-037-0007.json,SUCCESS
+27-013-5510,200,44.1364,-93.9813,44.136,-93.981,0.05051202798848001,168,0,0,D:\EPA_Air_Quality_Research\data\raw\nasa_power\spatial_pilot_2024_2025_v2\27-013-5510.json,SUCCESS
+53-077-0005,200,46.31932,-119.999677,46.319,-120.0,0.043375105784884745,168,0,0,D:\EPA_Air_Quality_Research\data\raw\nasa_power\spatial_pilot_2024_2025_v2\53-077-0005.json,SUCCESS
+02-170-0010,200,61.52275,-149.083639,61.523,-149.084,0.03375057793361776,168,0,0,D:\EPA_Air_Quality_Research\data\raw\nasa_power\spatial_pilot_2024_2025_v2\02-170-0010.json,SUCCESS

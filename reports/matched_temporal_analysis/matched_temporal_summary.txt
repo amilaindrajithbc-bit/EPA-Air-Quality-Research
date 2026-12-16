@@ -1,0 +1,24 @@
+MATCHED TEMPORAL DATASET SUMMARY
+======================================================================
+2024 exact pairs: 7,990,489
+2024 negative pairs: 339,496
+2024 eligible pairs: 7,650,993
+
+2025 exact pairs: 8,254,309
+2025 negative pairs: 315,360
+2025 eligible pairs: 7,938,949
+
+2024 training rows: 7,650,993
+2025 shared rows: 7,627,386
+2025 new rows: 311,563
+Shared physical sites: 889
+New physical sites: 55
+Shared/new overlap: 0
+
+FINAL VERIFICATION
+2024 output matches eligible pairs: PASS
+2025 shared and new outputs reconcile: PASS
+No physical-site overlap: PASS
+2024 output is non-empty: PASS
+2025 shared output is non-empty: PASS
+2025 new output is non-empty: PASS

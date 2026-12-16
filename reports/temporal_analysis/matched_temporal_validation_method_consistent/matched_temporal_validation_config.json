@@ -1,0 +1,154 @@
+{
+    "experiment": "Matched one-hour temporal prediction with chronological within-2024 validation",
+    "dataset_version": "method_consistent",
+    "training_period": "2024-01-01 to 2024-09-30",
+    "validation_period": "2024-10-01 to 2024-12-31",
+    "matching_time_basis": "GMT",
+    "calendar_feature_time_basis": "Local time",
+    "target": "target_pm25",
+    "features": [
+        "lag_pm25",
+        "hour",
+        "day_of_week",
+        "month",
+        "latitude",
+        "longitude"
+    ],
+    "site_identifiers": [
+        "state_code",
+        "county_code",
+        "site_num"
+    ],
+    "method_code_columns": [
+        "target_method_code",
+        "lag_method_code"
+    ],
+    "method_consistency_rule": "target_method_code and lag_method_code must both be non-null, non-empty and equal after trimming whitespace.",
+    "validation_design": "Chronological within-year validation at monitoring locations that may occur in both training and validation periods.",
+    "diagnostic_sites": [
+        [
+            4,
+            21,
+            3015
+        ],
+        [
+            6,
+            29,
+            10
+        ],
+        [
+            25,
+            9,
+            2006
+        ],
+        [
+            80,
+            26,
+            6
+        ]
+    ],
+    "diagnostic_output": "One streamed CSV per experiment and model, containing individual predictions for selected sites.",
+    "persistence_baseline": "prediction = lag_pm25",
+    "sample_size": 300000,
+    "sample_method": "DuckDB reservoir sample, repeatable seed",
+    "random_state": 42,
+    "ridge": {
+        "alpha": 10.0,
+        "solver": "lsqr"
+    },
+    "hist_gradient_boosting": {
+        "learning_rate": 0.08,
+        "max_iter": 100,
+        "max_leaf_nodes": 31,
+        "l2_regularization": 1.0,
+        "early_stopping": true,
+        "random_state": 42
+    },
+    "batch_size": 100000,
+    "concentration_bands": [
+        "<5",
+        "5-15",
+        "15-35",
+        "35-100",
+        "100-500",
+        ">=500"
+    ],
+    "bias_definition": "mean(predicted - actual); negative means underprediction",
+    "experiments": [
+        {
+            "experiment": "Primary",
+            "training_file": "D:\\EPA_Air_Quality_Research\\data\\processed\\temporal_validation_split_method_consistent\\primary_train_jan_sep.parquet",
+            "validation_file": "D:\\EPA_Air_Quality_Research\\data\\processed\\temporal_validation_split_method_consistent\\primary_validation_oct_dec.parquet",
+            "training_rows": 5694492,
+            "validation_rows": 1956497,
+            "training_date_range": [
+                "2024-01-01 00:00:00",
+                "2024-09-30 00:00:00"
+            ],
+            "validation_date_range": [
+                "2024-10-01 00:00:00",
+                "2024-12-31 00:00:00"
+            ],
+            "training_physical_sites": 910,
+            "validation_physical_sites": 907,
+            "training_method_code_errors": 0,
+            "validation_method_code_errors": 0,
+            "sample_audit": {
+                "sample_rows": 300000,
+                "target_mean": 7.33031,
+                "target_max": 550.9,
+                "target_ge_35": 1738,
+                "target_ge_100": 111,
+                "target_ge_500": 1,
+                "target_ge_1000": 0
+            },
+            "ridge_training_seconds": 0.52,
+            "hgb_training_seconds": 0.4
+        },
+        {
+            "experiment": "RequestExclusionSensitivity",
+            "training_file": "D:\\EPA_Air_Quality_Research\\data\\processed\\temporal_validation_split_method_consistent\\sensitivity_train_jan_sep.parquet",
+            "validation_file": "D:\\EPA_Air_Quality_Research\\data\\processed\\temporal_validation_split_method_consistent\\sensitivity_validation_oct_dec.parquet",
+            "training_rows": 5683176,
+            "validation_rows": 1955711,
+            "training_date_range": [
+                "2024-01-01 00:00:00",
+                "2024-09-30 00:00:00"
+            ],
+            "validation_date_range": [
+                "2024-10-01 00:00:00",
+                "2024-12-31 00:00:00"
+            ],
+            "training_physical_sites": 910,
+            "validation_physical_sites": 907,
+            "training_method_code_errors": 0,
+            "validation_method_code_errors": 0,
+            "sample_audit": {
+                "sample_rows": 300000,
+                "target_mean": 7.268164666666666,
+                "target_max": 516.5,
+                "target_ge_35": 1528,
+                "target_ge_100": 108,
+                "target_ge_500": 1,
+                "target_ge_1000": 0
+            },
+            "ridge_training_seconds": 0.19,
+            "hgb_training_seconds": 0.56
+        }
+    ],
+    "methodological_notes": [
+        "Primary and Request Exclusion sensitivity experiments are trained and evaluated separately.",
+        "All models are evaluated on identical validation observations within each experiment.",
+        "Ridge and HGB use the same sampled training observations within each experiment.",
+        "The training sample is not stratified or oversampled.",
+        "Method Code columns are validation fields and are not model predictors.",
+        "Target and lag Method Codes are checked for equality in the full datasets, training sample and validation batches.",
+        "Rare extreme concentrations may be sparsely represented.",
+        "Individual predictions are exported only for four preselected diagnostic sites; these are targeted case studies, not a random sample of monitoring locations.",
+        "Diagnostic predictions are streamed by validation batch.",
+        "2025 data are not used in this within-2024 validation run.",
+        "The 2025 data were previously inspected and must not be described as an untouched final test set.",
+        "The chronological validation includes monitoring sites that may also occur in the training period.",
+        "This experiment does not establish generalisation to entirely unseen monitoring locations."
+    ]
+}

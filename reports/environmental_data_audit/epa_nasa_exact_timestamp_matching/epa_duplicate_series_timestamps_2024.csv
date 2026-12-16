@@ -1,0 +1,1 @@
+epa_site_id,state_code,county_code,site_num,parameter_code,poc,method_code,method_type,date_gmt,time_gmt,date_local,time_local,sample_measurement,units_of_measure,qualifier,latitude,longitude,timestamp_utc,year,timestamp_year,within_requested_year,T2M,RH2M,WS10M,WD10M,PRECTOTCORR,nasa_match

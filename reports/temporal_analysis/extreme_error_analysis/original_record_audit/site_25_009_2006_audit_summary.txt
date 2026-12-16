@@ -1,0 +1,72 @@
+=================================================================
+EPA PM2.5 ORIGINAL RECORD AUDIT
+=================================================================
+
+SITE IDENTIFICATION
+State Code: 25
+County Code: 9
+Site Number: 2006
+
+DATE RANGE
+Start Date GMT: 2024-11-08
+End Date GMT: 2024-11-11
+
+OBSERVATION COUNTS
+Total observations: 60
+Valid numeric measurements: 60
+Missing/non-numeric measurements: 0
+Measurements >= 100: 33
+
+MEASUREMENT STATISTICS
+Minimum: 0.7
+Maximum: 1435.0
+Mean: 253.2517
+Median: 152.1500
+Standard deviation: 340.9487
+
+MONITORING SERIES AND METHOD DETAILS
+POC: 3
+Method Code: 636
+Method Type: FEM
+Units of Measure: Micrograms/cubic meter (LC)
+Qualifier: IT
+
+OBSERVATIONS WITH MEASUREMENTS >= 100
+  Date GMT Time GMT POC  Sample Measurement            Units of Measure Qualifier Method Code Method Type
+2024-11-09    00:00   3               291.5 Micrograms/cubic meter (LC)        IT         636         FEM
+2024-11-09    01:00   3               199.7 Micrograms/cubic meter (LC)        IT         636         FEM
+2024-11-09    02:00   3               463.0 Micrograms/cubic meter (LC)        IT         636         FEM
+2024-11-09    03:00   3               173.2 Micrograms/cubic meter (LC)        IT         636         FEM
+2024-11-09    04:00   3               245.1 Micrograms/cubic meter (LC)        IT         636         FEM
+2024-11-09    05:00   3               328.0 Micrograms/cubic meter (LC)        IT         636         FEM
+2024-11-09    06:00   3               220.1 Micrograms/cubic meter (LC)        IT         636         FEM
+2024-11-09    07:00   3               164.7 Micrograms/cubic meter (LC)        IT         636         FEM
+2024-11-09    08:00   3               154.0 Micrograms/cubic meter (LC)        IT         636         FEM
+2024-11-09    09:00   3               157.5 Micrograms/cubic meter (LC)        IT         636         FEM
+2024-11-09    10:00   3               184.7 Micrograms/cubic meter (LC)        IT         636         FEM
+2024-11-09    11:00   3               142.5 Micrograms/cubic meter (LC)        IT         636         FEM
+2024-11-09    15:00   3               279.0 Micrograms/cubic meter (LC)        IT         636         FEM
+2024-11-09    16:00   3               462.5 Micrograms/cubic meter (LC)        IT         636         FEM
+2024-11-09    17:00   3               102.7 Micrograms/cubic meter (LC)        IT         636         FEM
+2024-11-09    18:00   3               336.1 Micrograms/cubic meter (LC)        IT         636         FEM
+2024-11-09    19:00   3               398.9 Micrograms/cubic meter (LC)        IT         636         FEM
+2024-11-09    20:00   3               332.1 Micrograms/cubic meter (LC)        IT         636         FEM
+2024-11-09    21:00   3               655.3 Micrograms/cubic meter (LC)        IT         636         FEM
+2024-11-09    22:00   3               865.0 Micrograms/cubic meter (LC)        IT         636         FEM
+2024-11-09    23:00   3               677.6 Micrograms/cubic meter (LC)        IT         636         FEM
+2024-11-10    00:00   3               150.3 Micrograms/cubic meter (LC)        IT         636         FEM
+2024-11-10    01:00   3               213.4 Micrograms/cubic meter (LC)        IT         636         FEM
+2024-11-10    02:00   3               645.3 Micrograms/cubic meter (LC)        IT         636         FEM
+2024-11-10    03:00   3               782.2 Micrograms/cubic meter (LC)        IT         636         FEM
+2024-11-10    04:00   3               272.4 Micrograms/cubic meter (LC)        IT         636         FEM
+2024-11-10    05:00   3               158.9 Micrograms/cubic meter (LC)        IT         636         FEM
+2024-11-10    06:00   3               725.7 Micrograms/cubic meter (LC)        IT         636         FEM
+2024-11-10    07:00   3               890.8 Micrograms/cubic meter (LC)        IT         636         FEM
+2024-11-10    08:00   3              1435.0 Micrograms/cubic meter (LC)        IT         636         FEM
+2024-11-10    09:00   3              1423.0 Micrograms/cubic meter (LC)        IT         636         FEM
+2024-11-10    10:00   3              1004.7 Micrograms/cubic meter (LC)        IT         636         FEM
+2024-11-10    11:00   3               198.8 Micrograms/cubic meter (LC)        IT         636         FEM
+
+OUTPUT FILES
+D:\EPA_Air_Quality_Research\reports\temporal_analysis\extreme_error_analysis\original_record_audit\site_25_009_2006_original_records.csv
+D:\EPA_Air_Quality_Research\reports\temporal_analysis\extreme_error_analysis\original_record_audit\site_25_009_2006_observations_ge_100.csv

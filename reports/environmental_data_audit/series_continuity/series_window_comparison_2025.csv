@@ -1,0 +1,3 @@
+epa_site_id,series_a,series_b,series_a_start,series_a_end,series_b_start,series_b_end,relationship,overlap_start,overlap_end
+13-069-0002,13-069-0002|POC:3|METHOD:636,13-069-0002|POC:4|METHOD:636,2025-01-01 05:00:00+00:00,2026-01-01 04:00:00+00:00,2025-01-01 05:00:00+00:00,2025-07-29 11:00:00+00:00,Overlapping date ranges,2025-01-01 05:00:00+00:00,2025-07-29 11:00:00+00:00
+27-013-5510,27-013-5510|POC:23|METHOD:736,27-013-5510|POC:3|METHOD:636,2025-01-07 20:00:00+00:00,2025-07-23 05:00:00+00:00,2025-07-23 06:00:00+00:00,2026-01-01 05:00:00+00:00,Series A ends before Series B starts,,

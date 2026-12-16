@@ -1,0 +1,60 @@
+METHOD-CONSISTENT REQUEST EXCLUSION SENSITIVITY REPORT
+===========================================================================
+
+Source datasets: Method Code-consistent matched datasets.
+Exclusion rule:
+Exclude a matched pair if either target_qualifier
+or lag_qualifier matches a listed Request Exclusion code.
+
+Method Code requirement:
+Both Method Codes must be non-null and identical.
+
+The original primary datasets are not modified.
+
+DATASET: 2024
+---------------------------------------------------------------------------
+Primary observations: 7,650,989
+Excluded matched pairs: 12,102
+Sensitivity observations: 7,638,887
+Remaining exclusion pairs: 0
+Method Code errors: 0
+Reconciliation: PASS
+Qualifier verification: PASS
+Method Code verification: PASS
+Overall verification: PASS
+Output: D:\EPA_Air_Quality_Research\data\processed\request_exclusion_sensitivity_method_consistent\2024_request_exclusion_filtered.parquet
+
+DATASET: shared
+---------------------------------------------------------------------------
+Primary observations: 7,627,383
+Excluded matched pairs: 2,086
+Sensitivity observations: 7,625,297
+Remaining exclusion pairs: 0
+Method Code errors: 0
+Reconciliation: PASS
+Qualifier verification: PASS
+Method Code verification: PASS
+Overall verification: PASS
+Output: D:\EPA_Air_Quality_Research\data\processed\request_exclusion_sensitivity_method_consistent\shared_request_exclusion_filtered.parquet
+
+DATASET: new
+---------------------------------------------------------------------------
+Primary observations: 311,563
+Excluded matched pairs: 508
+Sensitivity observations: 311,055
+Remaining exclusion pairs: 0
+Method Code errors: 0
+Reconciliation: PASS
+Qualifier verification: PASS
+Method Code verification: PASS
+Overall verification: PASS
+Output: D:\EPA_Air_Quality_Research\data\processed\request_exclusion_sensitivity_method_consistent\new_request_exclusion_filtered.parquet
+
+===========================================================================
+OVERALL SUMMARY
+===========================================================================
+Total primary observations: 15,589,935
+Total excluded matched pairs: 14,696
+Total sensitivity observations: 15,575,239
+
+Overall reconciliation: PASS

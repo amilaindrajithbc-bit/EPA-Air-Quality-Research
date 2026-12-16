@@ -1,0 +1,62 @@
+EPA PM2.5 REGIONAL GENERALISATION MODELLING
+=================================================================
+Design: 10-fold Leave-One-EPA-Region-Out
+Interpretation: unseen administrative EPA-region evaluation
+This is not a uniform fixed-distance spatial buffer.
+
+FOLD METRICS:
+      fold_id  held_out_region                model       n      MAE      RMSE        R2  Mean_Bias
+EPA_REGION_01                1 TrainingMeanBaseline  448510 3.821949  6.807291 -0.083211   1.886723
+EPA_REGION_01                1                Ridge  448510 3.685623  6.701882 -0.049924   1.917020
+EPA_REGION_01                1 HistGradientBoosting  448510 3.022843  6.441982  0.029929   0.560770
+EPA_REGION_02                2 TrainingMeanBaseline  272659 3.821407  5.290151 -0.012485   0.587436
+EPA_REGION_02                2                Ridge  272659 3.709531  5.193283  0.024255   0.572118
+EPA_REGION_02                2 HistGradientBoosting  272659 3.538128  5.124949  0.049764   0.153313
+EPA_REGION_03                3 TrainingMeanBaseline  823146 3.480478  4.860739 -0.007484   0.418947
+EPA_REGION_03                3                Ridge  823146 3.403431  4.788771  0.022129   0.478809
+EPA_REGION_03                3 HistGradientBoosting  823146 3.311205  4.739119  0.042301   0.237213
+EPA_REGION_04                4 TrainingMeanBaseline 1209988 3.492490  5.804384 -0.008416  -0.530268
+EPA_REGION_04                4                Ridge 1209988 3.674476  5.831904 -0.018001   0.202659
+EPA_REGION_04                4 HistGradientBoosting 1209988 3.756588  5.856021 -0.026439   0.613655
+EPA_REGION_05                5 TrainingMeanBaseline 1364126 3.691083  5.638152 -0.000228  -0.085179
+EPA_REGION_05                5                Ridge 1364126 3.517559  5.552237  0.030023  -0.432583
+EPA_REGION_05                5 HistGradientBoosting 1364126 3.486523  5.565668  0.025324  -0.615064
+EPA_REGION_06                6 TrainingMeanBaseline  750105 4.903113  9.226193 -0.059521  -2.186772
+EPA_REGION_06                6                Ridge  750105 4.880968  9.205308 -0.054730  -1.930540
+EPA_REGION_06                6 HistGradientBoosting  750105 4.856959  9.146937 -0.041396  -1.809399
+EPA_REGION_07                7 TrainingMeanBaseline  355415 3.781891  5.869616 -0.000239  -0.090729
+EPA_REGION_07                7                Ridge  355415 3.663742  5.800086  0.023318  -0.209882
+EPA_REGION_07                7 HistGradientBoosting  355415 3.734852  5.764856  0.035147   0.262059
+EPA_REGION_08                8 TrainingMeanBaseline  844682 4.698780  7.725112 -0.015692   0.960189
+EPA_REGION_08                8                Ridge  844682 4.358185  7.588618  0.019883   0.437824
+EPA_REGION_08                8 HistGradientBoosting  844682 4.145721  7.597387  0.017617  -0.081675
+EPA_REGION_09                9 TrainingMeanBaseline 1389194 4.555592  8.097949 -0.000007   0.021404
+EPA_REGION_09                9                Ridge 1389194 5.108174  8.317370 -0.054933   1.332324
+EPA_REGION_09                9 HistGradientBoosting 1389194 5.019892  8.647804 -0.140420   0.406225
+EPA_REGION_10               10 TrainingMeanBaseline  347829 4.858195 10.482474 -0.001691   0.430655
+EPA_REGION_10               10                Ridge  347829 4.407100 10.422606  0.009718  -0.795633
+EPA_REGION_10               10 HistGradientBoosting  347829 5.730763 10.745909 -0.052670   2.244609
+
+POOLED OBSERVATION-LEVEL METRICS:
+               model       n      MAE     RMSE  Mean_Bias        R2
+HistGradientBoosting 7805654 4.072300 7.117209   0.051763 -0.022534
+               Ridge 7805654 4.097580 7.046993   0.190410 -0.002457
+TrainingMeanBaseline 7805654 4.085683 7.048679  -0.011344 -0.002937
+
+HGB TRAINING SAMPLE AUDIT:
+      fold_id  held_out_region  sample_size  above_35  above_100  above_500  above_1000  maximum_target  random_state         sampling_method
+EPA_REGION_01                1       300000      1951        124          4           0           802.5            42 pandas DataFrame.sample
+EPA_REGION_02                2       300000      1907        124          2           0           980.9            42 pandas DataFrame.sample
+EPA_REGION_03                3       300000      2093        124          1           0           631.1            42 pandas DataFrame.sample
+EPA_REGION_04                4       300000      1959        114          1           0           554.0            42 pandas DataFrame.sample
+EPA_REGION_05                5       300000      2140        127          1           0           557.2            42 pandas DataFrame.sample
+EPA_REGION_06                6       300000      1574         95          5           0           802.5            42 pandas DataFrame.sample
+EPA_REGION_07                7       300000      1940        110          2           0           631.1            42 pandas DataFrame.sample
+EPA_REGION_08                8       300000      1759        102          2           0           677.6            42 pandas DataFrame.sample
+EPA_REGION_09                9       300000      1634        104          4           0           980.9            42 pandas DataFrame.sample
+EPA_REGION_10               10       300000      1795         90          2           0           899.4            42 pandas DataFrame.sample
+
+Site identifiers were used only for evaluation/grouping.
+Preprocessing was fitted separately within each training fold.
+HGB samples were drawn only from the nine training regions.
+Predictions were evaluated only on the held-out region.

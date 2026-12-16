@@ -1,0 +1,6 @@
+parameter,description,units,observations,missing_values,fill_values,minimum,maximum,mean
+T2M,Temperature at 2 Meters,C,168,0,0,2.82,18.1,9.635833333333332
+RH2M,Relative Humidity at 2 Meters,%,168,0,0,56.03,100.0,84.30898809523809
+WS10M,Wind Speed at 10 Meters,m/s,168,0,0,1.9,14.12,4.581428571428571
+WD10M,Wind Direction at 10 Meters,Degrees,168,0,0,0.0,359.9,144.7434523809524
+PRECTOTCORR,Precipitation Corrected,mm/hour,168,0,0,0.0,11.34,0.24369047619047618

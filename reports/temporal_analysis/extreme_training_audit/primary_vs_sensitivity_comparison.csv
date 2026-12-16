@@ -1,0 +1,3 @@
+dataset,total_observations,ge_35,ge_100,ge_200,ge_500,ge_700,ge_1000,maximum_pm25
+Primary,5694496,33240,2265,418,36,12,1,1075.5
+RequestExclusionSensitivity,5683180,29086,1827,294,20,8,1,1075.5

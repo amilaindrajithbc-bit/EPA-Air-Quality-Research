@@ -1,0 +1,21 @@
+state_code,county_code,site_num,poc,parameter_code,method_code,method_name,records,year
+4,15,1000,1,88101,238,Teledyne T640X at 16.67 LPM - Broadband spectroscopy,24,2024
+5,119,7,3,88101,238,Teledyne T640X at 16.67 LPM - Broadband spectroscopy,8600,2024
+6,27,1018,1,88101,236,Teledyne T640 at 5.0 LPM - Broadband spectroscopy,2177,2024
+6,27,1023,1,88101,236,Teledyne T640 at 5.0 LPM - Broadband spectroscopy,8259,2024
+6,27,1033,2,88101,236,Teledyne T640 at 5.0 LPM - Broadband spectroscopy,7142,2024
+6,65,500,1,88101,238,Teledyne T640X at 16.67 LPM - Broadband spectroscopy,611,2024
+6,73,1201,1,88101,236,Teledyne T640 at 5.0 LPM - Broadband spectroscopy,8784,2024
+25,9,5006,3,88101,236,Teledyne T640 at 5.0 LPM - Broadband spectroscopy,3524,2024
+49,19,7,6,88101,238,Teledyne T640X at 16.67 LPM - Broadband spectroscopy,4170,2024
+4,15,1000,1,88101,238,Teledyne T640X at 16.67 LPM - Broadband spectroscopy,966,2025
+5,119,7,3,88101,238,Teledyne T640X at 16.67 LPM - Broadband spectroscopy,8196,2025
+6,27,1018,1,88101,236,Teledyne T640 at 5.0 LPM - Broadband spectroscopy,6855,2025
+6,27,1023,1,88101,236,Teledyne T640 at 5.0 LPM - Broadband spectroscopy,4779,2025
+6,27,1033,2,88101,236,Teledyne T640 at 5.0 LPM - Broadband spectroscopy,6501,2025
+6,65,500,1,88101,238,Teledyne T640X at 16.67 LPM - Broadband spectroscopy,5427,2025
+6,73,1201,1,88101,236,Teledyne T640 at 5.0 LPM - Broadband spectroscopy,8729,2025
+25,9,2007,3,88101,238,Teledyne T640X at 16.67 LPM - Broadband spectroscopy,1157,2025
+25,9,5006,3,88101,236,Teledyne T640 at 5.0 LPM - Broadband spectroscopy,8659,2025
+25,17,11,3,88101,236,Teledyne T640 at 5.0 LPM - Broadband spectroscopy,8741,2025
+49,19,7,6,88101,238,Teledyne T640X at 16.67 LPM - Broadband spectroscopy,8733,2025

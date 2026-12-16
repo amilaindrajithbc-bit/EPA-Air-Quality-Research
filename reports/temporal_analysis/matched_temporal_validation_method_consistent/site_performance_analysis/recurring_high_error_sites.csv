@@ -1,0 +1,26 @@
+experiment,site_id,models_in_top_10,models,highest_site_MAE
+Primary,4-21-3015,3,"HistGradientBoosting, Persistence, Ridge",9.53325635103926
+Primary,25-9-2006,3,"HistGradientBoosting, Persistence, Ridge",8.225307543836191
+Primary,80-26-6,3,"HistGradientBoosting, Persistence, Ridge",7.545988645588549
+Primary,6-63-1010,3,"HistGradientBoosting, Persistence, Ridge",7.507541225385278
+Primary,41-25-3,3,"HistGradientBoosting, Persistence, Ridge",7.102597516043865
+Primary,6-25-5,3,"HistGradientBoosting, Persistence, Ridge",6.342187049539916
+Primary,6-29-10,3,"HistGradientBoosting, Persistence, Ridge",6.063205240018362
+Primary,4-23-4,3,"HistGradientBoosting, Persistence, Ridge",5.969913490496251
+Primary,35-13-21,2,"Persistence, Ridge",5.561590909090909
+Primary,48-141-55,2,"Persistence, Ridge",5.364858138377302
+Primary,41-39-2013,1,HistGradientBoosting,5.580868492061287
+Primary,4-13-19,1,HistGradientBoosting,5.362617704700939
+RequestExclusionSensitivity,4-21-3015,3,"HistGradientBoosting, Persistence, Ridge",9.53325635103926
+RequestExclusionSensitivity,25-9-2006,3,"HistGradientBoosting, Persistence, Ridge",8.486236242309834
+RequestExclusionSensitivity,80-26-6,3,"HistGradientBoosting, Persistence, Ridge",7.967420979999019
+RequestExclusionSensitivity,6-63-1010,3,"HistGradientBoosting, Persistence, Ridge",7.760590319378761
+RequestExclusionSensitivity,6-29-10,3,"HistGradientBoosting, Persistence, Ridge",6.307765077030693
+RequestExclusionSensitivity,41-25-3,3,"HistGradientBoosting, Persistence, Ridge",6.299035235196312
+RequestExclusionSensitivity,6-25-5,3,"HistGradientBoosting, Persistence, Ridge",6.125583353998186
+RequestExclusionSensitivity,4-23-4,3,"HistGradientBoosting, Persistence, Ridge",6.113676686881074
+RequestExclusionSensitivity,35-13-21,2,"Persistence, Ridge",5.561590909090909
+RequestExclusionSensitivity,41-39-2013,1,HistGradientBoosting,6.55002688395804
+RequestExclusionSensitivity,6-65-8005,1,HistGradientBoosting,6.190410720236192
+RequestExclusionSensitivity,48-141-55,1,Persistence,5.364858138377302
+RequestExclusionSensitivity,6-73-1014,1,Ridge,5.029632119469421

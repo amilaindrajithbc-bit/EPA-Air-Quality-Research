@@ -1,0 +1,98 @@
+{
+    "experiment": "Strict UTC 2025 temporal transfer evaluation",
+    "utc_cutoff": "2025-01-01 06:00:00",
+    "training_dataset": "D:\\EPA_Air_Quality_Research\\data\\processed\\temporal_transfer_2025_utc_strict\\train_2024_before_2025_utc_cutoff.parquet",
+    "test_datasets": {
+        "2025_Shared_Sites": "D:\\EPA_Air_Quality_Research\\data\\processed\\matched_temporal_dataset_method_consistent\\matched_test_2025_shared.parquet",
+        "2025_New_Sites": "D:\\EPA_Air_Quality_Research\\data\\processed\\matched_temporal_dataset_method_consistent\\matched_test_2025_new.parquet"
+    },
+    "target": "target_pm25",
+    "features": [
+        "lag_pm25",
+        "hour",
+        "day_of_week",
+        "month",
+        "latitude",
+        "longitude"
+    ],
+    "categorical_features": [
+        "hour",
+        "day_of_week",
+        "month"
+    ],
+    "numeric_features": [
+        "lag_pm25",
+        "latitude",
+        "longitude"
+    ],
+    "training_sample_size": 300000,
+    "random_state": 42,
+    "batch_size": 100000,
+    "models": [
+        "Persistence",
+        "Ridge",
+        "HistGradientBoosting"
+    ],
+    "ridge": {
+        "alpha": 10.0,
+        "solver": "lsqr"
+    },
+    "hist_gradient_boosting": {
+        "learning_rate": 0.08,
+        "max_iter": 100,
+        "max_leaf_nodes": 31,
+        "l2_regularization": 1.0,
+        "random_state": 42,
+        "early_stopping": true
+    },
+    "training_sample_summary": {
+        "sample_rows": 300000,
+        "random_state": 42,
+        "target_mean": 7.355594000000001,
+        "target_median": 6.0,
+        "target_max": 890.8,
+        "target_ge_35": 1910,
+        "target_ge_100": 103,
+        "target_ge_500": 1,
+        "target_ge_1000": 0
+    },
+    "dataset_audits": {
+        "Strict_UTC_Training": {
+            "rows": 7650461,
+            "missing_target": 0,
+            "missing_lag": 0,
+            "negative_values": 0,
+            "method_code_errors": 0,
+            "missing_timestamps": 0,
+            "invalid_time_pairs": 0,
+            "first_timestamp_gmt": "2024-01-01 05:00:00",
+            "last_timestamp_gmt": "2025-01-01 05:26:00",
+            "rows_at_or_after_cutoff": 0
+        },
+        "2025_Shared_Sites": {
+            "rows": 7627383,
+            "missing_target": 0,
+            "missing_lag": 0,
+            "negative_values": 0,
+            "method_code_errors": 0,
+            "missing_timestamps": 0,
+            "invalid_time_pairs": 0,
+            "first_timestamp_gmt": "2025-01-01 06:00:00",
+            "last_timestamp_gmt": "2026-01-01 09:00:00",
+            "rows_at_or_after_cutoff": 7627383
+        },
+        "2025_New_Sites": {
+            "rows": 311563,
+            "missing_target": 0,
+            "missing_lag": 0,
+            "negative_values": 0,
+            "method_code_errors": 0,
+            "missing_timestamps": 0,
+            "invalid_time_pairs": 0,
+            "first_timestamp_gmt": "2025-01-01 06:00:00",
+            "last_timestamp_gmt": "2026-01-01 08:00:00",
+            "rows_at_or_after_cutoff": 311563
+        }
+    },
+    "interpretation": "2025 out-of-time temporal transfer evaluation. Training target timestamps are strictly before the earliest 2025 test timestamp. The 2025 datasets were previously explored and are not an untouched test set."
+}

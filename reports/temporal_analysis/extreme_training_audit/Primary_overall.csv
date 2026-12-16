@@ -1,0 +1,2 @@
+total_observations,missing_targets,minimum_pm25,maximum_pm25,mean_pm25,median_pm25,standard_deviation,percentile_90,percentile_95,percentile_99,negative_values,observations_ge_35,observations_ge_100,observations_ge_200,observations_ge_500,observations_ge_700,observations_ge_1000
+5694496,0,0.0,1075.5,7.320347683095034,6.0,6.934362076369275,13.7,17.2,29.0,0,33240,2265,418,36,12,1

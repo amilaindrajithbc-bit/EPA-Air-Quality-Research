@@ -1,0 +1,3 @@
+poc,lag_method_code,target_method_code,pair_count,eligible_pair_count,first_target_timestamp,last_target_timestamp
+4,182,581,2,2,2025-01-17 06:00:00,2025-01-29 06:00:00
+3,170,636,1,1,2025-07-10 05:00:00,2025-07-10 05:00:00

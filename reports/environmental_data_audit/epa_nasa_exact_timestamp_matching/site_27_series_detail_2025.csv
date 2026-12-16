@@ -1,0 +1,3 @@
+poc,method_code,method_type,records,unique_timestamps,matched_records,unmatched_records,first_timestamp,last_timestamp
+23,736,FEM,4538,4538,4538,0,2025-01-07 20:00:00+00:00,2025-07-23 05:00:00+00:00
+3,636,FEM,3878,3878,3872,6,2025-07-23 06:00:00+00:00,2026-01-01 05:00:00+00:00

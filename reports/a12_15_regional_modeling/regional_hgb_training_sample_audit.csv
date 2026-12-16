@@ -1,0 +1,11 @@
+fold_id,held_out_region,sample_size,above_35,above_100,above_500,above_1000,maximum_target,random_state,sampling_method
+EPA_REGION_01,1,300000,1951,124,4,0,802.5,42,pandas DataFrame.sample
+EPA_REGION_02,2,300000,1907,124,2,0,980.9,42,pandas DataFrame.sample
+EPA_REGION_03,3,300000,2093,124,1,0,631.1,42,pandas DataFrame.sample
+EPA_REGION_04,4,300000,1959,114,1,0,554.0,42,pandas DataFrame.sample
+EPA_REGION_05,5,300000,2140,127,1,0,557.2,42,pandas DataFrame.sample
+EPA_REGION_06,6,300000,1574,95,5,0,802.5,42,pandas DataFrame.sample
+EPA_REGION_07,7,300000,1940,110,2,0,631.1,42,pandas DataFrame.sample
+EPA_REGION_08,8,300000,1759,102,2,0,677.6,42,pandas DataFrame.sample
+EPA_REGION_09,9,300000,1634,104,4,0,980.9,42,pandas DataFrame.sample
+EPA_REGION_10,10,300000,1795,90,2,0,899.4,42,pandas DataFrame.sample

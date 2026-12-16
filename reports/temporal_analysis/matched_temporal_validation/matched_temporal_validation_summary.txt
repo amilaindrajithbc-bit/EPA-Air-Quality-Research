@@ -1,0 +1,121 @@
+MATCHED TEMPORAL VALIDATION SUMMARY
+======================================================================
+
+Training: January-September 2024
+Validation: October-December 2024
+Matching time basis: GMT
+Calendar features: Local time
+
+GLOBAL MODEL PERFORMANCE
+ observations      MAE     RMSE       R2  mean_bias_pred_minus_actual  underprediction_rate_pct                  experiment                model  processing_seconds
+      1956497 1.760595 4.061713 0.695539                    -0.002131                 46.136539                     Primary          Persistence                2.83
+      1956497 1.776218 3.907729 0.718186                    -0.029173                 41.013096                     Primary                Ridge                3.37
+      1956497 1.838572 4.762991 0.581329                     0.074105                 40.974149                     Primary HistGradientBoosting                4.35
+      1955711 1.756428 4.009245 0.695251                    -0.001509                 46.134833 RequestExclusionSensitivity          Persistence                2.81
+      1955711 1.779948 3.851494 0.718761                    -0.041538                 41.014547 RequestExclusionSensitivity                Ridge                3.36
+      1955711 1.862247 4.871743 0.550027                     0.048009                 40.715269 RequestExclusionSensitivity HistGradientBoosting                4.04
+
+CONCENTRATION-BAND PERFORMANCE
+ observations        MAE       RMSE        R2  mean_bias_pred_minus_actual  underprediction_rate_pct                  experiment                model concentration_band
+       768774   1.017831   1.933912 -1.328493                     0.484292                 36.815501                     Primary          Persistence                 <5
+      1009559   1.718347   2.915150 -0.261087                    -0.043950                 50.578223                     Primary          Persistence               5-15
+       161847   4.276974   6.562587 -0.896136                    -1.307445                 60.639369                     Primary          Persistence              15-35
+        15776  12.309362  18.818419 -1.168237                    -6.207030                 66.322262                     Primary          Persistence             35-100
+          528  68.838447 107.169106 -1.874729                   -36.417992                 75.568182                     Primary          Persistence            100-500
+           13 353.038462 411.509421 -1.391232                  -258.007692                 76.923077                     Primary          Persistence              >=500
+       768774   1.204903   1.933037 -1.326387                     0.982385                 15.177282                     Primary                Ridge                 <5
+      1009559   1.558423   2.577482  0.014142                    -0.157032                 53.905418                     Primary                Ridge               5-15
+       161847   4.434991   6.315622 -0.756110                    -2.806037                 78.897972                     Primary                Ridge              15-35
+        15776  13.612784  19.087726 -1.230740                   -10.681024                 84.793357                     Primary                Ridge             35-100
+          528  71.941673 103.065951 -1.658815                   -50.598846                 85.606061                     Primary                Ridge            100-500
+           13 385.838006 437.182149 -1.698901                  -338.980246                 84.615385                     Primary                Ridge              >=500
+       768774   1.190823   1.909448 -1.269954                     1.019594                 15.976997                     Primary HistGradientBoosting                 <5
+      1009559   1.564895   2.573034  0.017542                    -0.121147                 53.907993                     Primary HistGradientBoosting               5-15
+       161847   4.581667   7.238796 -1.307024                    -2.404574                 76.425884                     Primary HistGradientBoosting              15-35
+        15776  18.771358  23.642012 -2.422231                    -4.007517                 65.701065                     Primary HistGradientBoosting             35-100
+          528 101.073341 121.210243 -2.677361                  -101.040685                 99.810606                     Primary HistGradientBoosting            100-500
+           13 830.794427 870.122546 -9.691114                  -830.794427                100.000000                     Primary HistGradientBoosting              >=500
+       768741   1.017712   1.933549 -1.327588                     0.484176                 36.816171 RequestExclusionSensitivity          Persistence                 <5
+      1009374   1.717273   2.875275 -0.226980                    -0.044989                 50.581152 RequestExclusionSensitivity          Persistence               5-15
+       161506   4.273654   6.548798 -0.889997                    -1.311852                 60.647902 RequestExclusionSensitivity          Persistence              15-35
+        15624  12.261681  18.754413 -1.204155                    -6.247997                 66.449053 RequestExclusionSensitivity          Persistence             35-100
+          453  72.742163 111.126766 -2.430837                   -37.307726                 76.821192 RequestExclusionSensitivity          Persistence            100-500
+           13 353.038462 411.509421 -1.391232                  -258.007692                 76.923077 RequestExclusionSensitivity          Persistence              >=500
+       768741   1.221926   1.933746 -1.328062                     1.010284                 14.450511 RequestExclusionSensitivity                Ridge                 <5
+      1009374   1.549137   2.520211  0.057346                    -0.178847                 54.284735 RequestExclusionSensitivity                Ridge               5-15
+       161506   4.478999   6.315725 -0.757861                    -2.947106                 80.032321 RequestExclusionSensitivity                Ridge              15-35
+        15624  13.786879  19.141018 -1.295965                   -11.086514                 86.047107 RequestExclusionSensitivity                Ridge             35-100
+          453  75.531849 105.469437 -2.090409                   -52.262220                 86.313466 RequestExclusionSensitivity                Ridge            100-500
+           13 388.715764 440.263533 -1.737080                  -345.687075                 84.615385 RequestExclusionSensitivity                Ridge              >=500
+       768741   1.233689   1.925158 -1.307430                     1.083103                 14.091742 RequestExclusionSensitivity HistGradientBoosting                 <5
+      1009374   1.545847   2.500287  0.072192                    -0.154649                 54.395298 RequestExclusionSensitivity HistGradientBoosting               5-15
+       161506   4.698579   7.420925 -1.426912                    -2.624610                 78.954342 RequestExclusionSensitivity HistGradientBoosting              15-35
+        15624  20.022928  26.411303 -3.371343                    -6.217308                 69.834869 RequestExclusionSensitivity HistGradientBoosting             35-100
+          453 111.924287 128.016835 -3.552992                  -111.923705                 99.779249 RequestExclusionSensitivity HistGradientBoosting            100-500
+           13 838.752980 878.843464 -9.906495                  -838.752980                100.000000 RequestExclusionSensitivity HistGradientBoosting              >=500
+
+EXPERIMENT DETAILS
+[
+    {
+        "experiment": "Primary",
+        "training_file": "D:\\EPA_Air_Quality_Research\\data\\processed\\temporal_validation_split\\primary_train_jan_sep.parquet",
+        "validation_file": "D:\\EPA_Air_Quality_Research\\data\\processed\\temporal_validation_split\\primary_validation_oct_dec.parquet",
+        "training_rows": 5694496,
+        "validation_rows": 1956497,
+        "training_date_range": [
+            "2024-01-01 00:00:00",
+            "2024-09-30 00:00:00"
+        ],
+        "validation_date_range": [
+            "2024-10-01 00:00:00",
+            "2024-12-31 00:00:00"
+        ],
+        "training_physical_sites": 910,
+        "validation_physical_sites": 907,
+        "sample_audit": {
+            "sample_rows": 300000,
+            "target_mean": 7.317976,
+            "target_max": 802.5,
+            "target_ge_35": 1761,
+            "target_ge_100": 124,
+            "target_ge_500": 1,
+            "target_ge_1000": 0
+        },
+        "ridge_training_seconds": 0.24,
+        "hgb_training_seconds": 0.52
+    },
+    {
+        "experiment": "RequestExclusionSensitivity",
+        "training_file": "D:\\EPA_Air_Quality_Research\\data\\processed\\temporal_validation_split\\sensitivity_train_jan_sep.parquet",
+        "validation_file": "D:\\EPA_Air_Quality_Research\\data\\processed\\temporal_validation_split\\sensitivity_validation_oct_dec.parquet",
+        "training_rows": 5683180,
+        "validation_rows": 1955711,
+        "training_date_range": [
+            "2024-01-01 00:00:00",
+            "2024-09-30 00:00:00"
+        ],
+        "validation_date_range": [
+            "2024-10-01 00:00:00",
+            "2024-12-31 00:00:00"
+        ],
+        "training_physical_sites": 910,
+        "validation_physical_sites": 907,
+        "sample_audit": {
+            "sample_rows": 300000,
+            "target_mean": 7.259293666666665,
+            "target_max": 813.3,
+            "target_ge_35": 1501,
+            "target_ge_100": 85,
+            "target_ge_500": 2,
+            "target_ge_1000": 0
+        },
+        "ridge_training_seconds": 0.21,
+        "hgb_training_seconds": 0.39
+    }
+]
+
+INTERPRETATION NOTES
+Bias is predicted minus actual. Negative values indicate underprediction.
+Concentration bands are defined using observed target PM2.5 values.
+Interpret rare high-concentration bands alongside their observation counts.
+The 2025 datasets are not included in this validation run.

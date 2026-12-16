@@ -1,0 +1,57 @@
+A12.10 - CROSS-REGION GEOGRAPHICAL SEPARATION AUDIT
+======================================================================
+
+Total source physical sites: 924
+Mapped US physical sites: 923
+Unmapped physical sites: 1
+
+Overall distance distribution:
+ percentile  distance_km
+          0     2.639063
+          5    25.342758
+         10    59.510298
+         25   141.986479
+         50   262.944006
+         75   484.655021
+         90   614.037523
+         95   843.553824
+         99  3924.868521
+        100  3996.909956
+
+Regional distance summary:
+ epa_region                region_name  physical_sites  mean_distance_km  median_distance_km  min_distance_km  max_distance_km  p90_distance_km  p95_distance_km
+          1                New England              55        210.571830          213.244186        47.179802       541.033607       372.751690       520.742286
+          2       New York / Caribbean              34        116.932256           71.133957         2.639063      1663.137874       133.612820       174.314813
+          3               Mid-Atlantic              92         96.985819           92.988387         2.639063       240.663495       183.715752       206.168644
+          4                  Southeast             143        422.910913          331.605367         5.661551      1064.039899       849.875475      1037.076560
+          5                Great Lakes             162        197.198234          197.497360         3.170529       601.911502       349.966754       394.281876
+          6              South Central              90        472.472088          457.963330        68.535671      1030.642359       845.644319       915.788074
+          7             Central Plains              34        148.603251          156.028131         5.562489       306.457356       260.209878       267.043165
+          8 Mountain / Northern Plains             102        365.955837          403.855941        69.516268       670.992546       557.298399       589.064352
+          9        Pacific / Southwest             168        771.757564          496.707448        70.559656      3996.909956       694.960092      3932.202808
+         10 Pacific Northwest / Alaska              43        510.780910          408.442020        69.516268      2633.289832       532.192564      2345.398710
+
+Regional threshold summary:
+ epa_region                region_name  physical_sites  within_10km_sites  within_10km_pct  within_25km_sites  within_25km_pct  within_50km_sites  within_50km_pct  within_100km_sites  within_100km_pct
+          1                New England              55                  0         0.000000                  0         0.000000                  2         3.636364                  10         18.181818
+          2       New York / Caribbean              34                  3         8.823529                  4        11.764706                  9        26.470588                  29         85.294118
+          3               Mid-Atlantic              92                  9         9.782609                 15        16.304348                 27        29.347826                  52         56.521739
+          4                  Southeast             143                  2         1.398601                  6         4.195804                  9         6.293706                  12          8.391608
+          5                Great Lakes             162                  8         4.938272                 15         9.259259                 20        12.345679                  38         23.456790
+          6              South Central              90                  0         0.000000                  0         0.000000                  0         0.000000                   7          7.777778
+          7             Central Plains              34                  3         8.823529                  6        17.647059                  8        23.529412                  11         32.352941
+          8 Mountain / Northern Plains             102                  0         0.000000                  0         0.000000                  0         0.000000                   4          3.921569
+          9        Pacific / Southwest             168                  0         0.000000                  0         0.000000                  0         0.000000                   2          1.190476
+         10 Pacific Northwest / Alaska              43                  0         0.000000                  0         0.000000                  0         0.000000                   4          9.302326
+
+Global threshold summary:
+ threshold_km  physical_sites_within_threshold  total_physical_sites  percentage
+           10                               25                   923    2.708559
+           25                               46                   923    4.983749
+           50                               75                   923    8.125677
+          100                              169                   923   18.309859
+
+Distance methodology: Haversine great-circle distance.
+Earth radius: 6371.0088 km.
+Mexico is excluded from the ten-region distance analysis.
+No model training or original dataset modification occurred.

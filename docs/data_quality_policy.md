@@ -998,3 +998,122 @@ This is a file-presence inventory, not an execution or validation record. A file
 
 - `scripts/coverage_analysis.py`
 - `scripts/data_quality_audit.py`
+
+## 12. Current Verified Quality Findings and Experiment Status
+
+### 12.1 Source conversion and method filtering
+
+| Year | Original records | Method-filtered records | Removed (236/238) |
+|---|---:|---:|---:|
+| 2024 | 8,139,551 | 8,025,705 | 113,846 |
+| 2025 | 8,367,660 | 8,288,413 | 79,247 |
+| **Total** | **16,507,211** | **16,314,118** | **193,093** |
+
+The adopted filter is project-specific and excludes method codes 236 and 238; it is not a statement that all other EPA methods are universally valid.
+
+### 12.2 Temporal population reconciliation
+
+| Measure | 2024 | 2025 |
+|---|---:|---:|
+| Exact one-hour pairs | 7,990,485 | 8,254,306 |
+| Pairs with negative target or lag | 339,496 | 315,360 |
+| Primary eligible pairs | 7,650,989 | 7,938,946 |
+
+The 2025 population comprises 7,627,383 shared-site pairs across 889 shared physical sites and 311,563 new-site pairs across 55 new physical sites. The strict UTC 2024 training population contains 7,650,461 rows after excluding 528 pairs at or after the cutoff `2025-01-01 06:00:00 GMT`.
+
+### 12.3 Request Exclusion sensitivity dataset construction
+
+| Dataset | Primary rows | Excluded pairs | Sensitivity rows |
+|---|---:|---:|---:|
+| 2024 primary matched population (pre-UTC cutoff) | 7,650,989 | 12,102 | 7,638,887 |
+| 2025 shared sites | 7,627,383 | 2,086 | 7,625,297 |
+| 2025 new sites | 311,563 | 508 | 311,055 |
+| **Total** | **15,589,935** | **14,696** | **15,575,239** |
+
+The sensitivity datasets were built and row-count/qualifier checks were verified. This does not mean that a strict UTC Request Exclusion sensitivity model evaluation has been completed; that evaluation is not recorded as completed in this revision.
+
+### 12.4 Qualifier and extreme-value audits
+
+The qualifier frequency/classification summary contains 31,179,870 target/lag qualifier-field occurrences: 28,580,433 blank/no qualifier, 858,318 Informational Only, 1,712,637 QA, and 28,482 Request Exclusion. These are field occurrences, not unique observations or matched pairs. The separate review queue has classification-label inconsistencies for some values; see Section 6.2. The maximum target value in the 2024 extreme-value audit was 1,435.0 µg/m³, associated with qualifier `IT` and method code `636`. The audit does not establish the physical cause of the extreme measurement.
+
+### 12.5 Strict UTC temporal-transfer model results
+
+The strict UTC primary model evaluation is completed. On shared sites, persistence achieved MAE 1.6282, Ridge achieved the best RMSE (4.1852) and R² (0.7546), and HGB had MAE 1.7176, RMSE 5.5656, and R² 0.5661. On new sites, persistence achieved the strongest aggregate results (MAE 1.1366, RMSE 2.6493, R² 0.8483). Concentration-band errors increased substantially at higher PM2.5 concentrations, with only 158 observations in the 500+ µg/m³ shared-site band. Full results are in Section 7.12 and the strict UTC report directory.
+
+### 12.6 Spatial experiment
+
+The spatial experiment used 924 physical sites, with a seed-42 random grouped split of 739 training sites and 185 held-out sites. It contained 6,284,118 training observations and 1,530,264 test observations. HGB achieved MAE 3.7585, RMSE 6.4806, and R² 0.0977, compared with the training-mean baseline MAE 4.0841, RMSE 6.8240, and R² -0.0005. This represents a modest error reduction with limited explained variance. The 185-site site-level results and cross-region proximity audit are detailed in Section 8. A geographically blocked experiment is not established as completed.
+
+### 12.7 Supplementary environmental-data work
+
+The NASA POWER ten-site pilot matched 170,319 of 170,451 EPA records (99.9226%). ERA5 site-grid mapping covered 979 physical sites and 736 grid cells, with mean distance 9.330 km, median 9.555 km, and maximum 17.303 km. Neither source is included in the principal model feature matrices; no predictive benefit is claimed. See Section 9.
+
+### 12.8 Workstream status
+
+| Workstream | Status at 14 December 2026 |
+|---|---|
+| Source conversion and row-count verification | Completed |
+| Method filtering and reconciliation | Completed |
+| Method-consistent temporal dataset construction | Completed and verified |
+| Request Exclusion sensitivity dataset construction | Completed and verified |
+| Qualifier storage/frequency audit | Completed; classification review-queue inconsistency documented |
+| Extreme-value qualifier/method investigation | Completed; cause not established |
+| 2024 chronological temporal validation | Completed |
+| Strict UTC 2024 training dataset construction | Completed and verified |
+| Strict UTC 2025 primary temporal-transfer modelling | Completed |
+| 2024 spatial modelling workflow | Run; results documented; one random site split |
+| Cross-region nearest-site separation audit | Completed for 923 mapped sites; one site unmapped |
+| NASA POWER ten-site pilot matching | Completed as supplementary exploratory work |
+| ERA5 site-grid mapping | Completed; hourly ERA5 integration not verified |
+| Strict UTC 2025 Request Exclusion sensitivity model evaluation | Not recorded as completed |
+| Spatial-block validation / repeated site splits / IDW comparator | Not established as completed |
+| Validation of 30 regional prediction Parquet files | Not completed/verified in the evidence available for this revision |
+| A06 extreme-error subset analysis | Deferred |
+| Final software integration and end-to-end reproducibility review | To be confirmed separately |
+
+Data-quality audits and dataset construction do not, by themselves, establish model quality or operational forecasting readiness. Status statements are limited to the evidence identified above.
+
+---
+
+## 13. Policy Change Control
+
+This policy is the reference document for the current PM2.5 data preparation and modelling workflow.
+
+Any change to the following must be documented with a revision date and explanation:
+
+- measurement-method filtering;
+- negative measurement handling;
+- qualifier classification or treatment;
+- temporal matching;
+- physical-site identification;
+- feature selection;
+- training, validation, or evaluation splits;
+- strict UTC boundary handling; and
+- sensitivity-analysis rules.
+
+Where a policy change affects an already-generated dataset, the affected dataset must be regenerated and its row counts and quality checks must be verified.
+
+Previous policy versions and backup copies should be retained for traceability, but only the current policy should be presented as the authoritative description of the research workflow.
+
+**Current policy revision:** 15 December 2026 (script-inventory supplement; underlying verified research findings remain those recorded in the 14 December 2026 revision)
+
+**Revision note (14 December 2026):** Updated the policy with the verified strict UTC temporal-transfer metrics and concentration-band results; corrected the temporal model-training sample description; spatial split sizes, observation-population reconciliation, overall metrics, corrected 185-held-out-site summaries, and cross-region proximity audit; NASA POWER ten-site matching results and ERA5 site-grid mapping results; and explicit completion limitations for regional prediction files, spatial-block validation, and sensitivity model evaluation. The 10 December qualifier classification/review-queue caveat is retained. The 14 December revision does not claim NASA POWER or ERA5 predictors were used in the principal models, does not treat nearest cross-region distance as proof of independence, and does not present unverified regional outputs as evaluated results.
+
+**Current primary matched temporal datasets:** Generated and verified.
+
+**Current Request Exclusion sensitivity datasets:** Generated and verified; strict UTC sensitivity model evaluation not recorded as completed.
+
+**2024 chronological temporal validation:** Completed.
+
+**Strict UTC 2025 primary temporal transfer:** Completed; results and concentration-band metrics are reported in Section 7.12.
+
+**Spatial modelling workflow:** Run; one random grouped site split and its limitations are documented in Section 8.
+
+**NASA POWER / ERA5:** Supplementary pilot matching and site-grid mapping completed; neither source is included in the principal model feature matrices.
+
+**Regional prediction outputs:** Thirty Parquet files are present in the project archive, but their schemas, row populations, and predictive metrics have not been validated for reporting.
+
+**Strict UTC 2025 Request Exclusion sensitivity model evaluation:** Not recorded as completed.
+
+
+**Supplemental revision note (15 December 2026):** Added a repository script-file inventory based on the user-supplied Windows directory listing. The inventory records file presence only and does not imply that every listed script was executed, validated, or used in the final experiments. Clarified the 2024 Request Exclusion sensitivity dataset label as the primary matched population before the strict UTC cutoff in Sections 7.6 and 12.3. No experimental counts or model results were changed.

@@ -1,0 +1,4 @@
+requested_regions,actual_regions,minimum_region_sites,median_region_sites,maximum_region_sites,largest_region_percentage,multi_state_regions,maximum_region_diameter_km
+5,5,15,184.0,294,31.818181818181817,4,4661.099960200838
+6,6,15,167.0,252,27.27272727272727,5,4303.7581004362555
+8,8,15,114.5,197,21.32034632034632,7,3055.0760420970864

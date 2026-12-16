@@ -1,0 +1,71 @@
+
+VALIDATING SOURCE: Primary 2024 method-consistent dataset
+-----------------------------------------------------------------
+Source rows: 7,650,989
+Expected rows: 7,650,989
+Date range: 2024-01-01 to 2024-12-31
+Method Code errors: 0
+SOURCE VALIDATION: PASS
+
+VALIDATING SOURCE: Request Exclusion sensitivity 2024 dataset
+-----------------------------------------------------------------
+Source rows: 7,638,887
+Expected rows: 7,638,887
+Date range: 2024-01-01 to 2024-12-31
+Method Code errors: 0
+Remaining listed Request Exclusion pairs: 0
+SOURCE VALIDATION: PASS
+
+CREATING SPLIT: PRIMARY DATASET
+-----------------------------------------------------------------
+Source rows: 7,650,989
+Training rows: 5,694,492
+Validation rows: 1,956,497
+Reconciled rows: 7,650,989
+Training date range: 2024-01-01 to 2024-09-30
+Validation date range: 2024-10-01 to 2024-12-31
+Physical sites in training: 910
+Physical sites in validation: 907
+Physical sites appearing in both periods: 893
+Training Method Code errors: 0
+Validation Method Code errors: 0
+PRIMARY DATASET: PASS
+
+CREATING SPLIT: REQUEST EXCLUSION SENSITIVITY DATASET
+-----------------------------------------------------------------
+Source rows: 7,638,887
+Training rows: 5,683,176
+Validation rows: 1,955,711
+Reconciled rows: 7,638,887
+Training date range: 2024-01-01 to 2024-09-30
+Validation date range: 2024-10-01 to 2024-12-31
+Physical sites in training: 910
+Physical sites in validation: 907
+Physical sites appearing in both periods: 893
+Training Method Code errors: 0
+Validation Method Code errors: 0
+REQUEST EXCLUSION SENSITIVITY DATASET: PASS
+
+REQUEST EXCLUSION OUTPUT VALIDATION
+-----------------------------------------------------------------
+sensitivity_train_jan_sep.parquet: remaining listed codes = 0
+sensitivity_validation_oct_dec.parquet: remaining listed codes = 0
+
+=================================================================
+FINAL VERIFICATION
+=================================================================
+Primary source and sensitivity source validated.
+All four chronological datasets created.
+Row reconciliation passed.
+Date boundary validation passed.
+Method Code consistency passed.
+Listed Request Exclusion checks passed.
+Original input datasets were not modified.
+
+OUTPUT FILES
+D:\EPA_Air_Quality_Research\data\processed\temporal_validation_split_method_consistent\primary_train_jan_sep.parquet
+D:\EPA_Air_Quality_Research\data\processed\temporal_validation_split_method_consistent\primary_validation_oct_dec.parquet
+D:\EPA_Air_Quality_Research\data\processed\temporal_validation_split_method_consistent\sensitivity_train_jan_sep.parquet
+D:\EPA_Air_Quality_Research\data\processed\temporal_validation_split_method_consistent\sensitivity_validation_oct_dec.parquet
+
+OVERALL RESULT: PASS

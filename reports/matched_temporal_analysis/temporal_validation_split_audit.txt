@@ -1,0 +1,54 @@
+TEMPORAL VALIDATION SPLIT AUDIT
+======================================================================
+
+PROPOSED CHRONOLOGICAL SPLIT
+----------------------------------------------------------------------
+Training   : January-September 2024
+Validation : October-December 2024
+
+1. BASIC DATASET AUDIT
+----------------------------------------------------------------------
+ total_observations  missing_target  missing_lag  missing_local_date first_local_date last_local_date  minimum_target  maximum_target
+            7650993               0            0                   0       2024-01-01      2024-12-31             0.0          1435.0
+
+2. TRAINING AND VALIDATION SUMMARY
+----------------------------------------------------------------------
+            period  observations  physical_sites  mean_pm25  median_pm25  std_pm25  minimum_pm25  maximum_pm25  observations_ge_35  observations_ge_100  observations_ge_500  observations_ge_1000
+     TRAIN_JAN_SEP       5694496             910     7.3203          6.0    6.9344           0.0        1075.5               33240                 2265                   36                     1
+VALIDATION_OCT_DEC       1956497             907     7.5405          6.0    7.3611           0.0        1435.0               16317                  541                   13                     3
+
+3. MONTHLY OBSERVATION COVERAGE
+----------------------------------------------------------------------
+  month  observations  physical_sites  mean_pm25  median_pm25  std_pm25  observations_ge_35  observations_ge_100  observations_ge_500
+2024-01        623831             866     7.1980          5.6    7.4969                3648                  238                    6
+2024-02        591028             872     7.3176          5.7    6.5390                3457                   98                    0
+2024-03        627295             875     6.1449          4.8    5.9072                2807                  132                    2
+2024-04        617536             878     6.2007          5.0    6.0846                2007                  159                    4
+2024-05        642409             883     6.8664          5.4    6.7285                6220                  174                    0
+2024-06        630450             887     7.3362          6.1    5.9684                1932                  153                    3
+2024-07        658812             886     9.1269          7.7    8.8924                6004                  646                   11
+2024-08        665731             890     8.5990          7.2    6.4134                3459                  180                    1
+2024-09        637404             890     6.9232          5.8    7.1511                3706                  485                    9
+2024-10        660667             899     7.8524          6.3    6.9830                3939                  271                    2
+2024-11        632888             901     6.5451          5.2    7.1380                3345                  122                   10
+2024-12        662942             904     8.1799          6.2    7.8249                9033                  148                    1
+
+4. PHYSICAL MONITORING SITE OVERLAP
+----------------------------------------------------------------------
+ train_sites  validation_sites  shared_sites  train_only_sites  validation_only_sites
+         910               907           893                17                     14
+
+5. DAILY COVERAGE
+----------------------------------------------------------------------
+            period  observed_days  observed_months first_date  last_date
+     TRAIN_JAN_SEP            274                9 2024-01-01 2024-09-30
+VALIDATION_OCT_DEC             92                3 2024-10-01 2024-12-31
+
+6. VALIDATION CHECKS
+----------------------------------------------------------------------
+PASS: Dataset contains observations
+PASS: No missing target values
+PASS: No missing lag values
+PASS: No missing local dates
+PASS: Both training and validation periods exist
+PASS: Training and validation sites are identified

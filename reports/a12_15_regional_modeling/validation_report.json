@@ -1,0 +1,113 @@
+{
+    "validation_status": "PASS",
+    "observations": {
+        "observations": 7805654,
+        "physical_sites": 923,
+        "epa_regions": 10,
+        "null_target": 0,
+        "null_predictors": 0,
+        "null_identifiers": 0,
+        "negative_targets": 0,
+        "invalid_predictors": 0,
+        "incorrect_fold_assignments": 0
+    },
+    "manifest_reconciliation": {
+        "parquet_sites": 923,
+        "manifest_sites": 923,
+        "parquet_only": 0,
+        "manifest_only": 0
+    },
+    "fold_checks": [
+        {
+            "held_out_region": 1,
+            "training_sites": 868,
+            "testing_sites": 55,
+            "site_overlap": 0,
+            "training_regions": 9,
+            "testing_regions": 1,
+            "status": "PASS"
+        },
+        {
+            "held_out_region": 2,
+            "training_sites": 889,
+            "testing_sites": 34,
+            "site_overlap": 0,
+            "training_regions": 9,
+            "testing_regions": 1,
+            "status": "PASS"
+        },
+        {
+            "held_out_region": 3,
+            "training_sites": 831,
+            "testing_sites": 92,
+            "site_overlap": 0,
+            "training_regions": 9,
+            "testing_regions": 1,
+            "status": "PASS"
+        },
+        {
+            "held_out_region": 4,
+            "training_sites": 780,
+            "testing_sites": 143,
+            "site_overlap": 0,
+            "training_regions": 9,
+            "testing_regions": 1,
+            "status": "PASS"
+        },
+        {
+            "held_out_region": 5,
+            "training_sites": 761,
+            "testing_sites": 162,
+            "site_overlap": 0,
+            "training_regions": 9,
+            "testing_regions": 1,
+            "status": "PASS"
+        },
+        {
+            "held_out_region": 6,
+            "training_sites": 833,
+            "testing_sites": 90,
+            "site_overlap": 0,
+            "training_regions": 9,
+            "testing_regions": 1,
+            "status": "PASS"
+        },
+        {
+            "held_out_region": 7,
+            "training_sites": 889,
+            "testing_sites": 34,
+            "site_overlap": 0,
+            "training_regions": 9,
+            "testing_regions": 1,
+            "status": "PASS"
+        },
+        {
+            "held_out_region": 8,
+            "training_sites": 821,
+            "testing_sites": 102,
+            "site_overlap": 0,
+            "training_regions": 9,
+            "testing_regions": 1,
+            "status": "PASS"
+        },
+        {
+            "held_out_region": 9,
+            "training_sites": 755,
+            "testing_sites": 168,
+            "site_overlap": 0,
+            "training_regions": 9,
+            "testing_regions": 1,
+            "status": "PASS"
+        },
+        {
+            "held_out_region": 10,
+            "training_sites": 880,
+            "testing_sites": 43,
+            "site_overlap": 0,
+            "training_regions": 9,
+            "testing_regions": 1,
+            "status": "PASS"
+        }
+    ],
+    "training_started": false
+}

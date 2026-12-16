@@ -1,0 +1,47 @@
+REQUEST EXCLUSION SENSITIVITY DATASET REPORT
+===========================================================================
+
+Exclusion rule:
+Exclude a matched pair if either target_qualifier
+or lag_qualifier is an active Request Exclusion code.
+
+Primary datasets remain unchanged.
+
+DATASET: 2024
+---------------------------------------------------------------------------
+Primary observations: 7,650,993
+Excluded matched pairs: 12,102
+Sensitivity observations: 7,638,891
+Remaining exclusion codes: 0
+Reconciliation: PASS
+Verification: PASS
+Output: D:\EPA_Air_Quality_Research\data\processed\request_exclusion_sensitivity\2024_request_exclusion_filtered.parquet
+
+DATASET: shared
+---------------------------------------------------------------------------
+Primary observations: 7,627,386
+Excluded matched pairs: 2,086
+Sensitivity observations: 7,625,300
+Remaining exclusion codes: 0
+Reconciliation: PASS
+Verification: PASS
+Output: D:\EPA_Air_Quality_Research\data\processed\request_exclusion_sensitivity\shared_request_exclusion_filtered.parquet
+
+DATASET: new
+---------------------------------------------------------------------------
+Primary observations: 311,563
+Excluded matched pairs: 508
+Sensitivity observations: 311,055
+Remaining exclusion codes: 0
+Reconciliation: PASS
+Verification: PASS
+Output: D:\EPA_Air_Quality_Research\data\processed\request_exclusion_sensitivity\new_request_exclusion_filtered.parquet
+
+===========================================================================
+OVERALL SUMMARY
+===========================================================================
+Total primary observations: 15,589,942
+Total excluded matched pairs: 14,696
+Total sensitivity observations: 15,575,246
+
+Overall reconciliation: PASS

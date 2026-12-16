@@ -1,0 +1,34 @@
+A12.8 EPA REGIONAL DISTRIBUTION AUDIT
+============================================================
+Total observations: 8025705
+Total physical sites: 924
+Mapped observations: 8016977
+Unmapped observations: 8728
+Mapped physical sites: 923
+Unmapped physical sites: 1
+Sites with inconsistent coordinate pairs: 0
+
+EPA REGIONAL SUMMARY
+ epa_region                region_name  observations  physical_sites  represented_states  observation_percentage  site_percentage
+          1                New England        453349              55                   6                5.654862         5.958830
+          2       New York / Caribbean        280590              34                   3                3.499948         3.683640
+          3               Mid-Atlantic        829040              92                   6               10.341055         9.967497
+          4                  Southeast       1227279             143                   8               15.308501        15.492958
+          5                Great Lakes       1370755             162                   6               17.098153        17.551463
+          6              South Central        769745              90                   5                9.601437         9.750813
+          7             Central Plains        364610              34                   4                4.547974         3.683640
+          8 Mountain / Northern Plains        895787             102                   6               11.173626        11.050921
+          9        Pacific / Southwest       1451969             168                   4               18.111178        18.201517
+         10 Pacific Northwest / Alaska        373853              43                   4                4.663266         4.658722
+
+UNMAPPED STATE CODES
+ state_code  observations  physical_sites  epa_region region_name
+         80          8728               1         NaN         NaN
+
+Regional assignment source:
+EPA Regional and Geographic Offices
+https://www.epa.gov/aboutepa/regional-and-geographic-offices
+
+This is an administrative regional audit.
+It does not establish geographical contiguity.
+No model or original split was modified.

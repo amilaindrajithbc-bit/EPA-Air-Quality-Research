@@ -1,0 +1,11 @@
+check,expected,actual,status
+Source row count,8025705,8025705,PASS
+Source physical-site count,924,924,PASS
+US source observation reconciliation,8016977,8016977,PASS
+US physical-site reconciliation,923,923,PASS
+Excluded Mexico observation count,8728,8728,PASS
+Excluded Mexico physical-site count,1,1,PASS
+Eligible regional observations,7805654,7805654,PASS
+Eligible physical sites,923,923,PASS
+Invalid targets,0,0,PASS
+Incomplete predictors,0,0,PASS

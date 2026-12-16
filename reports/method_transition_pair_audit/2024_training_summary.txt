@@ -1,0 +1,25 @@
+DATASET: 2024_training
+======================================================================
+
+OVERALL PAIR COUNTS
+Total pairs: 7,650,993
+Same Method Code pairs: 7,650,989
+Different Method Code pairs: 4
+Missing Method Code pairs: 0
+Different method percentage: 0.0001%
+Negative measurement pairs: 0
+
+PRIMARY ELIGIBLE-PAIR IMPACT
+Current eligible pairs: 7,650,993
+Equal-method eligible pairs: 7,650,989
+Different-method eligible pairs: 4
+Missing-method eligible pairs: 0
+
+AFFECTED MONITORING SERIES
+Affected physical sites: 4
+Affected site/POC series: 4
+
+INTERPRETATION NOTE
+Different Method Codes are flagged for investigation.
+This audit does not establish that every transition is invalid.
+Do not modify the modelling datasets based only on these counts.

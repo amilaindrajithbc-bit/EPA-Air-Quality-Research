@@ -1,0 +1,28 @@
+A12 TRAIN-TEST GEOGRAPHICAL SEPARATION AUDIT
+============================================================
+Training physical sites: 739
+Test physical sites: 185
+Physical-site overlap: 0
+
+NEAREST TRAINING-SITE DISTANCE (KM)
+p0: 0.947796019
+p10: 5.213660914
+p25: 10.156859911
+p50: 26.379893451
+p75: 54.251173924
+p90: 101.609689380
+p95: 113.284257035
+p99: 151.014402536
+p100: 1663.137874025
+
+DISTANCE THRESHOLDS
+Within 10 km: 45 sites (24.3243%)
+Within 25 km: 86 sites (46.4865%)
+Within 50 km: 133 sites (71.8919%)
+Within 100 km: 166 sites (89.7297%)
+
+Distance method: spherical great-circle
+Nearest-neighbour method: 3D unit-sphere KD-tree
+Earth radius: 6371.0088 km
+Physical-site identity: state_key, county_key, site_key
+No model training or original split modification performed.

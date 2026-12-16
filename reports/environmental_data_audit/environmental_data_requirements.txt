@@ -1,0 +1,104 @@
+
+======================================================================
+FILE: pm25_2024_method_filtered.parquet
+
+SCHEMA:
+        column_name column_type null  key default extra
+         State Code     VARCHAR  YES None    None  None
+        County Code     VARCHAR  YES None    None  None
+           Site Num     VARCHAR  YES None    None  None
+     Parameter Code     VARCHAR  YES None    None  None
+                POC     VARCHAR  YES None    None  None
+           Latitude     VARCHAR  YES None    None  None
+          Longitude     VARCHAR  YES None    None  None
+              Datum     VARCHAR  YES None    None  None
+     Parameter Name     VARCHAR  YES None    None  None
+         Date Local     VARCHAR  YES None    None  None
+         Time Local     VARCHAR  YES None    None  None
+           Date GMT     VARCHAR  YES None    None  None
+           Time GMT     VARCHAR  YES None    None  None
+ Sample Measurement     VARCHAR  YES None    None  None
+   Units of Measure     VARCHAR  YES None    None  None
+                MDL     VARCHAR  YES None    None  None
+        Uncertainty     VARCHAR  YES None    None  None
+          Qualifier     VARCHAR  YES None    None  None
+        Method Type     VARCHAR  YES None    None  None
+        Method Code     VARCHAR  YES None    None  None
+        Method Name     VARCHAR  YES None    None  None
+         State Name     VARCHAR  YES None    None  None
+        County Name     VARCHAR  YES None    None  None
+Date of Last Change     VARCHAR  YES None    None  None
+
+ROW COUNT:
+8,025,705
+
+POSSIBLE LOCATION / TIME COLUMNS:
+State Code
+County Code
+Site Num
+Latitude
+Longitude
+Date Local
+Time Local
+Date GMT
+Time GMT
+State Name
+County Name
+Date of Last Change
+
+COORDINATE COVERAGE:
+ coordinate_pairs  missing_coordinates min_latitude max_latitude min_longitude max_longitude
+              924                    0    18.420089     64.84593    -100.03544    -99.763424
+Coordinate file: D:\EPA_Air_Quality_Research\reports\environmental_data_audit\pm25_2024_method_filtered_site_coordinates.csv
+
+======================================================================
+FILE: pm25_2025_method_filtered.parquet
+
+SCHEMA:
+        column_name column_type null  key default extra
+         State Code     VARCHAR  YES None    None  None
+        County Code     VARCHAR  YES None    None  None
+           Site Num     VARCHAR  YES None    None  None
+     Parameter Code     VARCHAR  YES None    None  None
+                POC     VARCHAR  YES None    None  None
+           Latitude     VARCHAR  YES None    None  None
+          Longitude     VARCHAR  YES None    None  None
+              Datum     VARCHAR  YES None    None  None
+     Parameter Name     VARCHAR  YES None    None  None
+         Date Local     VARCHAR  YES None    None  None
+         Time Local     VARCHAR  YES None    None  None
+           Date GMT     VARCHAR  YES None    None  None
+           Time GMT     VARCHAR  YES None    None  None
+ Sample Measurement     VARCHAR  YES None    None  None
+   Units of Measure     VARCHAR  YES None    None  None
+                MDL     VARCHAR  YES None    None  None
+        Uncertainty     VARCHAR  YES None    None  None
+          Qualifier     VARCHAR  YES None    None  None
+        Method Type     VARCHAR  YES None    None  None
+        Method Code     VARCHAR  YES None    None  None
+        Method Name     VARCHAR  YES None    None  None
+         State Name     VARCHAR  YES None    None  None
+        County Name     VARCHAR  YES None    None  None
+Date of Last Change     VARCHAR  YES None    None  None
+
+ROW COUNT:
+8,288,413
+
+POSSIBLE LOCATION / TIME COLUMNS:
+State Code
+County Code
+Site Num
+Latitude
+Longitude
+Date Local
+Time Local
+Date GMT
+Time GMT
+State Name
+County Name
+Date of Last Change
+
+COORDINATE COVERAGE:
+ coordinate_pairs  missing_coordinates min_latitude max_latitude min_longitude max_longitude
+              945                    0    18.420089     64.84593    -100.03544    -99.763424
+Coordinate file: D:\EPA_Air_Quality_Research\reports\environmental_data_audit\pm25_2025_method_filtered_site_coordinates.csv

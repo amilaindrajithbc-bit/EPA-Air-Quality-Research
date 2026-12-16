@@ -1,0 +1,95 @@
+fold_id,check,status
+EPA_REGION_01,Correct held-out test region,PASS
+EPA_REGION_01,All nine training regions present,PASS
+EPA_REGION_01,No physical-site overlap,PASS
+EPA_REGION_01,Test observation count,PASS
+EPA_REGION_01,Training observation count,PASS
+EPA_REGION_01,Test physical-site count,PASS
+EPA_REGION_01,Training physical-site count,PASS
+EPA_REGION_01,Training and test reconcile,PASS
+EPA_REGION_01,No duplicate test site assignment,PASS
+EPA_REGION_02,Correct held-out test region,PASS
+EPA_REGION_02,All nine training regions present,PASS
+EPA_REGION_02,No physical-site overlap,PASS
+EPA_REGION_02,Test observation count,PASS
+EPA_REGION_02,Training observation count,PASS
+EPA_REGION_02,Test physical-site count,PASS
+EPA_REGION_02,Training physical-site count,PASS
+EPA_REGION_02,Training and test reconcile,PASS
+EPA_REGION_02,No duplicate test site assignment,PASS
+EPA_REGION_03,Correct held-out test region,PASS
+EPA_REGION_03,All nine training regions present,PASS
+EPA_REGION_03,No physical-site overlap,PASS
+EPA_REGION_03,Test observation count,PASS
+EPA_REGION_03,Training observation count,PASS
+EPA_REGION_03,Test physical-site count,PASS
+EPA_REGION_03,Training physical-site count,PASS
+EPA_REGION_03,Training and test reconcile,PASS
+EPA_REGION_03,No duplicate test site assignment,PASS
+EPA_REGION_04,Correct held-out test region,PASS
+EPA_REGION_04,All nine training regions present,PASS
+EPA_REGION_04,No physical-site overlap,PASS
+EPA_REGION_04,Test observation count,PASS
+EPA_REGION_04,Training observation count,PASS
+EPA_REGION_04,Test physical-site count,PASS
+EPA_REGION_04,Training physical-site count,PASS
+EPA_REGION_04,Training and test reconcile,PASS
+EPA_REGION_04,No duplicate test site assignment,PASS
+EPA_REGION_05,Correct held-out test region,PASS
+EPA_REGION_05,All nine training regions present,PASS
+EPA_REGION_05,No physical-site overlap,PASS
+EPA_REGION_05,Test observation count,PASS
+EPA_REGION_05,Training observation count,PASS
+EPA_REGION_05,Test physical-site count,PASS
+EPA_REGION_05,Training physical-site count,PASS
+EPA_REGION_05,Training and test reconcile,PASS
+EPA_REGION_05,No duplicate test site assignment,PASS
+EPA_REGION_06,Correct held-out test region,PASS
+EPA_REGION_06,All nine training regions present,PASS
+EPA_REGION_06,No physical-site overlap,PASS
+EPA_REGION_06,Test observation count,PASS
+EPA_REGION_06,Training observation count,PASS
+EPA_REGION_06,Test physical-site count,PASS
+EPA_REGION_06,Training physical-site count,PASS
+EPA_REGION_06,Training and test reconcile,PASS
+EPA_REGION_06,No duplicate test site assignment,PASS
+EPA_REGION_07,Correct held-out test region,PASS
+EPA_REGION_07,All nine training regions present,PASS
+EPA_REGION_07,No physical-site overlap,PASS
+EPA_REGION_07,Test observation count,PASS
+EPA_REGION_07,Training observation count,PASS
+EPA_REGION_07,Test physical-site count,PASS
+EPA_REGION_07,Training physical-site count,PASS
+EPA_REGION_07,Training and test reconcile,PASS
+EPA_REGION_07,No duplicate test site assignment,PASS
+EPA_REGION_08,Correct held-out test region,PASS
+EPA_REGION_08,All nine training regions present,PASS
+EPA_REGION_08,No physical-site overlap,PASS
+EPA_REGION_08,Test observation count,PASS
+EPA_REGION_08,Training observation count,PASS
+EPA_REGION_08,Test physical-site count,PASS
+EPA_REGION_08,Training physical-site count,PASS
+EPA_REGION_08,Training and test reconcile,PASS
+EPA_REGION_08,No duplicate test site assignment,PASS
+EPA_REGION_09,Correct held-out test region,PASS
+EPA_REGION_09,All nine training regions present,PASS
+EPA_REGION_09,No physical-site overlap,PASS
+EPA_REGION_09,Test observation count,PASS
+EPA_REGION_09,Training observation count,PASS
+EPA_REGION_09,Test physical-site count,PASS
+EPA_REGION_09,Training physical-site count,PASS
+EPA_REGION_09,Training and test reconcile,PASS
+EPA_REGION_09,No duplicate test site assignment,PASS
+EPA_REGION_10,Correct held-out test region,PASS
+EPA_REGION_10,All nine training regions present,PASS
+EPA_REGION_10,No physical-site overlap,PASS
+EPA_REGION_10,Test observation count,PASS
+EPA_REGION_10,Training observation count,PASS
+EPA_REGION_10,Test physical-site count,PASS
+EPA_REGION_10,Training physical-site count,PASS
+EPA_REGION_10,Training and test reconcile,PASS
+EPA_REGION_10,No duplicate test site assignment,PASS
+COLLECTIVE,Sum of ten test populations equals total observations,PASS
+COLLECTIVE,Sum of ten test site populations equals total sites,PASS
+COLLECTIVE,Each EPA region held out exactly once,PASS
+COLLECTIVE,All regional observations accounted for,PASS

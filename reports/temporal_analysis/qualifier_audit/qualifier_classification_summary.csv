@@ -1,0 +1,25 @@
+﻿dataset,qualifier_column,classification,total_records,distinct_qualifier_values
+2024_primary,lag_qualifier,Blank / No Qualifier,7025252,1
+2024_primary,lag_qualifier,Informational Only,197600,15
+2024_primary,lag_qualifier,Quality Assurance,416266,14
+2024_primary,lag_qualifier,Request Exclusion,11871,11
+2024_primary,target_qualifier,Blank / No Qualifier,7025185,1
+2024_primary,target_qualifier,Informational Only,197593,15
+2024_primary,target_qualifier,Quality Assurance,416342,14
+2024_primary,target_qualifier,Request Exclusion,11869,11
+2025_new_primary,lag_qualifier,Blank / No Qualifier,295633,1
+2025_new_primary,lag_qualifier,Informational Only,9233,7
+2025_new_primary,lag_qualifier,Quality Assurance,6193,7
+2025_new_primary,lag_qualifier,Request Exclusion,504,1
+2025_new_primary,target_qualifier,Blank / No Qualifier,295633,1
+2025_new_primary,target_qualifier,Informational Only,9232,7
+2025_new_primary,target_qualifier,Quality Assurance,6194,7
+2025_new_primary,target_qualifier,Request Exclusion,504,1
+2025_shared_primary,lag_qualifier,Blank / No Qualifier,6969397,1
+2025_shared_primary,lag_qualifier,Informational Only,222328,16
+2025_shared_primary,lag_qualifier,Quality Assurance,433786,17
+2025_shared_primary,lag_qualifier,Request Exclusion,1872,7
+2025_shared_primary,target_qualifier,Blank / No Qualifier,6969333,1
+2025_shared_primary,target_qualifier,Informational Only,222332,16
+2025_shared_primary,target_qualifier,Quality Assurance,433856,17
+2025_shared_primary,target_qualifier,Request Exclusion,1862,7

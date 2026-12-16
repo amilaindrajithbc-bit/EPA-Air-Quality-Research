@@ -1,0 +1,25 @@
+DATASET: 2025_new
+======================================================================
+
+OVERALL PAIR COUNTS
+Total pairs: 311,563
+Same Method Code pairs: 311,563
+Different Method Code pairs: 0
+Missing Method Code pairs: 0
+Different method percentage: 0.0000%
+Negative measurement pairs: 0
+
+PRIMARY ELIGIBLE-PAIR IMPACT
+Current eligible pairs: 311,563
+Equal-method eligible pairs: 311,563
+Different-method eligible pairs: 0
+Missing-method eligible pairs: 0
+
+AFFECTED MONITORING SERIES
+Affected physical sites: 0
+Affected site/POC series: 0
+
+INTERPRETATION NOTE
+Different Method Codes are flagged for investigation.
+This audit does not establish that every transition is invalid.
+Do not modify the modelling datasets based only on these counts.

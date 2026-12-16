@@ -39,25 +39,39 @@ venv.bak/
 .ipynb_checkpoints/
 
 # ==================================================
-# LARGE RAW EPA DATASETS
+# LARGE RAW RESEARCH DATASETS
 # ==================================================
 
-# Raw EPA CSV files are large; retain them locally
-/data/raw/*.csv
+# Keep all raw EPA and NASA POWER datasets locally
+/data/raw/
 
 # ==================================================
-# LARGE PROCESSED PARQUET DATASETS
+# LARGE PROCESSED DATASETS
 # ==================================================
 
 # Generated Parquet datasets are reproducible from raw data
 /data/processed/**/*.parquet
 
 # ==================================================
-# LARGE MODEL PREDICTION OUTPUTS
+# GENERATED MODEL ARTIFACTS
 # ==================================================
 
-# Large prediction output
+# Trained models can be regenerated using the training scripts
+/artifacts/
+
+# ==================================================
+# LARGE MODEL AND PREDICTION OUTPUTS
+# ==================================================
+
+# Large spatial prediction output
 /reports/spatial_modeling/spatial_predictions.csv
+
+# Large spatial sampling comparison
+/reports/spatial_modeling/tail_sampling_comparison.csv
+
+# Large detailed measurement quality outputs
+/reports/data_quality_audit/filtered_measurement_quality/negative_and_extreme_records_2024.csv
+/reports/data_quality_audit/filtered_measurement_quality/negative_and_extreme_records_2025.csv
 
 # ==================================================
 # TEMPORARY AND DIAGNOSTIC FILES
@@ -70,6 +84,11 @@ venv.bak/
 *.temp
 *.log
 
+# Temporary repository review files
+/reports_inventory.txt
+/reports_review.zip
+/TIMESTAMP
+
 # ==================================================
 # ENVIRONMENT VARIABLES AND SECRETS
 # ==================================================
@@ -77,11 +96,18 @@ venv.bak/
 .env
 .env.*
 !.env.example
+
 *.pem
 *.key
 *.p12
 *.pfx
 *.secret
+
+# ==================================================
+# LOCAL BACKUP DOCUMENTS
+# ==================================================
+
+/docs/data_quality_policy_backup.md
 
 # ==================================================
 # OPERATING SYSTEM FILES
@@ -106,10 +132,3 @@ desktop.ini
 build/
 dist/
 *.egg-info/
-
-
-# Large detailed research outputs - retain locally
-/reports/spatial_modeling/tail_sampling_comparison.csv
-/reports/data_quality_audit/filtered_measurement_quality/negative_and_extreme_records_2024.csv
-/reports/data_quality_audit/filtered_measurement_quality/negative_and_extreme_records_2025.csv
-

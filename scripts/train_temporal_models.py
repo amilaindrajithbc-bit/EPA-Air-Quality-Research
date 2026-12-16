@@ -1,32 +1,46 @@
 
 """
-TEMPORAL GENERALISATION MODELLING
-=================================
+METHOD-CONSISTENT TEMPORAL PM2.5 VALIDATION MODELLING
+=====================================================
 
-Research:
-Evaluating the Robustness of PM2.5 Prediction Across Time
-and Monitoring Locations Using U.S. EPA Regulatory Data.
+Training:
+    January-September 2024
 
-Experiment:
-- Train: 2024
-- Test 1: 2025 observations from shared physical monitoring sites
-- Test 2: 2025 observations from new physical monitoring sites
+Validation:
+    October-December 2024
+
+Experiments:
+    1. Primary
+    2. RequestExclusionSensitivity
 
 Models:
-- Training Mean Baseline
-- Ridge Regression
-- HistGradientBoostingRegressor
+    1. Persistence
+    2. Ridge Regression
+    3. HistGradientBoostingRegressor
 
-Memory strategy:
-- Load training data for Ridge.
-- Use a reproducible 300,000-row sample for HGB.
-- Evaluate test datasets in batches of 100,000 rows.
-- Accumulate global, site-level and concentration-band metrics.
-- Do not save millions of individual predictions.
+Target:
+    target_pm25
+
+Features:
+    lag_pm25, hour, day_of_week, month, latitude, longitude
+
+Persistence:
+    prediction = lag_pm25
+
+Method consistency:
+    target_method_code and lag_method_code must both be
+    non-null, non-empty and equal after trimming whitespace.
+
+Important:
+    This is chronological validation at monitoring sites that
+    may appear in both training and validation periods.
+
+    The 2025 datasets are not used in this experiment.
 """
 
 from pathlib import Path
 from collections import defaultdict
+
 import gc
 import json
 import math
@@ -44,7 +58,6 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from sklearn.linear_model import Ridge
 from sklearn.ensemble import HistGradientBoostingRegressor
-from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
 
 warnings.filterwarnings("ignore", category=FutureWarning)
@@ -56,110 +69,264 @@ warnings.filterwarnings("ignore", category=FutureWarning)
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
-TRAIN_PATH = (
+DATA_DIR = (
     PROJECT_ROOT
     / "data"
     / "processed"
-    / "temporal_dataset"
-    / "temporal_train_2024.parquet"
+    / "temporal_validation_split_method_consistent"
 )
 
-SHARED_TEST_PATH = (
-    PROJECT_ROOT
-    / "data"
-    / "processed"
-    / "temporal_dataset"
-    / "temporal_test_2025_shared_sites.parquet"
+PRIMARY_TRAIN_PATH = (
+    DATA_DIR / "primary_train_jan_sep.parquet"
 )
 
-NEW_SITE_TEST_PATH = (
-    PROJECT_ROOT
-    / "data"
-    / "processed"
-    / "temporal_dataset"
-    / "temporal_test_2025_new_sites.parquet"
+PRIMARY_VALIDATION_PATH = (
+    DATA_DIR / "primary_validation_oct_dec.parquet"
 )
+
+SENSITIVITY_TRAIN_PATH = (
+    DATA_DIR / "sensitivity_train_jan_sep.parquet"
+)
+
+SENSITIVITY_VALIDATION_PATH = (
+    DATA_DIR / "sensitivity_validation_oct_dec.parquet"
+)
+
+
+# Separate output directory.
+# Previous experiment results remain untouched.
 
 OUTPUT_DIR = (
     PROJECT_ROOT
     / "reports"
     / "temporal_analysis"
+    / "matched_temporal_validation_method_consistent"
 )
 
-OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+OUTPUT_DIR.mkdir(
+    parents=True,
+    exist_ok=True
+)
+
+
+EXPERIMENTS = {
+
+    "Primary": (
+        PRIMARY_TRAIN_PATH,
+        PRIMARY_VALIDATION_PATH
+    ),
+
+    "RequestExclusionSensitivity": (
+        SENSITIVITY_TRAIN_PATH,
+        SENSITIVITY_VALIDATION_PATH
+    )
+
+}
+
 
 TARGET = "target_pm25"
 
 FEATURES = [
+    "lag_pm25",
     "hour",
     "day_of_week",
     "month",
     "latitude",
-    "longitude",
+    "longitude"
 ]
 
-CATEGORICAL = [
+CATEGORICAL_FEATURES = [
     "hour",
     "day_of_week",
-    "month",
+    "month"
 ]
 
-NUMERIC = [
+NUMERIC_FEATURES = [
+    "lag_pm25",
     "latitude",
-    "longitude",
+    "longitude"
 ]
 
 SITE_KEYS = [
-    "state_key",
-    "county_key",
-    "site_key",
+    "state_code",
+    "county_code",
+    "site_num"
 ]
+
+METHOD_COLUMNS = [
+    "target_method_code",
+    "lag_method_code"
+]
+
+REQUIRED_COLUMNS = list(dict.fromkeys(
+
+    FEATURES
+
+    + [
+        TARGET,
+        "date_local",
+        "target_timestamp_gmt"
+    ]
+
+    + SITE_KEYS
+
+    + METHOD_COLUMNS
+
+))
+
+
+# Four selected sites for diagnostic case studies.
+# These are targeted diagnostic sites, not a random sample.
+
+DIAGNOSTIC_SITES = {
+
+    (25, 9, 2006),
+    (6, 29, 10),
+    (4, 21, 3015),
+    (80, 26, 6)
+
+}
+
 
 RANDOM_STATE = 42
 
-HGB_SAMPLE_SIZE = 300_000
+MODEL_SAMPLE_SIZE = 300_000
 
 BATCH_SIZE = 100_000
+
 
 CONCENTRATION_BINS = [
     -np.inf,
     5,
     15,
     35,
-    np.inf,
+    100,
+    500,
+    np.inf
 ]
 
 CONCENTRATION_LABELS = [
     "<5",
     "5-15",
     "15-35",
-    ">=35",
+    "35-100",
+    "100-500",
+    ">=500"
 ]
 
 
 # ============================================================
-# 2. VALIDATION
+# 2. GENERAL HELPERS
+# ============================================================
+
+def sql_path(path):
+
+    """
+    Safely format a file path for DuckDB SQL.
+    """
+
+    return (
+        "'"
+        + str(path).replace("\\", "/").replace("'", "''")
+        + "'"
+    )
+
+
+def validate_method_codes(data, dataset_name):
+
+    """
+    Validate Method Code equality.
+
+    Both codes must:
+        - Be present.
+        - Not be empty after trimming.
+        - Match after trimming whitespace.
+    """
+
+    target_methods = (
+        data["target_method_code"]
+        .astype("string")
+        .str.strip()
+    )
+
+    lag_methods = (
+        data["lag_method_code"]
+        .astype("string")
+        .str.strip()
+    )
+
+    invalid = (
+
+        target_methods.isna()
+
+        | lag_methods.isna()
+
+        | target_methods.eq("")
+
+        | lag_methods.eq("")
+
+        | target_methods.ne(lag_methods)
+
+    )
+
+    invalid_count = int(invalid.sum())
+
+    if invalid_count > 0:
+
+        raise ValueError(
+
+            f"{dataset_name}: found "
+            f"{invalid_count:,} invalid Method Code pairs."
+
+        )
+
+    return invalid_count
+
+
+# ============================================================
+# 3. FILE AND COLUMN VALIDATION
 # ============================================================
 
 def validate_files():
 
-    required_files = [
-        TRAIN_PATH,
-        SHARED_TEST_PATH,
-        NEW_SITE_TEST_PATH,
-    ]
+    print("\nVALIDATING INPUT FILES")
 
-    for path in required_files:
+    print("-" * 70)
 
-        if not path.exists():
-            raise FileNotFoundError(
-                f"Required dataset not found: {path}"
+    for experiment_name, paths in EXPERIMENTS.items():
+
+        train_path, validation_path = paths
+
+        for role, path in [
+
+            ("Training", train_path),
+
+            ("Validation", validation_path)
+
+        ]:
+
+            if not path.exists():
+
+                raise FileNotFoundError(
+
+                    f"{experiment_name} {role} dataset not found:\n"
+                    f"{path}"
+
+                )
+
+            print(
+
+                f"FOUND [{experiment_name} - {role}]: "
+                f"{path.name}"
+
             )
 
-        print(f"FOUND: {path.name}")
 
+def validate_columns(path):
 
-def validate_columns(path, required_columns):
+    """
+    Confirm that all required columns exist.
+    """
 
     parquet_file = pq.ParquetFile(path)
 
@@ -167,200 +334,502 @@ def validate_columns(path, required_columns):
         parquet_file.schema.names
     )
 
-    missing = (
-        set(required_columns)
+    missing_columns = (
+
+        set(REQUIRED_COLUMNS)
+
         - available_columns
+
     )
 
-    if missing:
+    if missing_columns:
+
         raise ValueError(
-            f"Missing columns in {path.name}: {sorted(missing)}"
+
+            f"Missing columns in {path.name}: "
+            f"{sorted(missing_columns)}"
+
         )
 
 
 # ============================================================
-# 3. LOAD TRAINING DATA
+# 4. DATASET AUDIT
 # ============================================================
 
-def load_training_data():
+def audit_dataset(path, dataset_name):
 
-    columns = FEATURES + [TARGET]
+    """
+    Audit a complete Parquet dataset using DuckDB.
+    """
 
-    print("\nLoading 2024 training data...")
+    path_sql = sql_path(path)
 
-    df = pd.read_parquet(
-        TRAIN_PATH,
-        columns=columns
+    query = f"""
+
+        SELECT
+
+            COUNT(*) AS rows,
+
+            COUNT(*) FILTER (
+                WHERE "{TARGET}" IS NULL
+            ) AS missing_target,
+
+            COUNT(*) FILTER (
+                WHERE lag_pm25 IS NULL
+            ) AS missing_lag,
+
+            COUNT(*) FILTER (
+                WHERE "{TARGET}" < 0
+                   OR lag_pm25 < 0
+            ) AS negative_values,
+
+            COUNT(*) FILTER (
+
+                WHERE
+
+                    target_method_code IS NULL
+
+                    OR lag_method_code IS NULL
+
+                    OR TRIM(
+                        CAST(target_method_code AS VARCHAR)
+                    ) = ''
+
+                    OR TRIM(
+                        CAST(lag_method_code AS VARCHAR)
+                    ) = ''
+
+                    OR TRIM(
+                        CAST(target_method_code AS VARCHAR)
+                    )
+                    <>
+                    TRIM(
+                        CAST(lag_method_code AS VARCHAR)
+                    )
+
+            ) AS method_code_errors,
+
+            MIN(CAST(date_local AS DATE))
+                AS min_date,
+
+            MAX(CAST(date_local AS DATE))
+                AS max_date,
+
+            COUNT(DISTINCT
+
+                CAST(state_code AS VARCHAR)
+                || '-'
+                || CAST(county_code AS VARCHAR)
+                || '-'
+                || CAST(site_num AS VARCHAR)
+
+            ) AS physical_sites
+
+        FROM read_parquet({path_sql})
+
+    """
+
+    with duckdb.connect() as con:
+
+        result = con.execute(
+            query
+        ).fetchdf().iloc[0].to_dict()
+
+    if result["rows"] == 0:
+
+        raise ValueError(
+            f"{dataset_name} dataset is empty."
+        )
+
+    checks = [
+
+        "missing_target",
+
+        "missing_lag",
+
+        "negative_values",
+
+        "method_code_errors"
+
+    ]
+
+    for column in checks:
+
+        if int(result[column]) != 0:
+
+            raise ValueError(
+
+                f"{dataset_name}: "
+                f"{column} = {result[column]}"
+
+            )
+
+    print("\n" + "-" * 70)
+
+    print(f"{dataset_name} AUDIT")
+
+    print("-" * 70)
+
+    for key, value in result.items():
+
+        print(f"{key}: {value}")
+
+    print(f"{dataset_name}: PASS")
+
+    return result
+
+
+# ============================================================
+# 5. CHRONOLOGICAL VALIDATION
+# ============================================================
+
+def validate_chronology(
+    training_audit,
+    validation_audit
+):
+
+    training_end = pd.Timestamp(
+        training_audit["max_date"]
     )
 
-    print("Training shape:", df.shape)
+    validation_start = pd.Timestamp(
+        validation_audit["min_date"]
+    )
 
-    if df.empty:
-        raise ValueError("Training dataset is empty.")
+    if training_end >= validation_start:
 
-    if df[columns].isnull().any().any():
         raise ValueError(
-            "Training dataset contains missing values."
+            "Training and validation dates overlap."
         )
 
-    if (df[TARGET] < 0).any():
+    if training_end > pd.Timestamp("2024-09-30"):
+
         raise ValueError(
-            "Negative PM2.5 targets found in training data."
+            "Training data extends beyond September 2024."
         )
 
-    return df
+    if validation_start < pd.Timestamp("2024-10-01"):
+
+        raise ValueError(
+            "Validation data starts before October 2024."
+        )
+
+    print("\nCHRONOLOGICAL VALIDATION: PASS")
 
 
 # ============================================================
-# 4. RIDGE REGRESSION PIPELINE
+# 6. RIDGE REGRESSION
 # ============================================================
 
 def create_ridge_model():
 
     categorical_pipeline = Pipeline(
+
         steps=[
+
             (
+
                 "imputer",
+
                 SimpleImputer(
                     strategy="most_frequent"
                 )
+
             ),
+
             (
+
                 "onehot",
+
                 OneHotEncoder(
                     handle_unknown="ignore"
                 )
-            ),
+
+            )
+
         ]
+
     )
 
     numeric_pipeline = Pipeline(
+
         steps=[
+
             (
+
                 "imputer",
+
                 SimpleImputer(
                     strategy="median"
                 )
+
             ),
+
             (
+
                 "scaler",
+
                 StandardScaler()
-            ),
+            )
+
         ]
+
     )
 
     preprocessor = ColumnTransformer(
+
         transformers=[
+
             (
+
                 "categorical",
+
                 categorical_pipeline,
-                CATEGORICAL
+
+                CATEGORICAL_FEATURES
+
             ),
+
             (
+
                 "numeric",
+
                 numeric_pipeline,
-                NUMERIC
-            ),
+
+                NUMERIC_FEATURES
+
+            )
+
         ]
+
     )
 
-    model = Pipeline(
+    return Pipeline(
+
         steps=[
-            ("preprocessor", preprocessor),
-            (
-                "regressor",
-                Ridge(
-                    alpha=10.0,
-                    solver="lsqr"
-                )
-            ),
-        ]
-    )
 
-    return model
+            (
+
+                "preprocessor",
+
+                preprocessor
+
+            ),
+
+            (
+
+                "regressor",
+
+                Ridge(
+
+                    alpha=10.0,
+
+                    solver="lsqr"
+
+                )
+
+            )
+
+        ]
+
+    )
 
 
 # ============================================================
-# 5. HISTGRADIENTBOOSTING PIPELINE
+# 7. HISTGRADIENTBOOSTING
 # ============================================================
 
 def create_hgb_model():
 
-    model = Pipeline(
+    return Pipeline(
+
         steps=[
+
             (
+
                 "imputer",
+
                 SimpleImputer(
                     strategy="median"
                 )
+
             ),
+
             (
+
                 "regressor",
+
                 HistGradientBoostingRegressor(
+
                     learning_rate=0.08,
+
                     max_iter=100,
+
                     max_leaf_nodes=31,
+
                     l2_regularization=1.0,
+
                     random_state=RANDOM_STATE,
-                    early_stopping=True,
+
+                    early_stopping=True
+
                 )
-            ),
+
+            )
+
         ]
+
     )
 
-    return model
-
 
 # ============================================================
-# 6. REPRODUCIBLE HGB TRAINING SAMPLE
+# 8. REPRODUCIBLE TRAINING SAMPLE
 # ============================================================
 
-def load_hgb_sample():
+def load_training_sample(train_path):
+
+    """
+    Select a reproducible 300,000-row reservoir sample.
+
+    Method Code columns are selected for validation only.
+    They are not used as model predictors.
+    """
 
     print(
-        f"\nSelecting {HGB_SAMPLE_SIZE:,} training observations "
-        "for HistGradientBoosting..."
+
+        f"\nSelecting {MODEL_SAMPLE_SIZE:,} "
+        "training observations..."
+
     )
 
-    columns = FEATURES + [TARGET]
+    sample_columns = (
 
-    path_sql = TRAIN_PATH.as_posix().replace("'", "''")
+        FEATURES
+
+        + [TARGET]
+
+        + METHOD_COLUMNS
+
+    )
 
     columns_sql = ", ".join(
+
         f'"{column}"'
-        for column in columns
+
+        for column in sample_columns
+
     )
 
+    path_sql = sql_path(train_path)
+
     query = f"""
+
         SELECT {columns_sql}
-        FROM read_parquet('{path_sql}')
-        USING SAMPLE reservoir({HGB_SAMPLE_SIZE} ROWS)
+
+        FROM read_parquet({path_sql})
+
+        USING SAMPLE reservoir({MODEL_SAMPLE_SIZE} ROWS)
+
         REPEATABLE ({RANDOM_STATE})
+
     """
 
     with duckdb.connect() as con:
 
-        sample = con.execute(query).fetchdf()
+        sample = con.execute(
+            query
+        ).fetchdf()
 
-    if len(sample) != HGB_SAMPLE_SIZE:
+    if len(sample) != MODEL_SAMPLE_SIZE:
+
         raise ValueError(
-            "HGB sample size is incorrect. "
-            f"Expected {HGB_SAMPLE_SIZE:,}, "
+
+            f"Expected {MODEL_SAMPLE_SIZE:,} rows, "
             f"received {len(sample):,}."
+
         )
 
-    if sample.isnull().any().any():
+    # --------------------------------------------------------
+    # Method Code validation
+    # --------------------------------------------------------
+
+    validate_method_codes(
+        sample,
+        "Training sample"
+    )
+
+    # --------------------------------------------------------
+    # Feature and target validation
+    # --------------------------------------------------------
+
+    if sample[
+        FEATURES + [TARGET]
+    ].isnull().any().any():
+
         raise ValueError(
-            "Missing values found in HGB training sample."
+            "Missing values found in training sample."
         )
 
-    print("HGB sample shape:", sample.shape)
+    if (
 
-    return sample
+        (sample[TARGET] < 0).any()
+
+        or (sample["lag_pm25"] < 0).any()
+
+    ):
+
+        raise ValueError(
+            "Negative target or lag values found."
+        )
+
+    # Method Code columns are not model predictors.
+    sample = sample[
+        FEATURES + [TARGET]
+    ]
+
+    sample_audit = {
+
+        "sample_rows": len(sample),
+
+        "target_mean": float(
+            sample[TARGET].mean()
+        ),
+
+        "target_max": float(
+            sample[TARGET].max()
+        ),
+
+        "target_ge_35": int(
+            (sample[TARGET] >= 35).sum()
+        ),
+
+        "target_ge_100": int(
+            (sample[TARGET] >= 100).sum()
+        ),
+
+        "target_ge_500": int(
+            (sample[TARGET] >= 500).sum()
+        ),
+
+        "target_ge_1000": int(
+            (sample[TARGET] >= 1000).sum()
+        )
+
+    }
+
+    print("\nTRAINING SAMPLE AUDIT")
+
+    for key, value in sample_audit.items():
+
+        print(f"{key}: {value}")
+
+    print("\nTRAINING SAMPLE METHOD CODE CHECK: PASS")
+
+    return sample, sample_audit
 
 
 # ============================================================
-# 7. METRIC ACCUMULATOR
+# 9. GLOBAL METRIC ACCUMULATOR
 # ============================================================
 
 class MetricAccumulator:
@@ -368,10 +837,19 @@ class MetricAccumulator:
     def __init__(self):
 
         self.n = 0
+
         self.sum_abs_error = 0.0
+
         self.sum_squared_error = 0.0
+
         self.sum_y = 0.0
+
         self.sum_y_squared = 0.0
+
+        self.sum_bias = 0.0
+
+        self.underprediction_count = 0
+
 
     def update(self, actual, predicted):
 
@@ -385,70 +863,106 @@ class MetricAccumulator:
             dtype=np.float64
         )
 
-        errors = actual - predicted
+        error = predicted - actual
 
         self.n += len(actual)
 
         self.sum_abs_error += np.abs(
-            errors
-        ).sum()
+            error
+        ).sum(dtype=np.float64)
 
         self.sum_squared_error += np.square(
-            errors
-        ).sum()
+            error
+        ).sum(dtype=np.float64)
 
-        self.sum_y += actual.sum()
+        self.sum_y += actual.sum(
+            dtype=np.float64
+        )
 
         self.sum_y_squared += np.square(
             actual
-        ).sum()
+        ).sum(dtype=np.float64)
+
+        self.sum_bias += error.sum(
+            dtype=np.float64
+        )
+
+        self.underprediction_count += int(
+
+            np.count_nonzero(error < 0)
+
+        )
+
 
     def results(self):
 
         if self.n == 0:
-            return {
-                "observations": 0,
-                "MAE": np.nan,
-                "RMSE": np.nan,
-                "R2": np.nan,
-            }
+
+            return {}
 
         mae = (
-            self.sum_abs_error
-            / self.n
+            self.sum_abs_error / self.n
         )
 
         rmse = math.sqrt(
-            self.sum_squared_error
-            / self.n
+
+            self.sum_squared_error / self.n
+
         )
 
         total_sum_squares = (
+
             self.sum_y_squared
-            - (self.sum_y ** 2 / self.n)
+
+            - self.sum_y ** 2 / self.n
+
         )
 
         if total_sum_squares > 0:
 
             r2 = (
-                1
+
+                1.0
+
                 - self.sum_squared_error
                 / total_sum_squares
+
             )
 
         else:
+
             r2 = np.nan
 
         return {
+
             "observations": self.n,
+
             "MAE": mae,
+
             "RMSE": rmse,
+
             "R2": r2,
+
+            "mean_bias_pred_minus_actual": (
+
+                self.sum_bias / self.n
+
+            ),
+
+            "underprediction_rate_pct": (
+
+                100.0
+
+                * self.underprediction_count
+                / self.n
+
+            )
+
         }
 
 
 # ============================================================
-# 8. SITE-LEVEL METRICS
+# 10. SITE-LEVEL METRICS
 # ============================================================
 
 def update_site_metrics(
@@ -460,30 +974,48 @@ def update_site_metrics(
 
     temp = batch[SITE_KEYS].copy()
 
+    error = (
+
+        np.asarray(predicted)
+
+        - np.asarray(actual)
+
+    )
+
     temp["_actual"] = actual
 
-    temp["_predicted"] = predicted
+    temp["_abs_error"] = np.abs(error)
 
-    temp["_abs_error"] = np.abs(
-        actual - predicted
-    )
+    temp["_squared_error"] = np.square(error)
 
-    temp["_squared_error"] = np.square(
-        actual - predicted
-    )
+    temp["_bias"] = error
 
     grouped = temp.groupby(
+
         SITE_KEYS,
+
         sort=False
+
     ).agg(
-        observations=("_actual", "size"),
-        sum_abs_error=("_abs_error", "sum"),
-        sum_squared_error=("_squared_error", "sum"),
-        sum_y=("_actual", "sum"),
-        sum_y_squared=(
+
+        n=("_actual", "size"),
+
+        abs=("_abs_error", "sum"),
+
+        sq=("_squared_error", "sum"),
+
+        y=("_actual", "sum"),
+
+        y2=(
+
             "_actual",
+
             lambda x: np.square(x).sum()
+
         ),
+
+        bias=("_bias", "sum")
+
     )
 
     for site_key, row in grouped.iterrows():
@@ -492,29 +1024,29 @@ def update_site_metrics(
             site_key
         ]
 
-        accumulator["n"] += int(
-            row["observations"]
-        )
+        for field in [
 
-        accumulator["abs"] += float(
-            row["sum_abs_error"]
-        )
+            "n",
 
-        accumulator["sq"] += float(
-            row["sum_squared_error"]
-        )
+            "abs",
 
-        accumulator["sum_y"] += float(
-            row["sum_y"]
-        )
+            "sq",
 
-        accumulator["sum_y2"] += float(
-            row["sum_y_squared"]
-        )
+            "y",
+
+            "y2",
+
+            "bias"
+
+        ]:
+
+            accumulator[field] += float(
+                row[field]
+            )
 
 
 def build_site_results(
-    dataset_name,
+    experiment_name,
     model_name,
     site_accumulators
 ):
@@ -523,56 +1055,66 @@ def build_site_results(
 
     for site_key, values in site_accumulators.items():
 
-        n = values["n"]
-
-        mae = values["abs"] / n
-
-        rmse = math.sqrt(
-            values["sq"] / n
-        )
+        n = int(values["n"])
 
         total_sum_squares = (
-            values["sum_y2"]
-            - values["sum_y"] ** 2 / n
+
+            values["y2"]
+
+            - values["y"] ** 2 / n
+
         )
 
         if n > 1 and total_sum_squares > 0:
 
             r2 = (
-                1
+
+                1.0
+
                 - values["sq"]
                 / total_sum_squares
+
             )
 
         else:
+
             r2 = np.nan
 
         rows.append({
 
-            "dataset": dataset_name,
+            "experiment": experiment_name,
 
             "model": model_name,
 
-            "state_key": site_key[0],
+            "state_code": site_key[0],
 
-            "county_key": site_key[1],
+            "county_code": site_key[1],
 
-            "site_key": site_key[2],
+            "site_num": site_key[2],
 
             "observations": n,
 
-            "MAE": mae,
+            "MAE": values["abs"] / n,
 
-            "RMSE": rmse,
+            "RMSE": math.sqrt(
+                values["sq"] / n
+            ),
 
             "R2": r2,
+
+            "mean_bias_pred_minus_actual": (
+
+                values["bias"] / n
+
+            )
+
         })
 
     return rows
 
 
 # ============================================================
-# 9. CONCENTRATION-BAND METRICS
+# 11. CONCENTRATION-BAND METRICS
 # ============================================================
 
 def update_band_metrics(
@@ -582,174 +1124,479 @@ def update_band_metrics(
 ):
 
     bands = pd.cut(
+
         actual,
+
         bins=CONCENTRATION_BINS,
+
         labels=CONCENTRATION_LABELS,
+
         right=False
+
     )
 
     for band in CONCENTRATION_LABELS:
 
-        mask = (
-            np.asarray(bands == band)
+        mask = np.asarray(
+            bands == band
         )
 
         if mask.any():
 
             band_accumulators[band].update(
-                actual[mask],
-                predicted[mask]
+
+                np.asarray(actual)[mask],
+
+                np.asarray(predicted)[mask]
+
             )
 
 
 # ============================================================
-# 10. EVALUATE DATASET IN BATCHES
+# 12. DIAGNOSTIC SITE IDENTIFIER MATCHING
 # ============================================================
 
-def evaluate_dataset(
-    model,
+def create_diagnostic_site_mask(batch):
+
+    """
+    Convert site identifiers to numeric values before matching.
+    """
+
+    site_state = pd.to_numeric(
+
+        batch["state_code"],
+
+        errors="coerce"
+
+    ).to_numpy()
+
+    site_county = pd.to_numeric(
+
+        batch["county_code"],
+
+        errors="coerce"
+
+    ).to_numpy()
+
+    site_number = pd.to_numeric(
+
+        batch["site_num"],
+
+        errors="coerce"
+
+    ).to_numpy()
+
+    site_mask = np.zeros(
+
+        len(batch),
+
+        dtype=bool
+
+    )
+
+    for selected_site in DIAGNOSTIC_SITES:
+
+        site_mask |= (
+
+            (site_state == selected_site[0])
+
+            & (site_county == selected_site[1])
+
+            & (site_number == selected_site[2])
+
+        )
+
+    return site_mask
+
+
+# ============================================================
+# 13. VALIDATION EVALUATION
+# ============================================================
+
+def evaluate_model(
+    experiment_name,
     model_name,
-    dataset_name,
-    dataset_path,
-    training_mean
+    model,
+    validation_path
 ):
 
     print("\n" + "=" * 70)
 
     print(
-        f"EVALUATING {model_name} ON {dataset_name}"
+        f"EVALUATING {model_name} | {experiment_name}"
     )
 
     print("=" * 70)
 
-    columns = (
+    columns = list(dict.fromkeys(
+
         FEATURES
+
         + [TARGET]
+
         + SITE_KEYS
-    )
+
+        + [
+
+            "target_timestamp_gmt",
+
+            "date_local"
+
+        ]
+
+        + METHOD_COLUMNS
+
+    ))
 
     parquet_file = pq.ParquetFile(
-        dataset_path
+        validation_path
     )
 
     global_metrics = MetricAccumulator()
 
     site_accumulators = defaultdict(
+
         lambda: {
+
             "n": 0,
+
             "abs": 0.0,
+
             "sq": 0.0,
-            "sum_y": 0.0,
-            "sum_y2": 0.0,
+
+            "y": 0.0,
+
+            "y2": 0.0,
+
+            "bias": 0.0
+
         }
+
     )
 
     band_accumulators = {
+
         band: MetricAccumulator()
+
         for band in CONCENTRATION_LABELS
+
     }
 
     processed_rows = 0
 
+    # --------------------------------------------------------
+    # Selected-site diagnostic output
+    # --------------------------------------------------------
+
+    diagnostic_path = (
+
+        OUTPUT_DIR
+
+        / (
+
+            f"site_prediction_diagnostics_"
+
+            f"{experiment_name}_"
+
+            f"{model_name}.csv"
+
+        )
+
+    )
+
+    if diagnostic_path.exists():
+
+        diagnostic_path.unlink()
+
+    diagnostic_rows_written = 0
+
     start_time = time.time()
 
+    # --------------------------------------------------------
+    # Batch processing
+    # --------------------------------------------------------
+
     for batch_number, arrow_batch in enumerate(
+
         parquet_file.iter_batches(
+
             batch_size=BATCH_SIZE,
+
             columns=columns
+
         ),
+
         start=1
+
     ):
 
         batch = arrow_batch.to_pandas()
 
-        if batch.empty:
-            continue
+        # ----------------------------------------------------
+        # Missing-value validation
+        # ----------------------------------------------------
 
         if batch[columns].isnull().any().any():
+
             raise ValueError(
-                f"Missing values in {dataset_name}, "
-                f"batch {batch_number}."
+
+                f"Missing values in validation batch "
+                f"{batch_number}."
+
             )
 
-        if (batch[TARGET] < 0).any():
-            raise ValueError(
-                f"Negative target found in {dataset_name}."
-            )
+        # ----------------------------------------------------
+        # Method Code validation
+        # ----------------------------------------------------
 
-        X = batch[FEATURES]
+        validate_method_codes(
+
+            batch,
+
+            f"{experiment_name} validation batch {batch_number}"
+
+        )
+
+        # ----------------------------------------------------
+        # Target and lag validation
+        # ----------------------------------------------------
 
         actual = batch[TARGET].to_numpy(
             dtype=np.float64
         )
 
-        # Model prediction
-        if model_name == "TrainingMeanBaseline":
+        lag = batch["lag_pm25"].to_numpy(
+            dtype=np.float64
+        )
 
-            predicted = np.full(
-                len(batch),
-                training_mean,
-                dtype=np.float64
+        if (
+
+            (actual < 0).any()
+
+            or (lag < 0).any()
+
+        ):
+
+            raise ValueError(
+                "Negative target or lag values found."
             )
+
+        # ----------------------------------------------------
+        # Generate predictions
+        # ----------------------------------------------------
+
+        if model_name == "Persistence":
+
+            predicted = lag
 
         else:
 
-            predicted = model.predict(X)
+            predicted = model.predict(
+                batch[FEATURES]
+            )
 
+        if not np.isfinite(predicted).all():
+
+            raise ValueError(
+
+                f"Non-finite predictions from {model_name}."
+
+            )
+
+        # ----------------------------------------------------
+        # Selected-site diagnostic predictions
+        # ----------------------------------------------------
+
+        site_mask = create_diagnostic_site_mask(
+            batch
+        )
+
+        if site_mask.any():
+
+            diagnostic_batch = batch.loc[
+
+                site_mask,
+
+                SITE_KEYS + [
+
+                    "target_timestamp_gmt",
+
+                    "date_local"
+
+                ]
+
+            ].copy()
+
+            diagnostic_actual = actual[site_mask]
+
+            diagnostic_lag = lag[site_mask]
+
+            diagnostic_predicted = predicted[site_mask]
+
+            diagnostic_batch["experiment"] = (
+                experiment_name
+            )
+
+            diagnostic_batch["model"] = (
+                model_name
+            )
+
+            diagnostic_batch["actual_pm25"] = (
+                diagnostic_actual
+            )
+
+            diagnostic_batch["lag_pm25"] = (
+                diagnostic_lag
+            )
+
+            diagnostic_batch["predicted_pm25"] = (
+                diagnostic_predicted
+            )
+
+            diagnostic_batch["prediction_error"] = (
+
+                diagnostic_predicted
+
+                - diagnostic_actual
+
+            )
+
+            diagnostic_batch["absolute_error"] = np.abs(
+
+                diagnostic_batch[
+                    "prediction_error"
+                ].to_numpy()
+
+            )
+
+            diagnostic_batch.to_csv(
+
+                diagnostic_path,
+
+                mode="a",
+
+                header=not diagnostic_path.exists(),
+
+                index=False
+
+            )
+
+            diagnostic_rows_written += len(
+                diagnostic_batch
+            )
+
+            del diagnostic_batch
+
+        # ----------------------------------------------------
         # Global metrics
+        # ----------------------------------------------------
+
         global_metrics.update(
+
             actual,
+
             predicted
+
         )
 
-        # Site-level metrics
+        # ----------------------------------------------------
+        # Site metrics
+        # ----------------------------------------------------
+
         update_site_metrics(
+
             site_accumulators,
+
             batch,
+
             actual,
+
             predicted
+
         )
 
+        # ----------------------------------------------------
         # Concentration-band metrics
+        # ----------------------------------------------------
+
         update_band_metrics(
+
             band_accumulators,
+
             actual,
+
             predicted
+
         )
 
         processed_rows += len(batch)
 
         print(
-            f"{dataset_name} | "
+
+            f"{experiment_name} | "
+
             f"{model_name} | "
+
             f"Batch {batch_number} | "
-            f"Rows processed: {processed_rows:,}"
+
+            f"{processed_rows:,} rows"
+
         )
 
-        del batch, X, actual, predicted
+        del batch
+
+        del actual
+
+        del lag
+
+        del predicted
 
         gc.collect()
 
-    elapsed = time.time() - start_time
+    # --------------------------------------------------------
+    # Evaluation completed
+    # --------------------------------------------------------
+
+    elapsed = (
+
+        time.time() - start_time
+
+    )
 
     global_result = global_metrics.results()
 
     global_result.update({
 
-        "dataset": dataset_name,
+        "experiment": experiment_name,
 
         "model": model_name,
 
         "processing_seconds": round(
+
             elapsed,
+
             2
-        ),
+
+        )
+
     })
 
+    if global_result["observations"] != processed_rows:
+
+        raise RuntimeError(
+
+            "Processed row count does not match metric count."
+
+        )
+
     site_results = build_site_results(
-        dataset_name,
+
+        experiment_name,
+
         model_name,
+
         site_accumulators
+
     )
 
     band_results = []
@@ -760,212 +1607,472 @@ def evaluate_dataset(
 
         result.update({
 
-            "dataset": dataset_name,
+            "experiment": experiment_name,
 
             "model": model_name,
 
-            "concentration_band": band,
+            "concentration_band": band
+
         })
 
         band_results.append(result)
 
-    print("\nGlobal evaluation results:")
+    print("\nGLOBAL METRICS")
 
     print(
-        pd.DataFrame([global_result]).to_string(
-            index=False
-        )
+
+        pd.DataFrame(
+
+            [global_result]
+
+        ).to_string(index=False)
+
     )
 
     print(
+
         f"\nCompleted {processed_rows:,} rows "
         f"in {elapsed:.2f} seconds."
+
     )
 
+    print(
+
+        f"Diagnostic prediction rows saved: "
+        f"{diagnostic_rows_written:,}"
+
+    )
+
+    if diagnostic_rows_written > 0:
+
+        print(
+            f"Diagnostic file: {diagnostic_path}"
+        )
+
+    else:
+
+        print(
+            "WARNING: No rows matched the selected diagnostic sites."
+        )
+
     return (
+
         global_result,
+
         site_results,
+
         band_results
+
     )
 
 
 # ============================================================
-# 11. MAIN EXPERIMENT
+# 14. RUN EXPERIMENT
+# ============================================================
+
+def run_experiment(
+    experiment_name,
+    train_path,
+    validation_path
+):
+
+    print("\n" + "#" * 70)
+
+    print(
+        f"STARTING EXPERIMENT: {experiment_name}"
+    )
+
+    print("#" * 70)
+
+    # --------------------------------------------------------
+    # Training audit
+    # --------------------------------------------------------
+
+    train_audit = audit_dataset(
+
+        train_path,
+
+        f"{experiment_name} training"
+
+    )
+
+    # --------------------------------------------------------
+    # Validation audit
+    # --------------------------------------------------------
+
+    validation_audit = audit_dataset(
+
+        validation_path,
+
+        f"{experiment_name} validation"
+
+    )
+
+    # --------------------------------------------------------
+    # Chronological validation
+    # --------------------------------------------------------
+
+    validate_chronology(
+
+        train_audit,
+
+        validation_audit
+
+    )
+
+    # --------------------------------------------------------
+    # Reproducible training sample
+    # --------------------------------------------------------
+
+    sample, sample_audit = load_training_sample(
+        train_path
+    )
+
+    # --------------------------------------------------------
+    # Ridge Regression
+    # --------------------------------------------------------
+
+    ridge_model = create_ridge_model()
+
+    print("\nTraining Ridge Regression...")
+
+    start = time.time()
+
+    ridge_model.fit(
+
+        sample[FEATURES],
+
+        sample[TARGET]
+
+    )
+
+    ridge_training_seconds = (
+
+        time.time() - start
+
+    )
+
+    print(
+
+        f"Ridge training completed in "
+        f"{ridge_training_seconds:.2f} seconds."
+
+    )
+
+    # --------------------------------------------------------
+    # HistGradientBoosting
+    # --------------------------------------------------------
+
+    hgb_model = create_hgb_model()
+
+    print("\nTraining HistGradientBoosting...")
+
+    start = time.time()
+
+    hgb_model.fit(
+
+        sample[FEATURES],
+
+        sample[TARGET]
+
+    )
+
+    hgb_training_seconds = (
+
+        time.time() - start
+
+    )
+
+    print(
+
+        f"HGB training completed in "
+        f"{hgb_training_seconds:.2f} seconds."
+
+    )
+
+    del sample
+
+    gc.collect()
+
+    # --------------------------------------------------------
+    # Evaluate all models
+    # --------------------------------------------------------
+
+    global_results = []
+
+    site_results = []
+
+    band_results = []
+
+    models = [
+
+        ("Persistence", None),
+
+        ("Ridge", ridge_model),
+
+        ("HistGradientBoosting", hgb_model)
+
+    ]
+
+    for model_name, model in models:
+
+        (
+
+            global_result,
+
+            site_result,
+
+            band_result
+
+        ) = evaluate_model(
+
+            experiment_name=experiment_name,
+
+            model_name=model_name,
+
+            model=model,
+
+            validation_path=validation_path
+
+        )
+
+        global_results.append(
+            global_result
+        )
+
+        site_results.extend(
+            site_result
+        )
+
+        band_results.extend(
+            band_result
+        )
+
+    # --------------------------------------------------------
+    # Experiment details
+    # --------------------------------------------------------
+
+    experiment_details = {
+
+        "experiment": experiment_name,
+
+        "training_file": str(train_path),
+
+        "validation_file": str(validation_path),
+
+        "training_rows": int(
+            train_audit["rows"]
+        ),
+
+        "validation_rows": int(
+            validation_audit["rows"]
+        ),
+
+        "training_date_range": [
+
+            str(train_audit["min_date"]),
+
+            str(train_audit["max_date"])
+
+        ],
+
+        "validation_date_range": [
+
+            str(validation_audit["min_date"]),
+
+            str(validation_audit["max_date"])
+
+        ],
+
+        "training_physical_sites": int(
+            train_audit["physical_sites"]
+        ),
+
+        "validation_physical_sites": int(
+            validation_audit["physical_sites"]
+        ),
+
+        "training_method_code_errors": int(
+            train_audit["method_code_errors"]
+        ),
+
+        "validation_method_code_errors": int(
+            validation_audit["method_code_errors"]
+        ),
+
+        "sample_audit": sample_audit,
+
+        "ridge_training_seconds": round(
+
+            ridge_training_seconds,
+
+            2
+
+        ),
+
+        "hgb_training_seconds": round(
+
+            hgb_training_seconds,
+
+            2
+
+        )
+
+    }
+
+    del ridge_model
+
+    del hgb_model
+
+    gc.collect()
+
+    return (
+
+        global_results,
+
+        site_results,
+
+        band_results,
+
+        experiment_details
+
+    )
+
+
+# ============================================================
+# 15. MAIN
 # ============================================================
 
 def main():
 
     print("\n" + "=" * 70)
 
-    print("TEMPORAL GENERALISATION MODELLING")
+    print("METHOD-CONSISTENT MATCHED TEMPORAL VALIDATION MODELLING")
 
     print("=" * 70)
 
-    validate_files()
+    print("\nTraining period:")
 
-    required_columns = (
-        FEATURES
-        + [TARGET]
-        + SITE_KEYS
+    print("2024-01-01 to 2024-09-30")
+
+    print("\nValidation period:")
+
+    print("2024-10-01 to 2024-12-31")
+
+    print("\nFeatures:")
+
+    for feature in FEATURES:
+
+        print(f"- {feature}")
+
+    print("\nPersistence baseline:")
+
+    print("prediction = lag_pm25")
+
+    print("\nMethod consistency:")
+
+    print(
+        "target_method_code must equal lag_method_code."
     )
 
-    for path in [
-        TRAIN_PATH,
-        SHARED_TEST_PATH,
-        NEW_SITE_TEST_PATH,
-    ]:
+    print("\nDiagnostic sites:")
 
-        validate_columns(
-            path,
-            required_columns
+    for site in sorted(DIAGNOSTIC_SITES):
+
+        print(
+
+            f"- State {site[0]}, "
+            f"County {site[1]}, "
+            f"Site {site[2]}"
+
         )
 
-    # --------------------------------------------------------
-    # Load full training data
-    # --------------------------------------------------------
+    print("\nOutput directory:")
 
-    train_df = load_training_data()
-
-    training_mean = float(
-        train_df[TARGET].mean()
-    )
-
-    print(
-        f"\n2024 training mean PM2.5: "
-        f"{training_mean:.6f}"
-    )
+    print(OUTPUT_DIR)
 
     # --------------------------------------------------------
-    # Train Ridge using all 2024 training data
+    # Validate input files
     # --------------------------------------------------------
 
-    print("\nTraining Ridge Regression...")
-
-    ridge_model = create_ridge_model()
-
-    ridge_start = time.time()
-
-    ridge_model.fit(
-        train_df[FEATURES],
-        train_df[TARGET]
-    )
-
-    ridge_training_seconds = (
-        time.time() - ridge_start
-    )
-
-    print(
-        f"Ridge training completed in "
-        f"{ridge_training_seconds:.2f} seconds."
-    )
+    validate_files()
 
     # --------------------------------------------------------
-    # Release full training dataframe
+    # Validate input schemas
     # --------------------------------------------------------
 
-    del train_df
+    print("\nVALIDATING DATASET SCHEMAS")
 
-    gc.collect()
+    for train_path, validation_path in EXPERIMENTS.values():
 
-    # --------------------------------------------------------
-    # Train HGB using reproducible sample
-    # --------------------------------------------------------
+        validate_columns(train_path)
 
-    hgb_sample = load_hgb_sample()
+        validate_columns(validation_path)
 
-    hgb_model = create_hgb_model()
-
-    print("\nTraining HistGradientBoosting...")
-
-    hgb_start = time.time()
-
-    hgb_model.fit(
-        hgb_sample[FEATURES],
-        hgb_sample[TARGET]
-    )
-
-    hgb_training_seconds = (
-        time.time() - hgb_start
-    )
-
-    print(
-        f"HGB training completed in "
-        f"{hgb_training_seconds:.2f} seconds."
-    )
-
-    del hgb_sample
-
-    gc.collect()
+    print("ALL REQUIRED COLUMNS: PASS")
 
     # --------------------------------------------------------
-    # Models
+    # Result containers
     # --------------------------------------------------------
 
-    models = {
-
-        "TrainingMeanBaseline": None,
-
-        "Ridge": ridge_model,
-
-        "HistGradientBoosting": hgb_model,
-    }
-
-    datasets = {
-
-        "2025_shared_sites": SHARED_TEST_PATH,
-
-        "2025_new_sites": NEW_SITE_TEST_PATH,
-    }
-
-    global_results = []
+    all_global_results = []
 
     all_site_results = []
 
     all_band_results = []
 
-    # --------------------------------------------------------
-    # Evaluation
-    # --------------------------------------------------------
-
-    for dataset_name, dataset_path in datasets.items():
-
-        for model_name, model in models.items():
-
-            (
-                global_result,
-                site_results,
-                band_results
-            ) = evaluate_dataset(
-
-                model=model,
-
-                model_name=model_name,
-
-                dataset_name=dataset_name,
-
-                dataset_path=dataset_path,
-
-                training_mean=training_mean
-            )
-
-            global_results.append(
-                global_result
-            )
-
-            all_site_results.extend(
-                site_results
-            )
-
-            all_band_results.extend(
-                band_results
-            )
+    experiment_details = []
 
     # --------------------------------------------------------
-    # Save results
+    # Run both experiments
+    # --------------------------------------------------------
+
+    for experiment_name, paths in EXPERIMENTS.items():
+
+        train_path, validation_path = paths
+
+        (
+
+            global_results,
+
+            site_results,
+
+            band_results,
+
+            details
+
+        ) = run_experiment(
+
+            experiment_name,
+
+            train_path,
+
+            validation_path
+
+        )
+
+        all_global_results.extend(
+            global_results
+        )
+
+        all_site_results.extend(
+            site_results
+        )
+
+        all_band_results.extend(
+            band_results
+        )
+
+        experiment_details.append(
+            details
+        )
+
+    # --------------------------------------------------------
+    # Convert results into DataFrames
     # --------------------------------------------------------
 
     metrics_df = pd.DataFrame(
-        global_results
+        all_global_results
     )
 
     site_df = pd.DataFrame(
@@ -976,34 +2083,76 @@ def main():
         all_band_results
     )
 
+    # --------------------------------------------------------
+    # Output paths
+    # --------------------------------------------------------
+
     metrics_path = (
+
         OUTPUT_DIR
-        / "temporal_model_metrics.csv"
+
+        / "matched_temporal_validation_metrics.csv"
+
     )
 
     site_path = (
+
         OUTPUT_DIR
-        / "temporal_per_site_metrics.csv"
+
+        / "matched_temporal_validation_per_site.csv"
+
     )
 
     band_path = (
+
         OUTPUT_DIR
-        / "temporal_concentration_band_metrics.csv"
+
+        / "matched_temporal_validation_concentration_bands.csv"
+
     )
 
+    config_path = (
+
+        OUTPUT_DIR
+
+        / "matched_temporal_validation_config.json"
+
+    )
+
+    summary_path = (
+
+        OUTPUT_DIR
+
+        / "matched_temporal_validation_summary.txt"
+
+    )
+
+    # --------------------------------------------------------
+    # Save CSV outputs
+    # --------------------------------------------------------
+
     metrics_df.to_csv(
+
         metrics_path,
+
         index=False
+
     )
 
     site_df.to_csv(
+
         site_path,
+
         index=False
+
     )
 
     band_df.to_csv(
+
         band_path,
+
         index=False
+
     )
 
     # --------------------------------------------------------
@@ -1013,14 +2162,25 @@ def main():
     configuration = {
 
         "experiment": (
-            "Temporal generalisation: train 2024, test 2025"
+
+            "Matched one-hour temporal prediction "
+            "with chronological within-2024 validation"
+
         ),
 
-        "training_dataset": str(TRAIN_PATH),
+        "dataset_version": "method_consistent",
 
-        "shared_test_dataset": str(SHARED_TEST_PATH),
+        "training_period": (
+            "2024-01-01 to 2024-09-30"
+        ),
 
-        "new_site_test_dataset": str(NEW_SITE_TEST_PATH),
+        "validation_period": (
+            "2024-10-01 to 2024-12-31"
+        ),
+
+        "matching_time_basis": "GMT",
+
+        "calendar_feature_time_basis": "Local time",
 
         "target": TARGET,
 
@@ -1028,15 +2188,59 @@ def main():
 
         "site_identifiers": SITE_KEYS,
 
-        "training_mean": training_mean,
+        "method_code_columns": METHOD_COLUMNS,
+
+        "method_consistency_rule": (
+
+            "target_method_code and lag_method_code must both "
+            "be non-null, non-empty and equal after trimming "
+            "whitespace."
+
+        ),
+
+        "validation_design": (
+
+            "Chronological within-year validation at monitoring "
+            "locations that may occur in both training and "
+            "validation periods."
+
+        ),
+
+        "diagnostic_sites": [
+
+            list(site)
+
+            for site in sorted(DIAGNOSTIC_SITES)
+
+        ],
+
+        "diagnostic_output": (
+
+            "One streamed CSV per experiment and model, "
+            "containing individual predictions for selected sites."
+
+        ),
+
+        "persistence_baseline": (
+            "prediction = lag_pm25"
+        ),
+
+        "sample_size": MODEL_SAMPLE_SIZE,
+
+        "sample_method": (
+
+            "DuckDB reservoir sample, repeatable seed"
+
+        ),
+
+        "random_state": RANDOM_STATE,
 
         "ridge": {
 
             "alpha": 10.0,
 
-            "solver": "lsqr",
+            "solver": "lsqr"
 
-            "training_data": "Full 2024 dataset",
         },
 
         "hist_gradient_boosting": {
@@ -1049,98 +2253,136 @@ def main():
 
             "l2_regularization": 1.0,
 
-            "random_state": RANDOM_STATE,
-
             "early_stopping": True,
 
-            "sample_size": HGB_SAMPLE_SIZE,
+            "random_state": RANDOM_STATE
+
         },
 
-        "evaluation": {
+        "batch_size": BATCH_SIZE,
 
-            "batch_size": BATCH_SIZE,
+        "concentration_bands": CONCENTRATION_LABELS,
 
-            "metrics": [
-                "MAE",
-                "RMSE",
-                "R2",
-            ],
+        "bias_definition": (
 
-            "concentration_bands": (
-                CONCENTRATION_LABELS
-            ),
-        },
+            "mean(predicted - actual); "
+            "negative means underprediction"
 
-        "training_seconds": {
-
-            "ridge": ridge_training_seconds,
-
-            "hist_gradient_boosting": (
-                hgb_training_seconds
-            ),
-        },
-
-        "prediction_features_note": (
-            "No lagged PM2.5 or meteorological features "
-            "are included. This experiment evaluates "
-            "future-period generalisation rather than "
-            "operational next-hour forecasting."
         ),
+
+        "experiments": experiment_details,
+
+        "methodological_notes": [
+
+            "Primary and Request Exclusion sensitivity "
+            "experiments are trained and evaluated separately.",
+
+            "All models are evaluated on identical validation "
+            "observations within each experiment.",
+
+            "Ridge and HGB use the same sampled training "
+            "observations within each experiment.",
+
+            "The training sample is not stratified or oversampled.",
+
+            "Method Code columns are validation fields and are "
+            "not model predictors.",
+
+            "Target and lag Method Codes are checked for equality "
+            "in the full datasets, training sample and validation "
+            "batches.",
+
+            "Rare extreme concentrations may be sparsely represented.",
+
+            "Individual predictions are exported only for four "
+            "preselected diagnostic sites; these are targeted case "
+            "studies, not a random sample of monitoring locations.",
+
+            "Diagnostic predictions are streamed by validation batch.",
+
+            "2025 data are not used in this within-2024 validation run.",
+
+            "The 2025 data were previously inspected and must not "
+            "be described as an untouched final test set.",
+
+            "The chronological validation includes monitoring sites "
+            "that may also occur in the training period.",
+
+            "This experiment does not establish generalisation "
+            "to entirely unseen monitoring locations."
+
+        ]
+
     }
 
-    config_path = (
-        OUTPUT_DIR
-        / "temporal_modeling_config.json"
-    )
-
     with open(
+
         config_path,
+
         "w",
+
         encoding="utf-8"
+
     ) as file:
 
         json.dump(
+
             configuration,
+
             file,
-            indent=4
+
+            indent=4,
+
+            default=str
+
         )
 
     # --------------------------------------------------------
-    # Summary report
+    # Save summary report
     # --------------------------------------------------------
 
-    summary_path = (
-        OUTPUT_DIR
-        / "temporal_modeling_summary.txt"
-    )
-
     with open(
+
         summary_path,
+
         "w",
+
         encoding="utf-8"
+
     ) as file:
 
         file.write(
-            "TEMPORAL GENERALISATION MODELLING SUMMARY\n"
+            "METHOD-CONSISTENT MATCHED TEMPORAL VALIDATION SUMMARY\n"
         )
 
-        file.write("=" * 65 + "\n\n")
+        file.write("=" * 70 + "\n\n")
 
         file.write(
-            "Training period: 2024\n"
-        )
-
-        file.write(
-            "Testing period: 2025\n\n"
+            "Training: January-September 2024\n"
         )
 
         file.write(
-            "Training mean PM2.5: "
-            f"{training_mean:.6f}\n\n"
+            "Validation: October-December 2024\n"
         )
 
         file.write(
-            "MODEL PERFORMANCE\n"
+            "Matching time basis: GMT\n"
+        )
+
+        file.write(
+            "Calendar features: Local time\n"
+        )
+
+        file.write(
+            "Dataset version: method_consistent\n"
+        )
+
+        file.write(
+            "Method Code equality validation: enabled\n\n"
+        )
+
+        file.write(
+            "GLOBAL MODEL PERFORMANCE\n"
         )
 
         file.write(
@@ -1160,38 +2402,88 @@ def main():
         file.write("\n\n")
 
         file.write(
-            "IMPORTANT METHODOLOGICAL NOTE\n"
+            "EXPERIMENT DETAILS\n"
         )
 
         file.write(
-            "This experiment evaluates generalisation "
-            "from the 2024 training period to 2025. "
-            "The shared-site test uses locations observed "
-            "in both years. The new-site test uses 2025 "
-            "locations absent from the 2024 training data. "
-            "The models do not use lagged PM2.5 or "
-            "meteorological predictors.\n"
+
+            json.dumps(
+
+                experiment_details,
+
+                indent=4,
+
+                default=str
+
+            )
+
+        )
+
+        file.write("\n\n")
+
+        file.write(
+            "INTERPRETATION NOTES\n"
+        )
+
+        file.write(
+
+            "Bias is predicted minus actual. "
+            "Negative values indicate underprediction.\n"
+
+        )
+
+        file.write(
+
+            "Concentration bands are defined using "
+            "observed target PM2.5 values.\n"
+
+        )
+
+        file.write(
+
+            "Interpret rare high-concentration bands "
+            "alongside their observation counts.\n"
+
+        )
+
+        file.write(
+
+            "Method Code columns are used for validation "
+            "and are not model predictors.\n"
+
+        )
+
+        file.write(
+
+            "The 2025 datasets are not included in this "
+            "validation run.\n"
+
+        )
+
+        file.write(
+
+            "The validation is chronological and includes "
+            "sites that may occur in both periods.\n"
+
         )
 
     # --------------------------------------------------------
-    # Final output
+    # Final results
     # --------------------------------------------------------
 
     print("\n" + "=" * 70)
 
-    print("TEMPORAL MODELLING COMPLETED")
+    print("MODELLING COMPLETED")
 
     print("=" * 70)
 
-    print("\nGlobal model metrics:")
+    print("\nGLOBAL MODEL METRICS")
 
     print(
-        metrics_df.to_string(
-            index=False
-        )
+        metrics_df.to_string(index=False)
     )
 
-    print("\nSaved files:")
+    print("\nSAVED OUTPUT FILES")
 
     print(metrics_path)
 
@@ -1203,6 +2495,54 @@ def main():
 
     print(summary_path)
 
+    print("\nINDIVIDUAL SITE DIAGNOSTIC FILES")
+
+    for experiment_name in EXPERIMENTS:
+
+        for model_name in [
+
+            "Persistence",
+
+            "Ridge",
+
+            "HistGradientBoosting"
+
+        ]:
+
+            diagnostic_file = (
+
+                OUTPUT_DIR
+
+                / (
+
+                    f"site_prediction_diagnostics_"
+
+                    f"{experiment_name}_"
+
+                    f"{model_name}.csv"
+
+                )
+
+            )
+
+            if diagnostic_file.exists():
+
+                print(diagnostic_file)
+
+            else:
+
+                print(
+
+                    f"NOT CREATED: {diagnostic_file.name}"
+
+                )
+
+    print("\nOVERALL MODELLING RESULT: PASS")
+
+
+# ============================================================
+# 16. ENTRY POINT
+# ============================================================
 
 if __name__ == "__main__":
 

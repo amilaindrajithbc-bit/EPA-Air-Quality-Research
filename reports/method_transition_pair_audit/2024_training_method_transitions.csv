@@ -1,0 +1,4 @@
+poc,lag_method_code,target_method_code,pair_count,eligible_pair_count,first_target_timestamp,last_target_timestamp
+3,183,209,2,2,2024-07-01 05:00:00,2024-07-01 05:00:00
+3,209,170,1,1,2024-03-01 07:00:00,2024-03-01 07:00:00
+3,636,638,1,1,2024-08-29 05:00:00,2024-08-29 05:00:00

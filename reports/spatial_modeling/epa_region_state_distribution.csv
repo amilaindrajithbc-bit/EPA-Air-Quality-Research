@@ -1,0 +1,54 @@
+state_code,observations,physical_sites,epa_region,region_name
+1,111199,14,4.0,Southeast
+2,25416,3,10.0,Pacific Northwest / Alaska
+4,152707,18,9.0,Pacific / Southwest
+5,8600,1,6.0,South Central
+6,981806,115,9.0,Pacific / Southwest
+8,192188,24,8.0,Mountain / Northern Plains
+9,75325,8,1.0,New England
+10,66088,8,3.0,Mid-Atlantic
+11,40899,5,3.0,Mid-Atlantic
+12,256089,33,4.0,Southeast
+13,166625,19,4.0,Southeast
+15,135971,15,9.0,Pacific / Southwest
+16,7923,1,10.0,Pacific Northwest / Alaska
+17,223128,28,5.0,Great Lakes
+18,238984,27,5.0,Great Lakes
+19,97328,6,7.0,Central Plains
+20,65793,9,7.0,Central Plains
+21,149004,18,4.0,Southeast
+22,76404,9,6.0,South Central
+23,95122,11,1.0,New England
+24,91568,11,3.0,Mid-Atlantic
+25,159739,19,1.0,New England
+26,220123,27,5.0,Great Lakes
+27,203095,23,5.0,Great Lakes
+28,69233,8,4.0,Southeast
+29,151185,12,7.0,Central Plains
+30,166979,19,8.0,Mountain / Northern Plains
+31,50304,7,7.0,Central Plains
+32,181485,20,9.0,Pacific / Southwest
+33,52016,7,1.0,New England
+34,157288,20,2.0,New York / Caribbean
+35,128260,13,6.0,South Central
+36,117438,13,2.0,New York / Caribbean
+37,202771,21,4.0,Southeast
+38,94724,9,8.0,Mountain / Northern Plains
+39,324363,39,5.0,Great Lakes
+40,114633,14,6.0,South Central
+41,154891,17,10.0,Pacific Northwest / Alaska
+42,464392,48,3.0,Mid-Atlantic
+44,44919,6,1.0,New England
+45,93082,11,4.0,Southeast
+46,77089,9,8.0,Mountain / Northern Plains
+47,179276,19,4.0,Southeast
+48,441848,53,6.0,South Central
+49,228745,23,8.0,Mountain / Northern Plains
+50,26228,4,1.0,New England
+51,123693,15,3.0,Mid-Atlantic
+53,185623,22,10.0,Pacific Northwest / Alaska
+54,42400,5,3.0,Mid-Atlantic
+55,161062,18,5.0,Great Lakes
+56,136062,18,8.0,Mountain / Northern Plains
+72,5864,1,2.0,New York / Caribbean
+80,8728,1,,

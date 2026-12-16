@@ -1,0 +1,5 @@
+state_code,county_code,site_num,poc,lag_timestamp_gmt,target_timestamp_gmt,lag_pm25,target_pm25,lag_method_code,target_method_code,lag_method_name,target_method_name
+56,033,0002,3,2024-03-01 06:00:00,2024-03-01 07:00:00,3.9,2.8,209,170,Met One BAM-1022 Mass Monitor w/ VSCC or TE-PM2.5C - Beta Attenuation,Met One BAM-1020 Mass Monitor w/VSCC - Beta Attenuation
+34,023,0011,3,2024-07-01 04:00:00,2024-07-01 05:00:00,1.7,4.3,183,209,Thermo Scientific 5014i or FH62C14-DHS w/VSCC - Beta Attenuation,Met One BAM-1022 Mass Monitor w/ VSCC or TE-PM2.5C - Beta Attenuation
+34,039,0004,3,2024-07-01 04:00:00,2024-07-01 05:00:00,1.3,1.5,183,209,Thermo Scientific 5014i or FH62C14-DHS w/VSCC - Beta Attenuation,Met One BAM-1022 Mass Monitor w/ VSCC or TE-PM2.5C - Beta Attenuation
+33,011,5001,3,2024-08-29 04:00:00,2024-08-29 05:00:00,3.9,3.3,636,638,Teledyne T640 at 5.0 LPM w/Network Data Alignment enabled - Broadband spectroscopy,Teledyne T640X at 16.67 LPM w/Network Data Alignment enabled - Broadband spectroscopy

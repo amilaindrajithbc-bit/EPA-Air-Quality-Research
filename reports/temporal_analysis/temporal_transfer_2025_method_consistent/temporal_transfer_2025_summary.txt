@@ -1,0 +1,72 @@
+2025 TEMPORAL TRANSFER EVALUATION
+=================================
+
+Training: 2024 method-consistent dataset
+Evaluation: 2025 shared sites and new sites
+
+Predictors: lag_pm25, hour, day_of_week, month, latitude, longitude
+
+Training sample:
+{
+    "sample_rows": 300000,
+    "random_state": 42,
+    "target_mean": 7.357585333333332,
+    "target_max": 475.2,
+    "target_ge_35": 1913,
+    "target_ge_100": 99,
+    "target_ge_500": 0,
+    "target_ge_1000": 0
+}
+
+MODEL METRICS
+-------------
+      n      MAE     RMSE       R2  Bias_pred_minus_actual  Underprediction_percent           dataset                model
+7627383 1.628227 4.326187 0.737834               -0.000032                46.379118 2025_Shared_Sites          Persistence
+7627383 1.704102 4.184896 0.754679               -0.042846                41.102472 2025_Shared_Sites                Ridge
+7627383 1.702497 5.554083 0.567894               -0.064747                42.847186 2025_Shared_Sites HistGradientBoosting
+ 311563 1.136578 2.649345 0.848285               -0.000451                47.173766    2025_New_Sites          Persistence
+ 311563 1.299865 2.658263 0.847262                0.028246                37.737151    2025_New_Sites                Ridge
+ 311563 1.245830 3.015257 0.803483                0.029995                40.690647    2025_New_Sites HistGradientBoosting
+
+CONCENTRATION-BAND METRICS
+          dataset                model concentration_band       n        MAE       RMSE
+2025_Shared_Sites          Persistence                 <5 3001607   0.970317   1.894589
+2025_Shared_Sites          Persistence               5-15 3957303   1.610821   2.869838
+2025_Shared_Sites          Persistence              15-35  601960   3.641948   6.117655
+2025_Shared_Sites          Persistence             35-100   61717  10.439553  19.299227
+2025_Shared_Sites          Persistence            100-500    4638  54.752307  87.745768
+2025_Shared_Sites          Persistence              >=500     158 262.971519 339.037457
+2025_Shared_Sites                Ridge                 <5 3001607   1.222197   1.918350
+2025_Shared_Sites                Ridge               5-15 3957303   1.459685   2.485666
+2025_Shared_Sites                Ridge              15-35  601960   4.073238   5.926880
+2025_Shared_Sites                Ridge             35-100   61717  12.658436  18.937660
+2025_Shared_Sites                Ridge            100-500    4638  59.056833  85.705547
+2025_Shared_Sites                Ridge              >=500     158 289.838428 362.279611
+2025_Shared_Sites HistGradientBoosting                 <5 3001607   1.087758   1.795755
+2025_Shared_Sites HistGradientBoosting               5-15 3957303   1.472725   2.366548
+2025_Shared_Sites HistGradientBoosting              15-35  601960   3.912947   5.761702
+2025_Shared_Sites HistGradientBoosting             35-100   61717  14.943585  19.944707
+2025_Shared_Sites HistGradientBoosting            100-500    4638 109.924416 134.897982
+2025_Shared_Sites HistGradientBoosting              >=500     158 664.666992 686.727961
+   2025_New_Sites          Persistence                 <5  140728   0.667034   1.237395
+   2025_New_Sites          Persistence               5-15  146791   1.218631   2.104564
+   2025_New_Sites          Persistence              15-35   21565   2.745189   4.777896
+   2025_New_Sites          Persistence             35-100    2379   7.756242  14.389901
+   2025_New_Sites          Persistence            100-500     100  37.091000  57.993133
+   2025_New_Sites          Persistence              >=500       0        NaN        NaN
+   2025_New_Sites                Ridge                 <5  140728   0.965656   1.367171
+   2025_New_Sites                Ridge               5-15  146791   1.134853   1.852976
+   2025_New_Sites                Ridge              15-35   21565   3.377678   4.847949
+   2025_New_Sites                Ridge             35-100    2379  10.617642  15.148832
+   2025_New_Sites                Ridge            100-500     100  44.097236  61.788464
+   2025_New_Sites                Ridge              >=500       0        NaN        NaN
+   2025_New_Sites HistGradientBoosting                 <5  140728   0.804877   1.266518
+   2025_New_Sites HistGradientBoosting               5-15  146791   1.133150   1.885387
+   2025_New_Sites HistGradientBoosting              15-35   21565   3.145985   4.874669
+   2025_New_Sites HistGradientBoosting             35-100    2379  14.168763  19.091783
+   2025_New_Sites HistGradientBoosting            100-500     100  69.990280  83.997373
+   2025_New_Sites HistGradientBoosting              >=500       0        NaN        NaN
+
+IMPORTANT INTERPRETATION NOTE
+------------------------------
+This is a 2025 out-of-time temporal-transfer evaluation using data previously explored during the research. It is not an untouched test set.

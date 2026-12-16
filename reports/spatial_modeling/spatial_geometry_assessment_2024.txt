@@ -1,0 +1,91 @@
+A12.5 SPATIAL GEOMETRY ASSESSMENT
+============================================================
+
+2024 physical sites: 924
+2025 physical sites: 945
+
+2024 GEOGRAPHIC EXTENT
+minimum_latitude: 18.420089000
+maximum_latitude: 64.845930000
+minimum_longitude: -158.088613000
+maximum_longitude: -66.150615000
+
+2024 PHYSICAL SITES BY STATE
+state_code
+6     115
+48     53
+42     48
+39     39
+12     33
+17     28
+26     27
+18     27
+8      24
+49     23
+27     23
+53     22
+37     21
+34     20
+32     20
+13     19
+30     19
+47     19
+25     19
+4      18
+21     18
+56     18
+55     18
+41     17
+51     15
+15     15
+40     14
+1      14
+35     13
+36     13
+29     12
+23     11
+24     11
+45     11
+20      9
+46      9
+22      9
+38      9
+28      8
+9       8
+10      8
+33      7
+31      7
+19      6
+44      6
+54      5
+11      5
+50      4
+2       3
+16      1
+5       1
+72      1
+80      1
+
+2024 NEAREST-NEIGHBOUR DISTANCE (KM)
+p0: 0.411848270
+p5: 2.225407254
+p10: 4.006218715
+p25: 7.985797177
+p50: 21.704989454
+p75: 46.361061984
+p90: 90.269363561
+p95: 110.503680389
+p99: 155.765817348
+p100: 1663.137874025
+
+CROSS-YEAR COORDINATE COMPARISON
+Shared physical sites: 890
+Sites with coordinate difference > 0.001 km: 0
+Maximum coordinate difference (km): 0.000000000
+Median coordinate difference (km): 0.000000000
+
+Distance method: spherical great-circle (Haversine)
+Earth radius: 6371.0088 km
+Nearest-neighbour calculation: 3D unit-sphere KD-tree
+
+This is a diagnostic only. No model or split was modified.

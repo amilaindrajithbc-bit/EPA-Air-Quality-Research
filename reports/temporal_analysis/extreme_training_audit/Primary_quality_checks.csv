@@ -1,0 +1,6 @@
+check,result
+Dataset contains observations,True
+No missing target values,True
+No negative target values,True
+Monthly totals reconcile,True
+Concentration bands reconcile,True

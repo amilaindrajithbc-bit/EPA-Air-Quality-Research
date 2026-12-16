@@ -1,0 +1,4 @@
+state_code,county_code,site_num,poc,lag_timestamp_gmt,target_timestamp_gmt,lag_pm25,target_pm25,lag_method_code,target_method_code,lag_method_name,target_method_name
+29,510,0085,4,2025-01-17 05:00:00,2025-01-17 06:00:00,5.3,6.0,182,581,Thermo Scientific TEOM 1405-DF Dichotomous FDMS - FDMS Gravimetric,Thermo Scientific 1405-F FDMS w/VSCC - FDMS Gravimetric
+29,510,0094,4,2025-01-29 05:00:00,2025-01-29 06:00:00,2.2,2.9,182,581,Thermo Scientific TEOM 1405-DF Dichotomous FDMS - FDMS Gravimetric,Thermo Scientific 1405-F FDMS w/VSCC - FDMS Gravimetric
+18,039,0008,3,2025-07-10 04:00:00,2025-07-10 05:00:00,7.5,9.1,170,636,Met One BAM-1020 Mass Monitor w/VSCC - Beta Attenuation,Teledyne T640 at 5.0 LPM w/Network Data Alignment enabled - Broadband spectroscopy

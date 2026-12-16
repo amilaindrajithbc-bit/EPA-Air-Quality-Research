@@ -1,0 +1,11 @@
+held_out_region,training_sites,testing_sites,site_overlap,training_regions,testing_regions,status
+1,868,55,0,9,1,PASS
+2,889,34,0,9,1,PASS
+3,831,92,0,9,1,PASS
+4,780,143,0,9,1,PASS
+5,761,162,0,9,1,PASS
+6,833,90,0,9,1,PASS
+7,889,34,0,9,1,PASS
+8,821,102,0,9,1,PASS
+9,755,168,0,9,1,PASS
+10,880,43,0,9,1,PASS

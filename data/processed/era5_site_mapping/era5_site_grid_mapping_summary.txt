@@ -1,0 +1,19 @@
+2024 physical sites: 924
+2025 physical sites: 945
+Combined unique physical sites: 979
+shared_2024_2025: 890
+2025_only: 55
+2024_only: 34
+Unique ERA5 grid cells: 736
+Mean grid distance (km): 9.330
+Maximum grid distance (km): 17.303
+
+GRID DISTANCE DISTRIBUTION:
+count    979.000000
+mean       9.329841
+std        3.586565
+min        0.304941
+25%        6.721917
+50%        9.554942
+75%       12.032414
+max       17.303275
