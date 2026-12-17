@@ -1,4 +1,3 @@
-
 import duckdb
 import pytest
 
@@ -25,8 +24,12 @@ def create_test_parquet(file_path, records=None):
                 "Site Num" VARCHAR,
                 "State Name" VARCHAR,
                 "County Name" VARCHAR,
+                "Latitude" VARCHAR,
+                "Longitude" VARCHAR,
                 "Date Local" VARCHAR,
                 "Time Local" VARCHAR,
+                "Date GMT" VARCHAR,
+                "Time GMT" VARCHAR,
                 "Sample Measurement" VARCHAR,
                 "Units of Measure" VARCHAR,
                 "Qualifier" VARCHAR,
@@ -38,7 +41,8 @@ def create_test_parquet(file_path, records=None):
         if records:
             con.executemany("""
                 INSERT INTO test_data VALUES (
-                    ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+                    ?, ?, ?, ?, ?, ?, ?, ?,
+                    ?, ?, ?, ?, ?, ?, ?, ?
                 )
             """, records)
 
@@ -62,21 +66,27 @@ def sample_parquet(tmp_path):
         (
             "35", "013", "0021",
             "State A", "County A",
+            "34.0522", "-118.2437",
             "2024-01-01", "10:00",
+            "2024-01-01", "18:00",
             "12.5", "Micrograms/cubic meter",
             "", "209", "Test Method"
         ),
         (
             "35", "013", "0021",
             "State A", "County A",
+            "34.0522", "-118.2437",
             "2024-01-02", "11:00",
+            "2024-01-02", "19:00",
             "invalid", "Micrograms/cubic meter",
             "", "209", "Test Method"
         ),
         (
             "36", "015", "0005",
             "State B", "County B",
+            "36.7783", "-119.4179",
             "2024-01-03", "12:00",
+            "2024-01-03", "20:00",
             "20.0", "Micrograms/cubic meter",
             "", "209", "Test Method"
         )

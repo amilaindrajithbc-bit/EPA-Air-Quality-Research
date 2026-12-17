@@ -1,4 +1,3 @@
-
 import duckdb
 import pandas as pd
 import pytest
@@ -51,6 +50,22 @@ def sample_parquet(tmp_path):
         "County Name": [
             "County A", "County A", "County B",
             "County A", "County B", "County B"
+        ],
+        "Latitude": [
+            32.3668, 32.3668, 32.5000,
+            32.3668, 32.5000, 32.5000
+        ],
+        "Longitude": [
+            -86.3000, -86.3000, -86.4000,
+            -86.3000, -86.4000, -86.4000
+        ],
+        "Date GMT": [
+            "2024-01-01", "2024-01-01", "2024-01-01",
+            "2024-01-02", "2024-01-02", "2024-01-02"
+        ],
+        "Time GMT": [
+            "06:00", "07:00", "08:00",
+            "06:00", "07:00", "08:00"
         ],
         "Date Local": [
             "2024-01-01",
@@ -149,10 +164,8 @@ def test_date_coverage(sample_parquet):
     result = get_date_coverage(sample_parquet)
 
     assert result.iloc[0]["total_records"] == 6
-
     assert result.iloc[0]["valid_measurements"] == 5
 
-    # Compare date components, ignoring the timestamp time.
     assert pd.Timestamp(
         result.iloc[0]["min_date"]
     ).date() == pd.Timestamp("2024-01-01").date()
@@ -171,7 +184,6 @@ def test_get_locations(sample_parquet):
     result = get_locations(sample_parquet)
 
     assert len(result) == 2
-
     assert "site_id" in result.columns
 
     assert set(result["site_id"]) == {
@@ -195,7 +207,6 @@ def test_build_filters_without_selected_sites():
     )
 
     assert "BETWEEN ? AND ?" in where_clause
-
     assert " IN (" not in where_clause
 
     assert parameters == [
@@ -241,7 +252,6 @@ def test_measurement_range(sample_parquet):
     )
 
     assert result.iloc[0]["min_value"] == -1.0
-
     assert result.iloc[0]["max_value"] == 10.0
 
 
@@ -263,15 +273,10 @@ def test_summary_statistics(sample_parquet):
     summary = result.iloc[0]
 
     assert summary["observations"] == 5
-
     assert summary["physical_sites"] == 2
-
     assert summary["mean_pm25"] == pytest.approx(4.2)
-
     assert summary["median_pm25"] == pytest.approx(4.0)
-
     assert summary["minimum_pm25"] == -1.0
-
     assert summary["maximum_pm25"] == 10.0
 
 
@@ -289,9 +294,7 @@ def test_summary_for_selected_site(sample_parquet):
     summary = result.iloc[0]
 
     assert summary["observations"] == 3
-
     assert summary["physical_sites"] == 1
-
     assert summary["mean_pm25"] == pytest.approx(5 / 3)
 
 
@@ -311,16 +314,13 @@ def test_daily_trend(sample_parquet):
     )
 
     assert len(result) == 2
-
     assert list(result["observations"]) == [3, 2]
 
     assert result.iloc[0]["average_pm25"] == pytest.approx(
         16 / 3
     )
 
-    assert result.iloc[1]["average_pm25"] == pytest.approx(
-        2.5
-    )
+    assert result.iloc[1]["average_pm25"] == pytest.approx(2.5)
 
 
 # ============================================================
@@ -339,20 +339,11 @@ def test_hourly_trend(sample_parquet):
     )
 
     assert list(result["observation_hour"]) == [0, 1, 2]
-
     assert list(result["observations"]) == [2, 2, 1]
 
-    assert result.iloc[0]["average_pm25"] == pytest.approx(
-        0.5
-    )
-
-    assert result.iloc[1]["average_pm25"] == pytest.approx(
-        5.0
-    )
-
-    assert result.iloc[2]["average_pm25"] == pytest.approx(
-        10.0
-    )
+    assert result.iloc[0]["average_pm25"] == pytest.approx(0.5)
+    assert result.iloc[1]["average_pm25"] == pytest.approx(5.0)
+    assert result.iloc[2]["average_pm25"] == pytest.approx(10.0)
 
 
 # ============================================================
@@ -384,18 +375,13 @@ def test_observation_pagination(sample_parquet):
     )
 
     assert len(page_1) == 2
-
     assert len(page_2) == 2
 
     assert page_1.iloc[0]["time_local"] == "00:00"
-
     assert page_1.iloc[1]["time_local"] == "01:00"
-
     assert page_2.iloc[0]["time_local"] == "02:00"
-
     assert page_2.iloc[1]["date_local"] == "2024-01-02"
 
-    # Confirm that the two pages do not contain identical records.
     assert not page_1.equals(page_2)
 
 
@@ -418,8 +404,14 @@ def test_observation_column_names(sample_parquet):
         "state_code",
         "county_code",
         "site_num",
+        "latitude",
+        "longitude",
         "date_local",
         "time_local",
+        "date_gmt",
+        "time_gmt",
+        "selected_date",
+        "selected_time",
         "pm25",
         "units",
         "qualifier",
@@ -490,9 +482,7 @@ def test_empty_summary(sample_parquet):
     summary = result.iloc[0]
 
     assert summary["observations"] == 0
-
     assert summary["physical_sites"] == 0
-
     assert pd.isna(summary["mean_pm25"])
 
 
@@ -524,4 +514,3 @@ def test_empty_observations(sample_parquet):
     )
 
     assert result.empty
-

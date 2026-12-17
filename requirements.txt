@@ -1,4 +1,3 @@
-
 pandas
 numpy
 pyarrow
@@ -9,3 +8,9 @@ scikit-learn
 jupyter
 ipykernel
 streamlit
+plotly
+scipy
+psutil
+requests
+joblib
+pytest
