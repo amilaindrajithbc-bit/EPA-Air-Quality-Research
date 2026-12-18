@@ -899,7 +899,7 @@ This is a file-presence inventory, not an execution or validation record. A file
 - `scripts/summarise_temporal_site_performance.py`
 - `scripts/summarize_qualifier_categories.py`
 
-**Audits and quality checks (64)**
+**Audits and quality checks (63)**
 
 - `scripts/audit_all_negative_method_limits.py`
 - `scripts/audit_all_qualifier_codes.py`
@@ -926,7 +926,6 @@ This is a file-presence inventory, not an execution or validation record. A file
 - `scripts/audit_method_pairing.py`
 - `scripts/audit_nasa_power_pilot.py`
 - `scripts/audit_nasa_power_spatial_duplication.py`
-- `scripts/audit_nasa_power_timestamp_alignment.py`
 - `scripts/audit_negative_method_limits.py`
 - `scripts/audit_negative_temporal_eligibility.py`
 - `scripts/audit_qualifier_field_structure.py`
