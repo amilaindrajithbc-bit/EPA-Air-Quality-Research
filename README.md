@@ -347,7 +347,7 @@ The application is intended for research exploration and result inspection. It s
 The project is organised into data, application, source-code, script, report, documentation and test areas. The exact contents may evolve as research verification and software development continue.
 
 ```text
-EPA-PM25-Air-Quality-Research-Complete/
+EPA-Air-Quality-Research/
 ├── app.py
 ├── pages/
 │   ├── 2_Data_Explorer.py
@@ -398,7 +398,7 @@ The findings must be interpreted within the following limitations:
 - **Elevated concentrations:** Errors increase substantially in the higher concentration bands. The 500+ µg/m³ shared-site band contains only 158 observations.
 - **Qualifier audit:** The qualifier frequency/classification summary and separate review queue have documented classification-label inconsistencies for some values.
 - **Environmental data:** NASA POWER matching is a ten-site pilot. ERA5 work establishes site-to-grid mapping, not verified hourly integration. Neither source has demonstrated predictive benefit in the principal models.
-- **Regional outputs:** Thirty regional prediction Parquet files are present in the project archive, but their schemas, row counts, common evaluation populations and model metrics have not been validated for reporting. No regional MAE, RMSE, R² or bias results are claimed.
+- **Supplementary regional experiment:** A ten-fold Leave-One-EPA-Region-Out (LOERO) modelling experiment was conducted using 2024 observations across ten EPA regions. Retained fold-level and pooled reports contain metrics for the training-mean baseline, Ridge Regression and HistGradientBoosting. Structural validation passed: 7,805,654 observations across 923 physical sites and ten regions were checked; the manifest reconciled with all 923 sites; and all ten folds had zero physical-site overlap between training and held-out regions. However, the thirty regional prediction Parquet files have not yet been independently reconciled against the reported evaluation populations and metrics. The experiment is supplementary research evidence and is not part of the principal dissertation evaluation.
 - **Extreme-error follow-up:** The dedicated 8,631-observation extreme-error subset investigation remains deferred.
 - **Sensitivity modelling:** Request Exclusion sensitivity datasets were constructed and checked, but strict UTC Request Exclusion sensitivity model evaluation is not recorded as completed.
 
@@ -424,7 +424,8 @@ These limitations are part of the research findings and should not be removed wh
 | NASA POWER ten-site pilot matching | Completed as supplementary exploratory work |
 | ERA5 site-to-grid mapping | Completed; hourly ERA5 integration not verified |
 | Spatial-block validation, repeated site splits and IDW comparator | Not established as completed |
-| Validation of 30 regional prediction Parquet files | Not completed/verified |
+| Supplementary ten-fold LOERO modelling and retained fold/pooled metrics | Completed; structural validation passed |
+| Independent reconciliation of 30 regional prediction Parquet files against reported evaluation populations and metrics | Not completed/verified |
 | 8,631-observation extreme-error subset investigation | Deferred |
 
 ## 10. Key Documentation and Research References
@@ -439,4 +440,4 @@ For detailed experimental procedures, audit evidence and full results, consult t
 
 ---
 
-**Research note:** This README summarises the implemented research and the verified findings available for the 14 December 2026 revision. It distinguishes completed experiments from exploratory work, deferred investigations and outputs that have not yet been validated. It should be updated when additional experiments are completed and independently checked.
+**Research note:** This README summarises the implemented research and verified findings, including the supplementary LOERO experiment status documented in the 20 December 2026 documentation update. It distinguishes the completed principal experiments, supplementary modelling evidence, deferred investigations and outputs that have not yet been independently reconciled. The LOERO results are not part of the principal dissertation evaluation.
