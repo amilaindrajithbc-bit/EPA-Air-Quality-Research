@@ -997,7 +997,6 @@ This is a file-presence inventory, not an execution or validation record. A file
 
 - `scripts/coverage_analysis.py`
 - `scripts/data_quality_audit.py`
-
 ## 12. Current Verified Quality Findings and Experiment Status
 
 ### 12.1 Source conversion and method filtering
@@ -1066,8 +1065,7 @@ The NASA POWER ten-site pilot matched 170,319 of 170,451 EPA records (99.9226%).
 | ERA5 site-grid mapping | Completed; hourly ERA5 integration not verified |
 | Strict UTC 2025 Request Exclusion sensitivity model evaluation | Not recorded as completed |
 | Spatial-block validation / repeated site splits / IDW comparator | Not established as completed |
-| Supplementary ten-fold LOERO modelling and retained fold/pooled metrics | Completed; structural validation passed |
-| Independent reconciliation of 30 regional prediction Parquet files against reported evaluation populations and metrics | Not completed/verified |
+| Supplementary ten-fold LOERO modelling and retained fold/pooled metrics | Completed; structural validation passed |\n| Independent reconciliation of 30 regional prediction Parquet files against reported evaluation populations and metrics | Not completed/verified |
 | A06 extreme-error subset analysis | Deferred |
 | Final software integration and end-to-end reproducibility review | To be confirmed separately |
 
@@ -1111,11 +1109,14 @@ Previous policy versions and backup copies should be retained for traceability, 
 
 **NASA POWER / ERA5:** Supplementary pilot matching and site-grid mapping completed; neither source is included in the principal model feature matrices.
 
-**Supplementary regional modelling:** A ten-fold Leave-One-EPA-Region-Out (LOERO) modelling experiment was conducted using 2024 observations across ten EPA regions. Retained reports contain fold-level and pooled metrics for the training-mean baseline, Ridge Regression and HistGradientBoosting. The structural validation report records `PASS` for 7,805,654 observations across 923 physical sites and ten regions; all 923 site identifiers reconcile with the manifest, and all ten folds have zero physical-site overlap between training and held-out regions. The thirty regional prediction Parquet files have not yet been independently reconciled against the reported evaluation populations and metrics. The experiment is supplementary research evidence and is not part of the principal dissertation evaluation.
+**Regional prediction outputs:** Thirty Parquet files are present in the project archive, but their schemas, row populations, and predictive metrics have not been validated for reporting.
 
 **Strict UTC 2025 Request Exclusion sensitivity model evaluation:** Not recorded as completed.
 
 
 **Supplemental revision note (15 December 2026):** Added a repository script-file inventory based on the user-supplied Windows directory listing. The inventory records file presence only and does not imply that every listed script was executed, validated, or used in the final experiments. Clarified the 2024 Request Exclusion sensitivity dataset label as the primary matched population before the strict UTC cutoff in Sections 7.6 and 12.3. No experimental counts or model results were changed.
+
+
+**Supplementary regional modelling:** A ten-fold Leave-One-EPA-Region-Out (LOERO) modelling experiment was conducted using 2024 observations across ten EPA regions. Retained reports contain fold-level and pooled metrics for the training-mean baseline, Ridge Regression and HistGradientBoosting. The structural validation report records `PASS` for 7,805,654 observations across 923 physical sites and ten regions; all 923 site identifiers reconcile with the manifest, and all ten folds have zero physical-site overlap between training and held-out regions. The thirty regional prediction Parquet files have not yet been independently reconciled against the reported evaluation populations and metrics. The experiment is supplementary research evidence and is not part of the principal dissertation evaluation.
 
 **Supplemental revision note (20 December 2026):** Clarified the status of the supplementary ten-fold LOERO modelling experiment using retained fold-level and pooled metrics and its structural validation report. Distinguished completed modelling and structural checks from the outstanding independent reconciliation of the thirty regional prediction Parquet files. The supplementary experiment is not included in the principal dissertation evaluation. No principal temporal or spatial model metrics or dataset counts were changed.
